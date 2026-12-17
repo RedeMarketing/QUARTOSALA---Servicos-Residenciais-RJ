@@ -1,6 +1,6 @@
 # Guia de Atualização Automática (GitHub + Hostinger) e Indexação no Google
 
-O projeto está configurado para gerar automaticamente **páginas HTML estáticas individuais** para cada tipo de serviço (`/servicos/...`), cada região (`/regioes/...`) e cada página local de cidade (`/:uf/:cidade/:servico`), além de `sitemap.xml`, `robots.txt` e `.htaccess`.
+O projeto está configurado para gerar automaticamente **páginas HTML estáticas individuais** para cada tipo de serviço (`/servicos/...`), cada um dos 92 municípios do Rio de Janeiro (`/rj/...`), cada região do RJ (`/regioes/...`) e páginas locais combinadas (`/rj/:municipio/:servico`), além de `sitemap.xml`, `robots.txt` e `.htaccess`.
 
 ---
 
@@ -32,7 +32,8 @@ O projeto está configurado para gerar automaticamente **páginas HTML estática
 3. No menu lateral, clique em **Sitemaps** e envie:
    - `sitemap.xml`
 4. Use a barra **Inspeção de URL** para solicitar indexação das páginas principais:
+   - `https://www.quartosalaservicos.com.br/rj`
    - `https://www.quartosalaservicos.com.br/servicos`
    - `https://www.quartosalaservicos.com.br/regioes`
-   - `https://www.quartosalaservicos.com.br/servicos/faxineira`
-   - `https://www.quartosalaservicos.com.br/regioes/sudeste`
+   - `https://www.quartosalaservicos.com.br/rj/marica`
+   - `https://www.quartosalaservicos.com.br/rj/rio-de-janeiro`

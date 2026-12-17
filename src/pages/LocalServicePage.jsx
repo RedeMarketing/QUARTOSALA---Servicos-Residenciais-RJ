@@ -14,7 +14,7 @@ import { SERVICES } from '../data/catalog.js';
 import WhatsAppQuoteBox from '../components/WhatsAppQuoteBox.jsx';
 
 export default function LocalServicePage({ cityInfo, service }) {
-  const otherServicesInCity = SERVICES.filter((s) => s.slug !== service.slug).slice(0, 8);
+  const otherServicesInCity = SERVICES.filter((s) => s.slug !== service.slug).slice(0, 10);
 
   return (
     <div className="pt-28 pb-20 bg-slate-50 min-h-screen">
@@ -25,16 +25,16 @@ export default function LocalServicePage({ cityInfo, service }) {
             Home
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-          <Link to={`/regioes/${cityInfo.regionSlug || 'sudeste'}`} className="hover:text-[#2B6E4F]">
-            Região {cityInfo.regionName || 'Brasil'}
+          <Link to={`/regioes/${cityInfo.regionSlug || 'regiao-metropolitana'}`} className="hover:text-[#2B6E4F]">
+            {cityInfo.regionName || 'Rio de Janeiro'}
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-          <Link to={`/servicos/${service.slug}`} className="hover:text-[#2B6E4F]">
-            {service.title}
+          <Link to={`/rj/${cityInfo.citySlug}`} className="hover:text-[#2B6E4F]">
+            {cityInfo.city} (RJ)
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
           <span className="text-[#2B6E4F] font-bold">
-            {cityInfo.city} ({cityInfo.state})
+            {service.title}
           </span>
         </nav>
 
@@ -48,21 +48,18 @@ export default function LocalServicePage({ cityInfo, service }) {
                 </span>
                 <div>
                   <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#2B6E4F] bg-emerald-50 px-3 py-1 rounded-full inline-flex items-center gap-1">
-                    <MapPin className="w-3 h-3" /> {cityInfo.city} ({cityInfo.state})
+                    <MapPin className="w-3 h-3" /> {cityInfo.city} (RJ) • {cityInfo.regionName}
                   </span>
                   <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0f172a] tracking-tight mt-2">
-                    {service.title} em {cityInfo.city} — Contato Direto
+                    {service.title} em {cityInfo.city} (RJ) — Contato Direto
                   </h1>
                 </div>
               </div>
 
               <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
                 Procurando <strong>{service.title}</strong> em{' '}
-                <strong>
-                  {cityInfo.city} ({cityInfo.state})
-                </strong>
-                ? Pela Quarto Sala Serviços você contrata profissionais verificados na sua região com
-                negociação direta pelo WhatsApp, sem intermediários e sem taxas escondidas.
+                <strong>{cityInfo.city} (RJ)</strong>? Pela Quarto Sala Serviços você contrata profissionais verificados
+                na sua região com negociação direta pelo WhatsApp, sem intermediários e sem taxas escondidas.
               </p>
 
               {/* Highlights Cards */}
@@ -123,23 +120,31 @@ export default function LocalServicePage({ cityInfo, service }) {
                   <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100">
                     <p className="text-xs font-extrabold text-slate-800">Atendem bairros e condomínios?</p>
                     <p className="text-xs text-slate-600 mt-1">
-                      Sim, cobertura nos bairros centrais, zonas residenciais e condomínios de {cityInfo.city}.
+                      Sim, cobertura nos bairros centrais, zonas residenciais e condomínios de {cityInfo.city} (RJ).
                     </p>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Other services in this same city */}
+            {/* Other services in this same RJ city */}
             <div className="bg-white border border-slate-100 rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
-              <h2 className="text-xl font-extrabold text-[#0f172a]">
-                Outros Serviços em {cityInfo.city} ({cityInfo.state})
-              </h2>
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <h2 className="text-xl font-extrabold text-[#0f172a]">
+                  Outros Serviços em {cityInfo.city} (RJ)
+                </h2>
+                <Link
+                  to={`/rj/${cityInfo.citySlug}`}
+                  className="text-xs font-extrabold text-[#2B6E4F] hover:underline"
+                >
+                  Ver todos os 28 serviços em {cityInfo.city} →
+                </Link>
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {otherServicesInCity.map((srv) => (
                   <Link
                     key={srv.slug}
-                    to={`/${cityInfo.state.toLowerCase()}/${cityInfo.citySlug}/${srv.slug}`}
+                    to={`/rj/${cityInfo.citySlug}/${srv.slug}`}
                     className="p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200/70 hover:border-emerald-300 text-xs font-bold text-slate-700 hover:text-[#2B6E4F] flex items-center justify-between transition-all"
                   >
                     <span className="flex items-center gap-2">
@@ -157,10 +162,23 @@ export default function LocalServicePage({ cityInfo, service }) {
           <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
             <WhatsAppQuoteBox
               defaultServiceSlug={service.slug}
-              defaultCityLabel={`${cityInfo.city} (${cityInfo.state})`}
+              defaultCityLabel={`${cityInfo.city} (RJ)`}
               heading={`Orçamento em ${cityInfo.city}`}
-              subheading={`Solicite ${service.title.toLowerCase()} em ${cityInfo.city} (${cityInfo.state}) direto via WhatsApp.`}
+              subheading={`Solicite ${service.title.toLowerCase()} em ${cityInfo.city} (RJ) direto via WhatsApp.`}
             />
+
+            <Link
+              to={`/rj/${cityInfo.citySlug}`}
+              className="block p-5 rounded-3xl bg-white border border-slate-100 shadow-sm hover:border-emerald-300 transition-all"
+            >
+              <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#2B6E4F]">
+                Página do Município
+              </span>
+              <p className="text-sm font-extrabold text-slate-800 mt-1 flex items-center justify-between">
+                <span>📍 Todos os serviços em {cityInfo.city} (RJ)</span>
+                <ChevronRight className="w-4 h-4 text-[#2B6E4F]" />
+              </p>
+            </Link>
 
             <Link
               to={`/servicos/${service.slug}`}

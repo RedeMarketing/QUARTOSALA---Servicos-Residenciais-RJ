@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ChevronDown, Search, User, Menu, X } from 'lucide-react';
+import { REGIONS } from '../data/catalog.js';
 import { Link } from '../utils/navigation.jsx';
 
 export default function Navbar() {
@@ -78,7 +79,7 @@ export default function Navbar() {
               QUARTO <span className="text-[#2B6E4F]">SALA</span>
             </span>
             <span className="text-[10px] font-semibold text-slate-400 tracking-widest uppercase leading-none mt-1">
-              Serviços Residenciais
+              Serviços Residenciais • RJ
             </span>
           </div>
         </Link>
@@ -173,7 +174,7 @@ export default function Navbar() {
             </div>
           </div>
 
-          {/* Regiões Dropdown */}
+          {/* Regiões do RJ Dropdown */}
           <div
             className="relative group py-2"
             onMouseEnter={() => setRegionDropdownOpen(true)}
@@ -183,7 +184,7 @@ export default function Navbar() {
               to="/regioes"
               className="flex items-center gap-1 hover:text-[#2B6E4F] transition-colors uppercase tracking-wider cursor-pointer outline-none"
             >
-              Regiões{' '}
+              Regiões RJ{' '}
               <ChevronDown
                 className={`w-3.5 h-3.5 opacity-60 transition-transform duration-300 ${
                   regionDropdownOpen ? 'rotate-180' : ''
@@ -191,81 +192,41 @@ export default function Navbar() {
               />
             </Link>
             <div
-              className={`absolute top-full left-0 mt-1 w-60 bg-white border border-slate-100 rounded-2xl shadow-xl transition-all duration-200 transform origin-top flex flex-col py-3 px-2 z-50 ${
+              className={`absolute top-full left-0 mt-1 w-72 bg-white border border-slate-100 rounded-2xl shadow-xl transition-all duration-200 transform origin-top flex flex-col py-3 px-2 z-50 ${
                 regionDropdownOpen
                   ? 'opacity-100 visible translate-y-0'
                   : 'opacity-0 invisible -translate-y-2 pointer-events-none'
               }`}
             >
-              <Link
-                to="/regioes/sudeste"
-                onClick={() => setRegionDropdownOpen(false)}
-                className="px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#2B6E4F] hover:bg-slate-50 rounded-xl transition-colors flex items-center justify-between"
-              >
-                <span>Sudeste</span>
-                <span className="text-[10px] bg-emerald-50 text-emerald-700 py-0.5 px-2 rounded-full font-mono font-bold">
-                  SP, RJ, MG, ES
-                </span>
-              </Link>
-              <Link
-                to="/regioes/sul"
-                onClick={() => setRegionDropdownOpen(false)}
-                className="px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#2B6E4F] hover:bg-slate-50 rounded-xl transition-colors flex items-center justify-between"
-              >
-                <span>Sul</span>
-                <span className="text-[10px] bg-slate-100 text-slate-600 py-0.5 px-2 rounded-full font-mono font-bold">
-                  PR, RS, SC
-                </span>
-              </Link>
-              <Link
-                to="/regioes/centro-oeste"
-                onClick={() => setRegionDropdownOpen(false)}
-                className="px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#2B6E4F] hover:bg-slate-50 rounded-xl transition-colors flex items-center justify-between"
-              >
-                <span>Centro-Oeste</span>
-                <span className="text-[10px] bg-slate-100 text-slate-600 py-0.5 px-2 rounded-full font-mono font-bold">
-                  DF, GO, MT, MS
-                </span>
-              </Link>
-              <Link
-                to="/regioes/nordeste"
-                onClick={() => setRegionDropdownOpen(false)}
-                className="px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#2B6E4F] hover:bg-slate-50 rounded-xl transition-colors flex items-center justify-between"
-              >
-                <span>Nordeste</span>
-                <span className="text-[10px] bg-slate-100 text-slate-600 py-0.5 px-2 rounded-full font-mono font-bold">
-                  BA, CE, PE +
-                </span>
-              </Link>
-              <Link
-                to="/regioes/norte"
-                onClick={() => setRegionDropdownOpen(false)}
-                className="px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#2B6E4F] hover:bg-slate-50 rounded-xl transition-colors flex items-center justify-between"
-              >
-                <span>Norte</span>
-                <span className="text-[10px] bg-slate-100 text-slate-600 py-0.5 px-2 rounded-full font-mono font-bold">
-                  AM, PA +
-                </span>
-              </Link>
+              {REGIONS.map((reg) => (
+                <Link
+                  key={reg.slug}
+                  to={`/regioes/${reg.slug}`}
+                  onClick={() => setRegionDropdownOpen(false)}
+                  className="px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#2B6E4F] hover:bg-slate-50 rounded-xl transition-colors flex items-center justify-between"
+                >
+                  <span>{reg.name}</span>
+                  <span className="text-[10px] bg-emerald-50 text-emerald-700 py-0.5 px-2 rounded-full font-mono font-bold">
+                    {reg.featuredCities.length} cid.
+                  </span>
+                </Link>
+              ))}
               <div className="my-1 border-t border-slate-100" />
               <Link
-                to="/regioes"
+                to="/rj"
                 onClick={() => setRegionDropdownOpen(false)}
                 className="px-3 py-2 text-xs font-extrabold text-[#2B6E4F] hover:bg-emerald-50 rounded-xl transition-colors"
               >
-                Ver Todas as Regiões →
+                Buscar nos 92 Municípios do RJ →
               </Link>
             </div>
           </div>
 
-          <Link to="/#para-clientes" className="hover:text-[#2B6E4F] transition-colors uppercase tracking-wider">
-            Para Clientes
+          <Link to="/rj" className="hover:text-[#2B6E4F] transition-colors uppercase tracking-wider">
+            92 Cidades RJ
           </Link>
           <Link to="/#cadastro-cliente" className="hover:text-[#2B6E4F] transition-colors uppercase tracking-wider">
-            Para Profissionais
-          </Link>
-          <Link to="/#cidades-brasil" className="hover:text-[#2B6E4F] transition-colors uppercase tracking-wider">
-            Cidades
+            Cadastro
           </Link>
           <Link to="/#contato" className="hover:text-[#2B6E4F] transition-colors uppercase tracking-wider">
             Contato
@@ -284,16 +245,16 @@ export default function Navbar() {
             to="/#encontrar"
             className="bg-[#2B6E4F] hover:bg-[#20533c] text-white text-xs uppercase tracking-wider font-extrabold px-5 py-2.5 rounded-full transition-all shadow-md hover:shadow-lg flex items-center gap-1.5 shrink-0"
           >
-            <Search className="w-3.5 h-3.5" /> Encontrar Profissional
+            <Search className="w-3.5 h-3.5" /> Encontrar no RJ
           </Link>
         </div>
 
         {/* Mobile menu trigger */}
         <div className="lg:hidden flex items-center gap-2">
           <Link
-            to="/#encontrar"
+            to="/rj"
             className="bg-[#2B6E4F] hover:bg-[#20533c] text-white p-2.5 rounded-full shadow-md transition-all text-xs flex items-center justify-center"
-            title="Buscar Profissional"
+            title="Buscar Município do RJ"
           >
             <Search className="w-4 h-4" />
           </Link>
@@ -326,25 +287,25 @@ export default function Navbar() {
               Todos os Serviços
             </Link>
             <Link
+              to="/rj"
+              onClick={() => setMobileMenuOpen(false)}
+              className="py-2 px-3 hover:bg-slate-50 rounded-xl text-[#2B6E4F] uppercase tracking-wider"
+            >
+              Todos os 92 Municípios do RJ
+            </Link>
+            <Link
               to="/regioes"
               onClick={() => setMobileMenuOpen(false)}
               className="py-2 px-3 hover:bg-slate-50 rounded-xl text-slate-800 uppercase tracking-wider"
             >
-              Regiões do Brasil
-            </Link>
-            <Link
-              to="/#para-clientes"
-              onClick={() => setMobileMenuOpen(false)}
-              className="py-2 px-3 hover:bg-slate-50 rounded-xl text-slate-800 uppercase tracking-wider"
-            >
-              Para Clientes
+              Regiões do Rio de Janeiro
             </Link>
             <Link
               to="/#cadastro-cliente"
               onClick={() => setMobileMenuOpen(false)}
               className="py-2 px-3 hover:bg-slate-50 rounded-xl text-slate-800 uppercase tracking-wider"
             >
-              Para Profissionais
+              Para Clientes e Profissionais
             </Link>
             <Link
               to="/#contato"
@@ -363,11 +324,11 @@ export default function Navbar() {
               <User className="w-4 h-4" /> Acessar Conta
             </Link>
             <Link
-              to="/#encontrar"
+              to="/rj"
               onClick={() => setMobileMenuOpen(false)}
               className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#2B6E4F] text-white text-xs font-extrabold uppercase tracking-wider shadow-md"
             >
-              <Search className="w-4 h-4" /> Encontrar Profissional Agora
+              <Search className="w-4 h-4" /> Buscar Município no RJ
             </Link>
           </div>
         </div>

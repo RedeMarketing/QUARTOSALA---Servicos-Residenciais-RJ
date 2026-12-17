@@ -1,51 +1,7 @@
 import React, { useState } from 'react';
 import { Sparkles, Search, MapPin, ShieldCheck, CheckCircle2, Users } from 'lucide-react';
+import { REGIONS } from '../data/catalog.js';
 import { useRouter } from '../utils/navigation.jsx';
-
-const CITY_UF_MAP = {
-  'sao-paulo': 'sp',
-  'rio-de-janeiro': 'rj',
-  marica: 'rj',
-  niteroi: 'rj',
-  'sao-goncalo': 'rj',
-  'belo-horizonte': 'mg',
-  vitoria: 'es',
-  campinas: 'sp',
-  santos: 'sp',
-  'ribeirao-preto': 'sp',
-  curitiba: 'pr',
-  'porto-alegre': 'rs',
-  florianopolis: 'sc',
-  joinville: 'sc',
-  'caxias-do-sul': 'rs',
-  londrina: 'pr',
-  brasilia: 'df',
-  goiania: 'go',
-  cuiaba: 'mt',
-  'campo-grande': 'ms',
-  anapolis: 'go',
-  'aparecida-de-goiania': 'go',
-  salvador: 'ba',
-  fortaleza: 'ce',
-  recife: 'pe',
-  natal: 'rn',
-  'sao-luis': 'ma',
-  teresina: 'pi',
-  'joao-pessoa': 'pb',
-  maceio: 'al',
-  aracaju: 'se',
-  'feira-de-santana': 'ba',
-  'juazeiro-do-norte': 'ce',
-  manaus: 'am',
-  belem: 'pa',
-  palmas: 'to',
-  macapa: 'ap',
-  'boa-vista': 'rr',
-  'rio-branco': 'ac',
-  'porto-velho': 'ro',
-  parauapebas: 'pa',
-  santarem: 'pa',
-};
 
 export default function Hero({ onSearch }) {
   const [selectedService, setSelectedService] = useState('');
@@ -58,9 +14,13 @@ export default function Hero({ onSearch }) {
       onSearch(selectedService, selectedCity);
     }
 
-    const uf = CITY_UF_MAP[selectedCity];
-    if (selectedService && uf && selectedCity) {
-      navigate(`/${uf}/${selectedCity}/${selectedService}`);
+    if (selectedService && selectedCity) {
+      navigate(`/rj/${selectedCity}/${selectedService}`);
+      return;
+    }
+
+    if (selectedCity) {
+      navigate(`/rj/${selectedCity}`);
       return;
     }
 
@@ -69,7 +29,7 @@ export default function Hero({ onSearch }) {
       return;
     }
 
-    const target = document.getElementById('para-clientes') || document.getElementById('cadastro-cliente');
+    const target = document.getElementById('cidades-rj') || document.getElementById('cadastro-cliente');
     if (target) {
       target.scrollIntoView({ behavior: 'smooth' });
     }
@@ -89,9 +49,9 @@ export default function Hero({ onSearch }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center space-y-6 max-w-4xl mx-auto">
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-emerald-50 border border-emerald-100 rounded-full text-emerald-800 text-xs font-bold uppercase tracking-wider animate-pulse">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-emerald-50 border border-emerald-100 rounded-full text-emerald-800 text-xs font-bold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
-            Profissionais Qualificados com Contrato Direto
+            Atendimento Exclusivo nos 92 Municípios do Rio de Janeiro (RJ)
           </div>
 
           {/* Mandatory SEO H1 */}
@@ -104,8 +64,8 @@ export default function Hero({ onSearch }) {
 
           {/* Subtitle */}
           <p className="text-slate-600 text-base sm:text-lg lg:text-xl max-w-2xl mx-auto leading-relaxed font-medium">
-            Encontre profissionais qualificados para reformas, limpeza e manutenção com contato direto via WhatsApp.
-            Sem comissões abusivas, com orçamentos rápidos e atendimento garantido na sua cidade.
+            Encontre profissionais qualificados no Estado do Rio de Janeiro para reformas, limpeza e manutenção com
+            contato direto via WhatsApp. Atendimento nos 92 municípios fluminenses sem comissões abusivas.
           </p>
 
           {/* Search Bar Form */}
@@ -118,7 +78,6 @@ export default function Hero({ onSearch }) {
                   value={selectedService}
                   onChange={(e) => setSelectedService(e.target.value)}
                   className="bg-transparent text-xs sm:text-sm font-semibold text-slate-700 w-full focus:outline-none cursor-pointer"
-                  required
                 >
                   <option value="">Selecione o Serviço...</option>
                   <optgroup label="🧹 Limpeza e Conservação">
@@ -162,7 +121,7 @@ export default function Hero({ onSearch }) {
                 </select>
               </div>
 
-              {/* City Select */}
+              {/* RJ Municipality Select (All 92 municipalities grouped by RJ region) */}
               <div className="flex items-center gap-2 px-4 py-3 bg-slate-50 rounded-2xl sm:rounded-full w-full sm:w-1/2 border border-slate-100 focus-within:border-emerald-400 focus-within:bg-white transition-all">
                 <MapPin className="w-5 h-5 text-emerald-600 shrink-0" />
                 <select
@@ -171,59 +130,16 @@ export default function Hero({ onSearch }) {
                   className="bg-transparent text-xs sm:text-sm font-semibold text-slate-700 w-full focus:outline-none cursor-pointer"
                   required
                 >
-                  <option value="">Escolha a Cidade / Estado...</option>
-                  <optgroup label="Região Sudeste">
-                    <option value="sao-paulo">São Paulo (SP) ⭐ Capital</option>
-                    <option value="rio-de-janeiro">Rio de Janeiro (RJ) ⭐ Capital</option>
-                    <option value="marica">Maricá (RJ)</option>
-                    <option value="niteroi">Niterói (RJ)</option>
-                    <option value="sao-goncalo">São Gonçalo (RJ)</option>
-                    <option value="belo-horizonte">Belo Horizonte (MG) ⭐ Capital</option>
-                    <option value="vitoria">Vitória (ES) ⭐ Capital</option>
-                    <option value="campinas">Campinas (SP)</option>
-                    <option value="santos">Santos (SP)</option>
-                    <option value="ribeirao-preto">Ribeirão Preto (SP)</option>
-                  </optgroup>
-                  <optgroup label="Região Sul">
-                    <option value="curitiba">Curitiba (PR) ⭐ Capital</option>
-                    <option value="porto-alegre">Porto Alegre (RS) ⭐ Capital</option>
-                    <option value="florianopolis">Florianópolis (SC) ⭐ Capital</option>
-                    <option value="joinville">Joinville (SC)</option>
-                    <option value="caxias-do-sul">Caxias do Sul (RS)</option>
-                    <option value="londrina">Londrina (PR)</option>
-                  </optgroup>
-                  <optgroup label="Região Centro-Oeste">
-                    <option value="brasilia">Brasília (DF) ⭐ Capital</option>
-                    <option value="goiania">Goiânia (GO) ⭐ Capital</option>
-                    <option value="cuiaba">Cuiabá (MT) ⭐ Capital</option>
-                    <option value="campo-grande">Campo Grande (MS) ⭐ Capital</option>
-                    <option value="anapolis">Anápolis (GO)</option>
-                    <option value="aparecida-de-goiania">Aparecida de Goiânia (GO)</option>
-                  </optgroup>
-                  <optgroup label="Região Nordeste">
-                    <option value="salvador">Salvador (BA) ⭐ Capital</option>
-                    <option value="fortaleza">Fortaleza (CE) ⭐ Capital</option>
-                    <option value="recife">Recife (PE) ⭐ Capital</option>
-                    <option value="natal">Natal (RN) ⭐ Capital</option>
-                    <option value="sao-luis">São Luís (MA) ⭐ Capital</option>
-                    <option value="teresina">Teresina (PI) ⭐ Capital</option>
-                    <option value="joao-pessoa">João Pessoa (PB) ⭐ Capital</option>
-                    <option value="maceio">Maceió (AL) ⭐ Capital</option>
-                    <option value="aracaju">Aracaju (SE) ⭐ Capital</option>
-                    <option value="feira-de-santana">Feira de Santana (BA)</option>
-                    <option value="juazeiro-do-norte">Juazeiro do Norte (CE)</option>
-                  </optgroup>
-                  <optgroup label="Região Norte">
-                    <option value="manaus">Manaus (AM) ⭐ Capital</option>
-                    <option value="belem">Belém (PA) ⭐ Capital</option>
-                    <option value="palmas">Palmas (TO) ⭐ Capital</option>
-                    <option value="macapa">Macapá (AP) ⭐ Capital</option>
-                    <option value="boa-vista">Boa Vista (RR) ⭐ Capital</option>
-                    <option value="rio-branco">Rio Branco (AC) ⭐ Capital</option>
-                    <option value="porto-velho">Porto Velho (RO) ⭐ Capital</option>
-                    <option value="parauapebas">Parauapebas (PA)</option>
-                    <option value="santarem">Santarém (PA)</option>
-                  </optgroup>
+                  <option value="">Escolha o Município (RJ)...</option>
+                  {REGIONS.map((region) => (
+                    <optgroup key={region.slug} label={region.name}>
+                      {region.featuredCities.map((city) => (
+                        <option key={city.citySlug} value={city.citySlug}>
+                          {city.city} (RJ){city.isCapital ? ' ⭐ Capital' : ''}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))}
                 </select>
               </div>
 
@@ -238,15 +154,15 @@ export default function Hero({ onSearch }) {
           </div>
 
           {/* Trust Guarantees */}
-          <div className="flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-6 text-xs text-slate-500 font-bold max-w-lg mx-auto pt-3">
+          <div className="flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-6 text-xs text-slate-500 font-bold max-w-xl mx-auto pt-3">
             <span className="flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-[#2B6E4F]" /> Profissionais Verificados
+              <ShieldCheck className="w-4 h-4 text-[#2B6E4F]" /> Profissionais Verificados no RJ
             </span>
             <span className="flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-[#2B6E4F]" /> Contato Direto via WhatsApp
             </span>
             <span className="flex items-center gap-1.5">
-              <Users className="w-4 h-4 text-[#2B6E4F]" /> Orçamento 100% Grátis
+              <Users className="w-4 h-4 text-[#2B6E4F]" /> Todos os 92 Municípios do RJ
             </span>
           </div>
         </div>

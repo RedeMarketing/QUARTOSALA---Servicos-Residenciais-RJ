@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   ArrowLeft,
   BadgeDollarSign,
@@ -6,6 +6,7 @@ import {
   ChevronRight,
   HelpCircle,
   MapPin,
+  Search,
   ShieldCheck,
   Clock,
 } from 'lucide-react';
@@ -14,10 +15,24 @@ import { REGIONS, SERVICES, getAllCitiesFlat } from '../data/catalog.js';
 import WhatsAppQuoteBox from '../components/WhatsAppQuoteBox.jsx';
 
 export default function ServicePage({ service }) {
+  const [citySearch, setCitySearch] = useState('');
+
   const relatedServices = SERVICES.filter(
     (s) => s.categoryId === service.categoryId && s.slug !== service.slug
   );
-  const cities = getAllCitiesFlat();
+  const allCities = getAllCitiesFlat();
+
+  const normalize = (str) =>
+    str
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+
+  const filteredCities = allCities.filter((city) => {
+    if (!citySearch.trim()) return true;
+    const q = normalize(citySearch.trim());
+    return normalize(city.city).includes(q) || normalize(city.regionName).includes(q);
+  });
 
   return (
     <div className="pt-28 pb-20 bg-slate-50 min-h-screen">
@@ -29,7 +44,7 @@ export default function ServicePage({ service }) {
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
           <Link to="/servicos" className="hover:text-[#2B6E4F]">
-            Serviços
+            Serviços no RJ
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
           <span className="text-[#2B6E4F] font-bold">{service.title}</span>
@@ -46,10 +61,10 @@ export default function ServicePage({ service }) {
                 </span>
                 <div>
                   <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#2B6E4F] bg-emerald-50 px-3 py-1 rounded-full">
-                    {service.categoryName}
+                    {service.categoryName} • Estado do RJ
                   </span>
                   <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0f172a] tracking-tight mt-2">
-                    {service.title} com Contrato Direto
+                    {service.title} no Rio de Janeiro (RJ)
                   </h1>
                 </div>
               </div>
@@ -62,7 +77,7 @@ export default function ServicePage({ service }) {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
                 <div className="bg-slate-50 border border-slate-100 rounded-2xl p-4">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1">
-                    <BadgeDollarSign className="w-3.5 h-3.5 text-[#2B6E4F]" /> Faixa Média
+                    <BadgeDollarSign className="w-3.5 h-3.5 text-[#2B6E4F]" /> Faixa Média no RJ
                   </p>
                   <p className="text-xs sm:text-sm font-extrabold text-[#0f172a] mt-1">
                     {service.priceRange}
@@ -119,24 +134,39 @@ export default function ServicePage({ service }) {
               </div>
             )}
 
-            {/* Cities offering this service (Internal Crawl Links) */}
+            {/* All 92 RJ Municipalities offering this service */}
             <div className="bg-white border border-slate-100 rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
-              <h2 className="text-xl font-extrabold text-[#0f172a]">
-                Contrate {service.title} por Cidade
-              </h2>
-              <p className="text-xs text-slate-500 font-medium">
-                Escolha sua cidade abaixo para ver a disponibilidade local de {service.title.toLowerCase()} e valores estimados na região:
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
-                {cities.slice(0, 18).map((city) => (
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div>
+                  <h2 className="text-xl font-extrabold text-[#0f172a]">
+                    {service.title} nos 92 Municípios do RJ
+                  </h2>
+                  <p className="text-xs text-slate-500 font-medium mt-1">
+                    Filtre seu município do Rio de Janeiro para ver disponibilidade local e orçamento:
+                  </p>
+                </div>
+                <div className="relative w-full sm:w-60">
+                  <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    placeholder="Buscar município do RJ..."
+                    value={citySearch}
+                    onChange={(e) => setCitySearch(e.target.value)}
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#2B6E4F] focus:bg-white transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 max-h-96 overflow-y-auto pr-1">
+                {filteredCities.map((city) => (
                   <Link
-                    key={`${city.state}-${city.citySlug}`}
-                    to={`/${city.state.toLowerCase()}/${city.citySlug}/${service.slug}`}
-                    className="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200/70 hover:border-emerald-300 transition-all text-xs font-bold text-slate-700 hover:text-[#2B6E4F]"
+                    key={city.citySlug}
+                    to={`/rj/${city.citySlug}/${service.slug}`}
+                    className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200/70 hover:border-emerald-300 transition-all text-xs font-bold text-slate-700 hover:text-[#2B6E4F]"
                   >
                     <span className="flex items-center gap-1.5 truncate">
                       <MapPin className="w-3.5 h-3.5 text-[#2B6E4F] shrink-0" />
-                      {city.city} ({city.state})
+                      {city.city} (RJ)
                     </span>
                   </Link>
                 ))}
@@ -149,13 +179,13 @@ export default function ServicePage({ service }) {
             <WhatsAppQuoteBox
               defaultServiceSlug={service.slug}
               heading={`Orçamento de ${service.title}`}
-              subheading={`Receba o contato de especialistas em ${service.title.toLowerCase()} na sua cidade direto pelo WhatsApp.`}
+              subheading={`Receba o contato de especialistas em ${service.title.toLowerCase()} no seu município do RJ direto pelo WhatsApp.`}
             />
 
-            {/* Regions Links Box */}
+            {/* RJ Regions Links Box */}
             <div className="bg-white border border-slate-100 rounded-3xl p-6 shadow-sm space-y-3">
               <h3 className="text-xs font-extrabold uppercase tracking-widest text-slate-400">
-                Regiões com Atendimento Ativo
+                Regiões do Rio de Janeiro
               </h3>
               <div className="flex flex-wrap gap-2">
                 {REGIONS.map((reg) => (
@@ -164,7 +194,7 @@ export default function ServicePage({ service }) {
                     to={`/regioes/${reg.slug}`}
                     className="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 text-slate-700 hover:text-[#2B6E4F] transition-colors"
                   >
-                    Região {reg.name}
+                    {reg.name}
                   </Link>
                 ))}
               </div>

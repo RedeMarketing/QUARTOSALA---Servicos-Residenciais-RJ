@@ -72,13 +72,13 @@ export default function WhatsAppQuoteBox({
               required
               value={whatsapp}
               onChange={(e) => setWhatsapp(e.target.value)}
-              placeholder="(22) 99999-9999"
+              placeholder="(22) 92012-7037"
               className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#2B6E4F]"
             />
           </div>
           <div>
             <label className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-1 block">
-              Cidade / Bairro *
+              Município / Bairro (RJ) *
             </label>
             <input
               type="text"

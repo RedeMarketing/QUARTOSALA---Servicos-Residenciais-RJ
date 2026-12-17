@@ -1,5 +1,6 @@
 import React from 'react';
 import { Home, Info, Shield, FileText } from 'lucide-react';
+import { REGIONS, WHATSAPP_DISPLAY } from '../data/catalog.js';
 import { Link } from '../utils/navigation.jsx';
 
 export default function Footer() {
@@ -61,14 +62,14 @@ export default function Footer() {
                 QUARTO <span className="text-emerald-400">SALA</span>
               </span>
               <span className="text-[10px] font-semibold text-slate-400 tracking-widest uppercase leading-none mt-1">
-                Serviços Residenciais
+                Serviços Residenciais • RJ
               </span>
             </div>
           </Link>
 
           <p className="text-slate-400 text-xs sm:text-sm max-w-xs leading-relaxed font-semibold">
-            Plataforma confiável para serviços residenciais e condominiais. Conectamos você diretamente a profissionais
-            qualificados em todas as regiões brasileiras com rapidez e transparência.
+            Plataforma confiável para serviços residenciais e condominiais exclusivamente no Estado do Rio de Janeiro,
+            com atendimento em todos os 92 municípios fluminenses.
           </p>
 
           <div className="flex items-center gap-2 bg-slate-900 border border-slate-800 p-2.5 rounded-xl w-max">
@@ -77,7 +78,7 @@ export default function Footer() {
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
             </span>
             <span className="text-[10px] font-mono text-emerald-400 font-bold">
-              Status do Sistema: ONLINE | Atendimento Ativo
+              WhatsApp RJ: {WHATSAPP_DISPLAY}
             </span>
           </div>
         </div>
@@ -85,7 +86,7 @@ export default function Footer() {
         {/* Col 2: Serviços Chave */}
         <div className="md:col-span-3 space-y-4">
           <p className="font-mono text-xs text-emerald-400 font-bold uppercase tracking-wider">
-            Serviços Chave
+            Serviços Chave no RJ
           </p>
           <ul className="space-y-2.5 text-slate-400 text-xs font-semibold">
             <li>
@@ -115,61 +116,34 @@ export default function Footer() {
             </li>
             <li>
               <Link to="/servicos" className="text-emerald-400 hover:text-emerald-300 transition-colors">
-                Ver todos os serviços →
+                Ver todos os 28 serviços →
               </Link>
             </li>
           </ul>
         </div>
 
-        {/* Col 3: Regiões Ativas */}
+        {/* Col 3: Regiões do Rio de Janeiro */}
         <div className="md:col-span-2 space-y-4">
           <p className="font-mono text-xs text-emerald-400 font-bold uppercase tracking-wider">
-            Regiões Ativas
+            Regiões do RJ
           </p>
-          <ul className="space-y-2.5 text-slate-400 text-xs font-semibold">
+          <ul className="space-y-2 text-slate-400 text-xs font-semibold">
+            {REGIONS.slice(0, 6).map((reg) => (
+              <li key={reg.slug}>
+                <Link
+                  to={`/regioes/${reg.slug}`}
+                  className="hover:text-white transition-colors flex items-center justify-between gap-2"
+                >
+                  <span className="truncate">{reg.name}</span>
+                  <span className="text-[10px] bg-slate-800 text-slate-300 py-0.5 px-1.5 rounded shrink-0">
+                    {reg.featuredCities.length}
+                  </span>
+                </Link>
+              </li>
+            ))}
             <li>
-              <Link
-                to="/regioes/sudeste"
-                className="hover:text-white transition-colors flex items-center justify-between"
-              >
-                <span>Sudeste</span>
-                <span className="text-[10px] bg-slate-800 text-slate-300 py-0.5 px-1.5 rounded">SP, RJ, MG, ES</span>
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/regioes/sul"
-                className="hover:text-white transition-colors flex items-center justify-between"
-              >
-                <span>Sul</span>
-                <span className="text-[10px] bg-slate-800 text-slate-300 py-0.5 px-1.5 rounded">PR, RS, SC</span>
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/regioes/centro-oeste"
-                className="hover:text-white transition-colors flex items-center justify-between"
-              >
-                <span>Centro-Oeste</span>
-                <span className="text-[10px] bg-slate-800 text-slate-300 py-0.5 px-1.5 rounded">DF, GO, MT, MS</span>
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/regioes/nordeste"
-                className="hover:text-white transition-colors flex items-center justify-between"
-              >
-                <span>Nordeste</span>
-                <span className="text-[10px] bg-slate-800 text-slate-300 py-0.5 px-1.5 rounded">9 Estados</span>
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/regioes/norte"
-                className="hover:text-white transition-colors flex items-center justify-between"
-              >
-                <span>Norte</span>
-                <span className="text-[10px] bg-slate-800 text-slate-300 py-0.5 px-1.5 rounded">7 Estados</span>
+              <Link to="/rj" className="text-emerald-400 hover:text-emerald-300 transition-colors">
+                Ver 92 municípios →
               </Link>
             </li>
           </ul>
@@ -192,8 +166,13 @@ export default function Footer() {
               </Link>
             </li>
             <li>
+              <Link to="/rj" className="flex items-center gap-2 hover:text-white transition-colors">
+                <Shield className="w-4 h-4 text-emerald-400" /> 92 Municípios do RJ
+              </Link>
+            </li>
+            <li>
               <Link to="/regioes" className="flex items-center gap-2 hover:text-white transition-colors">
-                <Shield className="w-4 h-4 text-emerald-400" /> Mapa de Regiões
+                <Shield className="w-4 h-4 text-emerald-400" /> Regiões do Rio de Janeiro
               </Link>
             </li>
             <li>
@@ -207,8 +186,8 @@ export default function Footer() {
 
       {/* Footer bottom line */}
       <div className="max-w-7xl mx-auto mt-16 pt-6 border-t border-slate-800 text-center text-slate-500 text-xs font-mono">
-        © 2026 Quarto Sala Serviços Ltda — CNPJ 00.000.000/0001-00 — Atendimento Local em Conformidade com as
-        Obrigações Técnicas e LGPD. Todos os direitos reservados.
+        © 2026 Quarto Sala Serviços — Atendimento em todos os 92 municípios do Estado do Rio de Janeiro (RJ) • WhatsApp{' '}
+        {WHATSAPP_DISPLAY}. Todos os direitos reservados.
       </div>
     </footer>
   );

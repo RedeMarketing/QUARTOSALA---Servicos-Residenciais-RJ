@@ -65,10 +65,14 @@ function injectMetadataAndHtml(template, appHtml, metadata) {
 
 function getRoutePriority(routePath) {
   if (routePath === '/') return { priority: '1.0', changefreq: 'daily' };
-  if (routePath === '/servicos' || routePath === '/regioes') {
+  if (routePath === '/servicos' || routePath === '/regioes' || routePath === '/rj') {
     return { priority: '0.9', changefreq: 'weekly' };
   }
-  if (routePath.startsWith('/servicos/') || routePath.startsWith('/regioes/')) {
+  if (
+    routePath.startsWith('/servicos/') ||
+    routePath.startsWith('/regioes/') ||
+    (routePath.startsWith('/rj/') && routePath.split('/').filter(Boolean).length === 2)
+  ) {
     return { priority: '0.85', changefreq: 'weekly' };
   }
   return { priority: '0.8', changefreq: 'weekly' };
