@@ -1,0 +1,6 @@
+{
+  "name": "QUARTO SALA Serviços Residenciais",
+  "description": "Contrate profissionais de confiança para serviços residenciais e condominiais. Limpeza, elétrica, pintura, reformas e jardinagem com orçamento direto via WhatsApp sem comissão.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
