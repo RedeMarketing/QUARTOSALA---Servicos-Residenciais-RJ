@@ -10,7 +10,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { Link } from '../utils/navigation.jsx';
-import { SERVICES } from '../data/catalog.js';
+import { SERVICES, isValidCombinedRoute } from '../data/catalog.js';
 import WhatsAppQuoteBox from '../components/WhatsAppQuoteBox.jsx';
 
 export default function LocalServicePage({ cityInfo, service }) {
@@ -141,19 +141,25 @@ export default function LocalServicePage({ cityInfo, service }) {
                 </Link>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {otherServicesInCity.map((srv) => (
-                  <Link
-                    key={srv.slug}
-                    to={`/rj/${cityInfo.citySlug}/${srv.slug}`}
-                    className="p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200/70 hover:border-emerald-300 text-xs font-bold text-slate-700 hover:text-[#2B6E4F] flex items-center justify-between transition-all"
-                  >
-                    <span className="flex items-center gap-2">
-                      <span>{srv.icon}</span>
-                      {srv.title} em {cityInfo.city}
-                    </span>
-                    <ChevronRight className="w-3.5 h-3.5 shrink-0" />
-                  </Link>
-                ))}
+                {otherServicesInCity.map((srv) => {
+                  const hasCombinedPage = isValidCombinedRoute(cityInfo.citySlug, srv.slug);
+                  const targetUrl = hasCombinedPage
+                    ? `/rj/${cityInfo.citySlug}/${srv.slug}`
+                    : `/servicos/${srv.slug}`;
+                  return (
+                    <Link
+                      key={srv.slug}
+                      to={targetUrl}
+                      className="p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200/70 hover:border-emerald-300 text-xs font-bold text-slate-700 hover:text-[#2B6E4F] flex items-center justify-between transition-all"
+                    >
+                      <span className="flex items-center gap-2">
+                        <span>{srv.icon}</span>
+                        {hasCombinedPage ? `${srv.title} em ${cityInfo.city}` : srv.title}
+                      </span>
+                      <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+                    </Link>
+                  );
+                })}
               </div>
             </div>
           </div>

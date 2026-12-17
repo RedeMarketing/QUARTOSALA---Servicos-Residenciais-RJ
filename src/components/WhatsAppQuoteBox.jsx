@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { CheckCircle2, MessageCircle } from 'lucide-react';
 import { SERVICES, WHATSAPP_NUMBER } from '../data/catalog.js';
 
@@ -14,6 +14,14 @@ export default function WhatsAppQuoteBox({
   const [servicoSlug, setServicoSlug] = useState(defaultServiceSlug);
   const [detalhes, setDetalhes] = useState('');
   const [sent, setSent] = useState(false);
+
+  useEffect(() => {
+    setCidade(defaultCityLabel);
+  }, [defaultCityLabel]);
+
+  useEffect(() => {
+    setServicoSlug(defaultServiceSlug);
+  }, [defaultServiceSlug]);
 
   const selectedService = SERVICES.find((s) => s.slug === servicoSlug) || SERVICES[0];
 
@@ -72,7 +80,7 @@ export default function WhatsAppQuoteBox({
               required
               value={whatsapp}
               onChange={(e) => setWhatsapp(e.target.value)}
-              placeholder="(22) 92012-7037"
+              placeholder="Seu WhatsApp"
               className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#2B6E4F]"
             />
           </div>
@@ -85,7 +93,7 @@ export default function WhatsAppQuoteBox({
               required
               value={cidade}
               onChange={(e) => setCidade(e.target.value)}
-              placeholder="Ex: Maricá (RJ)"
+              placeholder="Seu município (RJ)"
               className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#2B6E4F]"
             />
           </div>

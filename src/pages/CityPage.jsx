@@ -11,7 +11,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { Link } from '../utils/navigation.jsx';
-import { REGIONS, SERVICES, getRegionBySlug } from '../data/catalog.js';
+import { REGIONS, SERVICES, getRegionBySlug, isValidCombinedRoute } from '../data/catalog.js';
 import WhatsAppQuoteBox from '../components/WhatsAppQuoteBox.jsx';
 
 export default function CityPage({ cityInfo }) {
@@ -130,7 +130,7 @@ export default function CityPage({ cityInfo }) {
                     Buscar Serviços em {cityInfo.city} ({filteredServices.length})
                   </h2>
                   <p className="text-xs text-slate-500 font-medium mt-1">
-                    Selecione qualquer especialidade abaixo para abrir a página local em {cityInfo.city}.
+                    Selecione qualquer especialidade abaixo para ver detalhes do serviço e solicitar orçamento em {cityInfo.city}.
                   </p>
                 </div>
                 <div className="relative w-full sm:w-64">
@@ -171,26 +171,32 @@ export default function CityPage({ cityInfo }) {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {filteredServices.map((srv) => (
-                  <Link
-                    key={srv.slug}
-                    to={`/rj/${cityInfo.citySlug}/${srv.slug}`}
-                    className="p-3.5 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200/70 hover:border-emerald-300 transition-all flex items-center justify-between group"
-                  >
-                    <div className="flex items-center gap-2.5 overflow-hidden">
-                      <span className="text-lg shrink-0">{srv.icon}</span>
-                      <div className="truncate">
-                        <p className="text-xs font-extrabold text-slate-800 group-hover:text-[#2B6E4F] truncate">
-                          {srv.title} em {cityInfo.city}
-                        </p>
-                        <span className="text-[10px] text-slate-400 font-semibold block truncate">
-                          {srv.priceRange}
-                        </span>
+                {filteredServices.map((srv) => {
+                  const hasCombinedPage = isValidCombinedRoute(cityInfo.citySlug, srv.slug);
+                  const targetUrl = hasCombinedPage
+                    ? `/rj/${cityInfo.citySlug}/${srv.slug}`
+                    : `/servicos/${srv.slug}`;
+                  return (
+                    <Link
+                      key={srv.slug}
+                      to={targetUrl}
+                      className="p-3.5 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200/70 hover:border-emerald-300 transition-all flex items-center justify-between group"
+                    >
+                      <div className="flex items-center gap-2.5 overflow-hidden">
+                        <span className="text-lg shrink-0">{srv.icon}</span>
+                        <div className="truncate">
+                          <p className="text-xs font-extrabold text-slate-800 group-hover:text-[#2B6E4F] truncate">
+                            {hasCombinedPage ? `${srv.title} em ${cityInfo.city}` : srv.title}
+                          </p>
+                          <span className="text-[10px] text-slate-400 font-semibold block truncate">
+                            {srv.priceRange}
+                          </span>
+                        </div>
                       </div>
-                    </div>
-                    <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#2B6E4F] shrink-0 ml-2" />
-                  </Link>
-                ))}
+                      <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#2B6E4F] shrink-0 ml-2" />
+                    </Link>
+                  );
+                })}
               </div>
 
               {filteredServices.length === 0 && (

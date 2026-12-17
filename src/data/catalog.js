@@ -277,7 +277,7 @@ export const SERVICES = [
     ],
   },
   {
-    slug: 'terapeuta-occupacional',
+    slug: 'terapeuta-ocupacional',
     title: 'Terapeuta Ocupacional',
     categoryId: 'cuidadores',
     categoryName: 'Cuidadores e Saúde',
@@ -1062,6 +1062,22 @@ export function getCityInfo(uf, citySlug) {
     regionSlug: 'regiao-metropolitana',
     regionName: 'Região Metropolitana',
   };
+}
+
+export function getLocalServiceLink(citySlug, serviceSlug) {
+  const normCity = (citySlug || '').toLowerCase();
+  const normService = (serviceSlug || '').toLowerCase();
+  for (const list of Object.values(LOCAL_SERVICE_LINKS)) {
+    const match = list.find(
+      (item) => item.citySlug === normCity && item.serviceSlug === normService
+    );
+    if (match) return match;
+  }
+  return null;
+}
+
+export function isValidCombinedRoute(citySlug, serviceSlug) {
+  return Boolean(getLocalServiceLink(citySlug, serviceSlug));
 }
 
 export function getAllStaticRoutes() {

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Sparkles, Search, MapPin, ShieldCheck, CheckCircle2, Users } from 'lucide-react';
-import { REGIONS } from '../data/catalog.js';
+import { CATEGORIES, REGIONS, SERVICES, isValidCombinedRoute } from '../data/catalog.js';
 import { useRouter } from '../utils/navigation.jsx';
 
 export default function Hero({ onSearch }) {
@@ -15,7 +15,11 @@ export default function Hero({ onSearch }) {
     }
 
     if (selectedService && selectedCity) {
-      navigate(`/rj/${selectedCity}/${selectedService}`);
+      if (isValidCombinedRoute(selectedCity, selectedService)) {
+        navigate(`/rj/${selectedCity}/${selectedService}`);
+      } else {
+        navigate(`/rj/${selectedCity}`);
+      }
       return;
     }
 
@@ -80,44 +84,15 @@ export default function Hero({ onSearch }) {
                   className="bg-transparent text-xs sm:text-sm font-semibold text-slate-700 w-full focus:outline-none cursor-pointer"
                 >
                   <option value="">Selecione o Serviço...</option>
-                  <optgroup label="🧹 Limpeza e Conservação">
-                    <option value="faxineira">🧹 Faxineira Residencial</option>
-                    <option value="limpeza-condominio">🏢 Limpeza de Condomínio</option>
-                    <option value="limpeza-pos-obra">🏗️ Limpeza Pós-Obra</option>
-                    <option value="higienizacao-estofados">🛋️ Higienização de Estofados</option>
-                    <option value="limpeza-caixa-dagua">💧 Limpeza de Caixa d'Água</option>
-                    <option value="lavanderia">👕 Lavanderia e Passadoria</option>
-                  </optgroup>
-                  <optgroup label="👵 Cuidadores e Saúde">
-                    <option value="cuidador-idosos">👴 Cuidador de Idosos</option>
-                    <option value="acompanhante-hospitalar">🏥 Acompanhante Hospitalar</option>
-                    <option value="baba">👶 Babá</option>
-                    <option value="enfermeiro-domiciliar">💉 Enfermeiro Domiciliar</option>
-                    <option value="terapeuta-occupacional">🧠 Terapeuta Ocupacional</option>
-                  </optgroup>
-                  <optgroup label="🌿 Jardinagem e Paisagismo">
-                    <option value="jardinagem">🌸 Jardinagem Residencial</option>
-                    <option value="paisagismo">🌳 Paisagismo</option>
-                    <option value="corte-grama">✂️ Corte de Grama</option>
-                    <option value="podacao-arvores">✂️🌳 Podação de Árvores</option>
-                    <option value="irrigacao">💦 Irrigação Automática</option>
-                  </optgroup>
-                  <optgroup label="🔧 Manutenção e Reformas">
-                    <option value="eletricista">⚡ Eletricista</option>
-                    <option value="encanador">🔧 Encanador</option>
-                    <option value="pintor">🎨 Pintor</option>
-                    <option value="reforma-residencial">🏠 Reforma Residencial</option>
-                    <option value="pequenos-reparos">🛠️ Pequenos Reparos</option>
-                    <option value="ar-condicionado">❄️ Instalação de Ar Condicionado</option>
-                    <option value="montador-moveis">🪑 Montador de Móveis</option>
-                  </optgroup>
-                  <optgroup label="🏢 Serviços para Condomínios">
-                    <option value="portaria-remota">📹 Portaria Remota</option>
-                    <option value="limpeza-areas-comuns">🧹 Limpeza de Áreas Comuns</option>
-                    <option value="manutencao-elevadores">🔼 Manutenção de Elevadores</option>
-                    <option value="seguranca-condominio">🔒 Segurança Patrimonial</option>
-                    <option value="gestao-condominios">📊 Gestão de Condomínios</option>
-                  </optgroup>
+                  {CATEGORIES.map((cat) => (
+                    <optgroup key={cat.id} label={`${cat.icon} ${cat.name}`}>
+                      {SERVICES.filter((srv) => srv.categoryId === cat.id).map((srv) => (
+                        <option key={srv.slug} value={srv.slug}>
+                          {srv.icon} {srv.title}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))}
                 </select>
               </div>
 

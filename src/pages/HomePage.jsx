@@ -4,33 +4,21 @@ import CategoryGrid from '../components/CategoryGrid.jsx';
 import CityLinksGrid from '../components/CityLinksGrid.jsx';
 import { Link } from '../utils/navigation.jsx';
 import {
-  REGIONS,
+  CATEGORIES,
   SERVICES,
   WHATSAPP_NUMBER,
   WHATSAPP_DISPLAY,
-  WHATSAPP_SCHEMA_TEL,
   CONTACT_EMAIL,
-  getCityInfo,
 } from '../data/catalog.js';
 import {
-  Globe,
-  MapPin,
   Clock,
   Send,
   Mail,
-  ShieldCheck,
-  Eye,
-  Code,
   CheckCircle2,
-  HelpCircle,
   Briefcase,
 } from 'lucide-react';
 
 export default function HomePage() {
-  const [selectedService, setSelectedService] = useState('faxineira');
-  const [selectedCity, setSelectedCity] = useState('rio-de-janeiro');
-  const [previewMode, setPreviewMode] = useState('visual');
-
   const [onboardingTab, setOnboardingTab] = useState('cliente');
   const [clientForm, setClientForm] = useState({
     nome: '',
@@ -41,52 +29,38 @@ export default function HomePage() {
     data: '',
     periodo: 'Manhã',
     descricao: '',
-    lgpd: true,
+    lgpd: false,
   });
 
   const [proForm, setProForm] = useState({
     nome: '',
     email: '',
     whatsapp: '',
-    cidade: 'Maricá (RJ)',
-    categoria: 'manutencao',
+    cidade: '',
+    categoria: 'eletricista',
     experiencia: '3-5 anos',
-    lgpd: true,
+    lgpd: false,
   });
 
   const [submittedMessage, setSubmittedMessage] = useState(null);
   const [contactMessage, setContactMessage] = useState('');
   const [activeChannel, setActiveChannel] = useState('Atendimento');
 
-  const currentCityInfo = getCityInfo('rj', selectedCity);
-  const currentCity = {
-    name: currentCityInfo.city,
-    state: 'RJ',
-    price: currentCityInfo.price,
-  };
-
-  const selectedServiceObj = SERVICES.find((s) => s.slug === selectedService) || SERVICES[0];
-  const currentServiceName = selectedServiceObj.title;
-
-  const handleHeroSearch = (service, city) => {
+  const handleHeroSearch = (service) => {
     if (service) {
-      setSelectedService(service);
       setClientForm((prev) => ({ ...prev, servico: service }));
-    }
-    if (city) {
-      setSelectedCity(city);
     }
   };
 
   const handleCategorySelectService = (serviceSlug) => {
-    setSelectedService(serviceSlug);
     setClientForm((prev) => ({ ...prev, servico: serviceSlug }));
   };
 
   const handleClientSubmit = (e) => {
     e.preventDefault();
+    const chosenService = SERVICES.find((s) => s.slug === clientForm.servico) || SERVICES[0];
     const textMsg = encodeURIComponent(
-      `Olá! Gostaria de um orçamento para ${currentServiceName} em ${currentCity.name} (RJ).\nNome: ${clientForm.nome}\nData preferida: ${clientForm.data || 'A combinar'}\nPeríodo: ${clientForm.periodo}\nBairro/CEP: ${clientForm.cep}\nDetalhes: ${clientForm.descricao || 'Padrão'}`
+      `Olá! Gostaria de um orçamento para ${chosenService.title} (${clientForm.cep || 'RJ'}).\nNome: ${clientForm.nome}\nWhatsApp: ${clientForm.whatsapp}\nData preferida: ${clientForm.data || 'A combinar'}\nPeríodo: ${clientForm.periodo}\nBairro/CEP: ${clientForm.cep}\nDetalhes: ${clientForm.descricao || 'Padrão'}`
     );
     setSubmittedMessage(
       `Solicitação enviada com sucesso para ${clientForm.nome}! Redirecionando para o WhatsApp do atendimento...`
@@ -98,8 +72,9 @@ export default function HomePage() {
 
   const handleProSubmit = (e) => {
     e.preventDefault();
+    const chosenProService = SERVICES.find((s) => s.slug === proForm.categoria) || SERVICES[0];
     const textMsg = encodeURIComponent(
-      `Olá! Quero me cadastrar como profissional no RJ pela Quarto Sala.\nNome: ${proForm.nome}\nEspecialidade: ${proForm.categoria}\nMunicípio (RJ): ${proForm.cidade}\nExperiência: ${proForm.experiencia}`
+      `Olá! Quero me cadastrar como profissional no RJ pela Quarto Sala.\nNome: ${proForm.nome}\nWhatsApp: ${proForm.whatsapp}\nEspecialidade: ${chosenProService.title}\nMunicípio (RJ): ${proForm.cidade}\nExperiência: ${proForm.experiencia}`
     );
     setSubmittedMessage(
       `Cadastro iniciado, ${proForm.nome}! Vamos conectar seu perfil aos clientes do seu município no RJ via WhatsApp.`
@@ -125,277 +100,8 @@ export default function HomePage() {
 
       <CityLinksGrid />
 
-      {/* Interactive Local Landing Preview Section */}
-      <section id="para-clientes" className="py-24 bg-white border-b border-slate-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#2B6E4F] bg-emerald-50 px-3 py-1 rounded-full">
-              Consulta Personalizada por Cidade
-            </span>
-            <h2 className="text-3xl md:text-5xl font-extrabold text-[#0f172a] tracking-tight mt-4">
-              Página de Atendimento na Sua Localidade
-            </h2>
-            <p className="text-slate-500 font-medium text-sm sm:text-base mt-2">
-              Veja como funciona o atendimento direto para o serviço e cidade selecionados, ou acesse diretamente a página dedicada da sua localidade.
-            </p>
-          </div>
-
-          {/* City & Service Selector Bar */}
-          <div className="bg-slate-50 border border-slate-200/60 rounded-3xl p-5 mb-8 flex flex-col md:flex-row items-center gap-4 justify-between">
-            <div className="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">
-              <div className="flex flex-col w-full sm:w-auto">
-                <label className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-1.5 pl-1">
-                  Selecione um Município (RJ)
-                </label>
-                <select
-                  value={selectedCity}
-                  onChange={(e) => setSelectedCity(e.target.value)}
-                  className="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#2B6E4F] min-w-[220px]"
-                >
-                  {REGIONS.map((region) => (
-                    <optgroup key={region.slug} label={region.name}>
-                      {region.featuredCities.map((city) => (
-                        <option key={city.citySlug} value={city.citySlug}>
-                          {city.city} (RJ)
-                        </option>
-                      ))}
-                    </optgroup>
-                  ))}
-                </select>
-              </div>
-
-              <div className="flex flex-col w-full sm:w-auto">
-                <label className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-1.5 pl-1">
-                  Selecione um Serviço
-                </label>
-                <select
-                  value={selectedService}
-                  onChange={(e) => setSelectedService(e.target.value)}
-                  className="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#2B6E4F] min-w-[220px]"
-                >
-                  {SERVICES.map((srv) => (
-                    <option key={srv.slug} value={srv.slug}>
-                      {srv.icon} {srv.title}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            <div className="flex gap-2 w-full sm:w-auto self-end md:self-center flex-wrap">
-              <button
-                type="button"
-                onClick={() => setPreviewMode('visual')}
-                className={`flex items-center gap-1.5 px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all cursor-pointer ${
-                  previewMode === 'visual'
-                    ? 'bg-[#2B6E4F] text-white shadow-sm'
-                    : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'
-                }`}
-              >
-                <Eye className="w-4 h-4" /> Ver Página Visual
-              </button>
-              <button
-                type="button"
-                onClick={() => setPreviewMode('schema')}
-                className={`flex items-center gap-1.5 px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all cursor-pointer ${
-                  previewMode === 'schema'
-                    ? 'bg-[#2B6E4F] text-white shadow-sm'
-                    : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'
-                }`}
-              >
-                <Code className="w-4 h-4" /> Inspecionar Schema.org
-              </button>
-            </div>
-          </div>
-
-          {/* Browser Mockup Window */}
-          <div className="border border-slate-200 rounded-3xl overflow-hidden shadow-xl bg-white">
-            <div className="bg-slate-100 px-4 py-3 border-b border-slate-200 flex items-center gap-3">
-              <div className="flex gap-1.5 shrink-0">
-                <span className="w-3 h-3 rounded-full bg-red-400 inline-block" />
-                <span className="w-3 h-3 rounded-full bg-yellow-400 inline-block" />
-                <span className="w-3 h-3 rounded-full bg-green-400 inline-block" />
-              </div>
-              <div className="bg-white border border-slate-200/70 rounded-lg px-3 py-1 text-xs text-slate-400 font-medium select-none truncate flex items-center gap-1.5 flex-1 max-w-xl">
-                <Globe className="w-3.5 h-3.5 text-slate-400" />
-                <span className="text-slate-700 font-semibold font-mono text-[11px]">
-                  https://www.quartosalaservicos.com.br/rj/{selectedCity}/{selectedService}/
-                </span>
-              </div>
-              <div className="hidden sm:flex items-center gap-1 text-[10px] font-bold text-slate-400 select-none">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" /> ATENDIMENTO CERTIFICADO
-              </div>
-            </div>
-
-            <div className="p-6 bg-slate-50 min-h-[460px] max-h-[600px] overflow-y-auto">
-              {previewMode === 'visual' ? (
-                <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6 max-w-3xl mx-auto text-left">
-                  <div className="bg-[#f0f9ff] text-[#0369a1] border border-[#bae6fd] p-3 rounded-xl text-[10px] sm:text-xs font-semibold leading-normal font-mono">
-                    <strong>Meta tags para {currentCity.name}:</strong>
-                    <br />
-                    &lt;title&gt;{currentServiceName} em {currentCity.name} ({currentCity.state}) | Quarto Sala Serviços&lt;/title&gt;
-                    <br />
-                    &lt;meta name="description" content="Contrate {currentServiceName} de confiança em {currentCity.name} ({currentCity.state}). Atendimento rápido para residências e condomínios com orçamento direto via WhatsApp." /&gt;
-                  </div>
-
-                  <div className="space-y-2 border-b border-slate-100 pb-5">
-                    <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight">
-                      {currentServiceName} em {currentCity.name} — Contrate com Contato Direto
-                    </h3>
-                    <h4 className="text-sm sm:text-base font-semibold text-[#2B6E4F]">
-                      Especialistas qualificados perto de você em {currentCity.name} ({currentCity.state}) com resposta ágil.
-                    </h4>
-                  </div>
-
-                  <div className="space-y-3">
-                    <h4 className="text-xs font-bold uppercase tracking-widest text-slate-400">
-                      Visão Geral do Atendimento Local
-                    </h4>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
-                      Buscando especialistas em <strong>{currentServiceName}</strong> em{' '}
-                      <strong>
-                        {currentCity.name} ({currentCity.state})
-                      </strong>
-                      ? A Quarto Sala Serviços reúne profissionais selecionados com histórico de avaliações positivas para
-                      residências, apartamentos e condomínios. Sem intermediários burocráticos ou taxas surpresa, você
-                      negocia diretamente pelo WhatsApp.
-                    </p>
-                  </div>
-
-                  <div className="pt-3 space-y-3">
-                    <h4 className="text-xs font-bold uppercase tracking-widest text-slate-400">
-                      Prestadores Disponíveis em {currentCity.name}
-                    </h4>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="bg-slate-50 p-4 rounded-xl border border-slate-100 flex items-center justify-between">
-                        <div>
-                          <p className="font-extrabold text-slate-800 text-xs sm:text-sm">Marcos Silva Azevedo</p>
-                          <p className="text-[11px] text-[#2B6E4F] font-bold">Especialista em {currentServiceName}</p>
-                          <div className="flex items-center gap-1.5 mt-1 text-[11px] text-slate-400 font-bold">
-                            <span>⭐ 4.98</span>
-                            <span>(29 avaliações)</span>
-                          </div>
-                        </div>
-                        <span className="text-[10px] bg-emerald-100 text-[#2B6E4F] py-1 px-2.5 rounded-full font-bold">
-                          DISPONÍVEL
-                        </span>
-                      </div>
-
-                      <div className="bg-slate-50 p-4 rounded-xl border border-slate-100 flex items-center justify-between">
-                        <div>
-                          <p className="font-extrabold text-slate-800 text-xs sm:text-sm">Juliana Prates Reis</p>
-                          <p className="text-[11px] text-[#2B6E4F] font-bold">Especialista em {currentServiceName}</p>
-                          <div className="flex items-center gap-1.5 mt-1 text-[11px] text-slate-400 font-bold">
-                            <span>⭐ 4.92</span>
-                            <span>(18 avaliações)</span>
-                          </div>
-                        </div>
-                        <span className="text-[10px] bg-emerald-100 text-[#2B6E4F] py-1 px-2.5 rounded-full font-bold">
-                          DISPONÍVEL
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-5 border-t border-slate-100">
-                    <div>
-                      <h4 className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-2">
-                        Área de Atendimento
-                      </h4>
-                      <div className="bg-slate-100 border border-slate-200 h-28 rounded-xl flex items-center justify-center relative overflow-hidden">
-                        <div className="text-center p-3">
-                          <MapPin className="w-5 h-5 text-red-500 mx-auto mb-1" />
-                          <p className="text-xs font-bold text-slate-700">
-                            Cobertura total em {currentCity.name} ({currentCity.state})
-                          </p>
-                          <span className="text-[10px] text-slate-500">
-                            Atendimento a bairros centrais e regiões metropolitanas
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div>
-                      <h4 className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-2">
-                        Dúvidas Frequentes
-                      </h4>
-                      <div className="space-y-2">
-                        <div className="bg-slate-50 px-3 py-2 rounded-lg border border-slate-100 text-[11px]">
-                          <p className="font-bold text-slate-800 flex items-center gap-1">
-                            <HelpCircle className="w-3.5 h-3.5 text-[#2B6E4F]" />
-                            Como é feito o pagamento?
-                          </p>
-                          <p className="text-slate-500 mt-0.5">
-                            Direto com o profissional via Pix ou cartão, sem comissão oculta.
-                          </p>
-                        </div>
-                        <div className="bg-slate-50 px-3 py-2 rounded-lg border border-slate-100 text-[11px]">
-                          <p className="font-bold text-slate-800 flex items-center gap-1">
-                            <Clock className="w-3.5 h-3.5 text-[#2B6E4F]" />
-                            Qual o prazo de retorno?
-                          </p>
-                          <p className="text-slate-500 mt-0.5">
-                            Retorno médio em até 60 minutos pelo WhatsApp.
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="pt-5 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
-                    <p className="text-[11px] font-mono text-[#0f172a] font-bold uppercase">
-                      📋 Preço Estimado em {currentCity.name}:{' '}
-                      <span className="text-[#2B6E4F]">{currentCity.price}</span>
-                    </p>
-                    <Link
-                      to={`/rj/${selectedCity}/${selectedService}`}
-                      className="bg-[#2B6E4F] hover:bg-[#20533c] text-white font-extrabold text-xs uppercase tracking-wider px-6 py-3 rounded-full shadow-md transition-all active:scale-95"
-                    >
-                      🚀 Abrir Página de {currentCity.name}
-                    </Link>
-                  </div>
-                </div>
-              ) : (
-                <div className="bg-slate-900 text-emerald-400 font-mono text-xs p-6 rounded-2xl overflow-x-auto text-left leading-relaxed">
-                  <pre>
-{`{
-  "@context": "https://schema.org",
-  "@type": "Service",
-  "name": "${currentServiceName} em ${currentCity.name}",
-  "serviceType": "${currentServiceName}",
-  "provider": {
-    "@type": "LocalBusiness",
-    "name": "Quarto Sala Serviços - ${currentCity.name}",
-    "telephone": "${WHATSAPP_SCHEMA_TEL}",
-    "areaServed": {
-      "@type": "City",
-      "name": "${currentCity.name}",
-      "addressRegion": "RJ",
-      "addressCountry": "BR"
-    }
-  },
-  "areaServed": "${currentCity.name}, RJ",
-  "offers": {
-    "@type": "Offer",
-    "priceCurrency": "BRL",
-    "description": "Tabela de mercado estimada: ${currentCity.price}"
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.95",
-    "reviewCount": "47"
-  }
-}`}
-                  </pre>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Lead Onboarding Section */}
-      <section id="cadastro-cliente" className="py-24 bg-[#f8fafc] border-b border-slate-100">
+      <section id="cadastro-cliente" className="scroll-mt-24 py-24 bg-[#f8fafc] border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="text-xs font-bold uppercase tracking-widest text-[#2B6E4F] bg-emerald-50 px-3 py-1 rounded-full">
@@ -493,7 +199,7 @@ export default function HomePage() {
                       value={clientForm.whatsapp}
                       onChange={(e) => setClientForm({ ...clientForm, whatsapp: e.target.value })}
                       className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#2B6E4F] transition-colors"
-                      placeholder="(22) 92012-7037"
+                      placeholder="Seu WhatsApp"
                     />
                   </div>
                   <div className="flex flex-col">
@@ -506,7 +212,7 @@ export default function HomePage() {
                       value={clientForm.cep}
                       onChange={(e) => setClientForm({ ...clientForm, cep: e.target.value })}
                       className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#2B6E4F] transition-colors"
-                      placeholder="Ex: Centro, Maricá ou Copacabana (RJ)"
+                      placeholder="Seu bairro ou CEP no RJ"
                     />
                   </div>
                 </div>
@@ -522,17 +228,15 @@ export default function HomePage() {
                       onChange={(e) => setClientForm({ ...clientForm, servico: e.target.value })}
                       className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-700 text-xs font-semibold focus:outline-none focus:border-[#2B6E4F] transition-colors cursor-pointer"
                     >
-                      <option value="faxineira">🧹 Faxineira Residencial</option>
-                      <option value="limpeza-condominio">🏢 Limpeza de Condomínio</option>
-                      <option value="limpeza-pos-obra">🏗️ Limpeza Pós-Obra</option>
-                      <option value="higienizacao-estofados">🛋️ Higienização de Estofados</option>
-                      <option value="cuidador-idosos">👴 Cuidador de Idosos</option>
-                      <option value="jardinagem">🌸 Jardinagem Residencial</option>
-                      <option value="eletricista">⚡ Eletricista</option>
-                      <option value="encanador">🔧 Encanador</option>
-                      <option value="pintor">🎨 Pintor</option>
-                      <option value="reforma-residencial">🏠 Reforma Residencial</option>
-                      <option value="ar-condicionado">❄️ Ar Condicionado</option>
+                      {CATEGORIES.map((cat) => (
+                        <optgroup key={cat.id} label={`${cat.icon} ${cat.name}`}>
+                          {SERVICES.filter((srv) => srv.categoryId === cat.id).map((srv) => (
+                            <option key={srv.slug} value={srv.slug}>
+                              {srv.icon} {srv.title}
+                            </option>
+                          ))}
+                        </optgroup>
+                      ))}
                     </select>
                   </div>
 
@@ -641,7 +345,7 @@ export default function HomePage() {
                       value={proForm.whatsapp}
                       onChange={(e) => setProForm({ ...proForm, whatsapp: e.target.value })}
                       className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#2B6E4F] transition-colors"
-                      placeholder="(22) 92012-7037"
+                      placeholder="Seu WhatsApp"
                     />
                   </div>
                 </div>
@@ -649,7 +353,7 @@ export default function HomePage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="flex flex-col">
                     <label className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-1.5 pl-1">
-                      Especialidade Principal *
+                      Serviço / Especialidade Principal *
                     </label>
                     <select
                       required
@@ -657,12 +361,15 @@ export default function HomePage() {
                       onChange={(e) => setProForm({ ...proForm, categoria: e.target.value })}
                       className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-700 text-xs font-semibold focus:outline-none focus:border-[#2B6E4F] cursor-pointer"
                     >
-                      <option value="limpeza">🧹 Limpeza e Conservação</option>
-                      <option value="manutencao">⚡ Elétrica / Hidráulica / Manutenção</option>
-                      <option value="pintura">🎨 Pintura e Reformas</option>
-                      <option value="jardinagem">🌿 Jardinagem e Paisagismo</option>
-                      <option value="cuidadores">👵 Cuidadores e Saúde</option>
-                      <option value="condominios">🏢 Serviços Condominiais</option>
+                      {CATEGORIES.map((cat) => (
+                        <optgroup key={cat.id} label={`${cat.icon} ${cat.name}`}>
+                          {SERVICES.filter((srv) => srv.categoryId === cat.id).map((srv) => (
+                            <option key={srv.slug} value={srv.slug}>
+                              {srv.icon} {srv.title}
+                            </option>
+                          ))}
+                        </optgroup>
+                      ))}
                     </select>
                   </div>
 
@@ -676,7 +383,7 @@ export default function HomePage() {
                       value={proForm.cidade}
                       onChange={(e) => setProForm({ ...proForm, cidade: e.target.value })}
                       className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#2B6E4F] transition-colors"
-                      placeholder="Ex: Maricá, Niterói ou Rio de Janeiro (RJ)"
+                      placeholder="Seu município no RJ"
                     />
                   </div>
                 </div>
@@ -724,7 +431,7 @@ export default function HomePage() {
       </section>
 
       {/* Contact Channels Section */}
-      <section id="contato" className="py-24 bg-white border-b border-slate-100">
+      <section id="contato" className="scroll-mt-24 py-24 bg-white border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="text-xs font-bold uppercase tracking-widest text-[#2B6E4F] bg-emerald-50 px-3 py-1 rounded-full">

@@ -14,60 +14,97 @@ const app = express();
 app.set('trust proxy', true);
 const port = Number(process.env.PORT) || 3000;
 
-// 1. Canonical domain redirect (quartosalaservicos.com.br -> www.quartosalaservicos.com.br) without breaking *.hostingersite.com preview
-app.use((req, res, next) => {
-  const host = (req.headers['x-forwarded-host'] || req.headers.host || '').toString().split(',')[0].trim();
-  const proto = (req.headers['x-forwarded-proto'] || req.protocol || 'https').toString().split(',')[0].trim();
+function sendNotFound(res) {
+  const notFoundFile = path.join(staticRoot, '404.html');
+  res.status(404);
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+  if (fs.existsSync(notFoundFile)) {
+    return res.sendFile(notFoundFile);
+  }
+  return res.type('text/plain').send('404 - Página não encontrada');
+}
 
-  if (host.toLowerCase() === 'quartosalaservicos.com.br') {
-    return res.redirect(301, `https://www.quartosalaservicos.com.br${req.originalUrl}`);
+// 1. Canonical domain + HTTPS + /index.html + legacy slug redirects (single-hop 301 when applicable)
+app.use((req, res, next) => {
+  const rawHost = (req.headers['x-forwarded-host'] || req.headers.host || '').toString().split(',')[0].trim();
+  const hostNoPort = rawHost.replace(/:\d+$/, '').toLowerCase();
+  const proto = (req.headers['x-forwarded-proto'] || req.protocol || 'https').toString().split(',')[0].trim().toLowerCase();
+  const queryIndex = req.originalUrl.indexOf('?');
+  const query = queryIndex >= 0 ? req.originalUrl.slice(queryIndex) : '';
+  let reqPath = req.path || '/';
+
+  const isBareProdHost = hostNoPort === 'quartosalaservicos.com.br';
+  const isWwwProdHost = hostNoPort === 'www.quartosalaservicos.com.br';
+  const needsProdCanonicalHostOrProto = isBareProdHost || (isWwwProdHost && proto !== 'https');
+
+  let targetPath = reqPath;
+  let pathChanged = false;
+
+  if (targetPath.toLowerCase() === '/index.html') {
+    targetPath = '/';
+    pathChanged = true;
+  } else if (/^\/servicos\/terapeuta-occupacional\/?$/i.test(targetPath)) {
+    targetPath = '/servicos/terapeuta-ocupacional/';
+    pathChanged = true;
+  } else {
+    const hasExtension = /\.[a-zA-Z0-9]{1,8}$/.test(targetPath);
+    if (targetPath !== '/' && !targetPath.endsWith('/') && !hasExtension) {
+      const cleanRel = targetPath.replace(/^\/+|\/+$/g, '');
+      const candidateDirIndex = path.join(staticRoot, cleanRel, 'index.html');
+      if (fs.existsSync(candidateDirIndex)) {
+        targetPath = `${targetPath}/`;
+        pathChanged = true;
+      }
+    }
   }
 
-  if (host.toLowerCase() === 'www.quartosalaservicos.com.br' && proto !== 'https') {
-    return res.redirect(301, `https://www.quartosalaservicos.com.br${req.originalUrl}`);
+  if (needsProdCanonicalHostOrProto) {
+    return res.redirect(301, `https://www.quartosalaservicos.com.br${targetPath}${query}`);
+  }
+
+  if (pathChanged) {
+    return res.redirect(301, `${targetPath}${query}`);
   }
 
   return next();
 });
 
-// 2. Enforce trailing slash on non-file routes (matching Hostinger DirectorySlash On, canonicals, and sitemap.xml)
+// 2. Block direct access to internal server/404 files
 app.use((req, res, next) => {
-  const reqPath = req.path || '/';
-  const hasExtension = /\.[a-zA-Z0-9]{1,8}$/.test(reqPath);
-  if (reqPath !== '/' && !reqPath.endsWith('/') && !hasExtension) {
-    const queryIndex = req.originalUrl.indexOf('?');
-    const query = queryIndex >= 0 ? req.originalUrl.slice(queryIndex) : '';
-    return res.redirect(301, `${reqPath}/${query}`);
+  const lowerPath = (req.path || '/').toLowerCase();
+  if (lowerPath === '/404.html' || lowerPath === '/server.js' || lowerPath === '/.htaccess') {
+    return sendNotFound(res);
   }
   return next();
 });
 
-// 3. Serve static files (assets, sitemap.xml, robots.txt, and pre-rendered HTML directories)
+// 3. Serve ONLY real files and valid pre-rendered directories (NO SPA fallback to index.html)
 app.use(
   express.static(staticRoot, {
     index: 'index.html',
+    redirect: false,
     setHeaders: (res, filePath) => {
       if (/\.(html|htm|xml|txt)$/i.test(filePath)) {
         res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
-      } else if (/\.(js|css|svg|png|jpg|jpeg|webp|woff2)$/i.test(filePath)) {
+      } else if (/\.(js|css|svg|png|jpg|jpeg|webp|ico|woff2)$/i.test(filePath)) {
         res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
       }
     },
   })
 );
 
-// 4. Pre-rendered directory check + SPA fallback
+// 4. Anything not matched by a real file or pre-rendered route/index.html -> REAL HTTP 404
 app.use((req, res) => {
   const cleanPath = (req.path || '/').replace(/^\/+|\/+$/g, '');
-  if (cleanPath) {
+  if (cleanPath && !cleanPath.includes('..')) {
     const dirIndex = path.join(staticRoot, cleanPath, 'index.html');
     if (fs.existsSync(dirIndex)) {
       res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
       return res.sendFile(dirIndex);
     }
   }
-  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
-  return res.sendFile(path.join(staticRoot, 'index.html'));
+  return sendNotFound(res);
 });
 
 app.listen(port, '0.0.0.0', () => {

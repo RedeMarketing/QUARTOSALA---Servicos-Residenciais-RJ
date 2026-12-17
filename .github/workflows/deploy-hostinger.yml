@@ -31,11 +31,15 @@ jobs:
       - name: Validar arquivos essenciais em dist/
         run: |
           test -f dist/index.html
+          test -f dist/404.html
           test -f dist/sitemap.xml
           test -f dist/robots.txt
           test -f dist/.htaccess
+          test -f dist/favicon.ico
+          test -f dist/og-image.png
           test -f dist/rj/marica/index.html
           test -f dist/servicos/faxineira/index.html
+          test -f dist/servicos/terapeuta-ocupacional/index.html
 
       - name: Enviar conteudo de dist/ para public_html/ na Hostinger via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5

@@ -8,7 +8,7 @@ import {
   getServiceBySlug,
   getRegionBySlug,
   getMunicipalityBySlug,
-  getCityInfo,
+  isValidCombinedRoute,
 } from '../data/catalog.js';
 
 export function normalizePathname(pathname) {
@@ -34,46 +34,54 @@ export function matchRoute(pathname) {
     return { type: 'services-index', path: '/servicos/' };
   }
 
-  if (path.startsWith('/servicos/')) {
-    const slug = path.replace(/^\/servicos\//, '').replace(/\/$/, '');
-    const service = getServiceBySlug(slug);
-    if (service) {
-      return { type: 'service', path: `/servicos/${service.slug}/`, slug: service.slug, service };
-    }
-  }
-
   if (path === '/regioes/') {
     return { type: 'regions-index', path: '/regioes/' };
   }
 
-  if (path.startsWith('/regioes/')) {
-    const slug = path.replace(/^\/regioes\//, '').replace(/\/$/, '');
+  const parts = path.split('/').filter(Boolean);
+
+  // Match /servicos/:slug/ (strictly the 28 catalog services)
+  if (parts.length === 2 && parts[0].toLowerCase() === 'servicos') {
+    const slug = parts[1].toLowerCase();
+    const service = getServiceBySlug(slug);
+    if (service) {
+      return { type: 'service', path: `/servicos/${service.slug}/`, slug: service.slug, service };
+    }
+    return { type: 'not-found', path };
+  }
+
+  // Match /regioes/:slug/ (strictly the 9 RJ regions)
+  if (parts.length === 2 && parts[0].toLowerCase() === 'regioes') {
+    const slug = parts[1].toLowerCase();
     const region = getRegionBySlug(slug);
     if (region) {
       return { type: 'region', path: `/regioes/${region.slug}/`, slug: region.slug, region };
     }
+    return { type: 'not-found', path };
   }
 
-  const parts = path.split('/').filter(Boolean);
-
-  // Match /rj/:citySlug/ (dedicated page for each of the 92 RJ municipalities)
+  // Match /rj/:citySlug/ (strictly the 92 real RJ municipalities)
   if (parts.length === 2 && parts[0].toLowerCase() === 'rj') {
     const citySlug = parts[1].toLowerCase();
-    const cityInfo = getMunicipalityBySlug(citySlug) || getCityInfo('rj', citySlug);
-    return {
-      type: 'city',
-      path: `/rj/${cityInfo.citySlug}/`,
-      citySlug: cityInfo.citySlug,
-      cityInfo,
-    };
+    const cityInfo = getMunicipalityBySlug(citySlug);
+    if (cityInfo) {
+      return {
+        type: 'city',
+        path: `/rj/${cityInfo.citySlug}/`,
+        citySlug: cityInfo.citySlug,
+        cityInfo,
+      };
+    }
+    return { type: 'not-found', path };
   }
 
-  // Match /rj/:citySlug/:serviceSlug/
+  // Match /rj/:citySlug/:serviceSlug/ (strictly the 56 combined sitemap routes)
   if (parts.length === 3 && parts[0].toLowerCase() === 'rj') {
-    const [, citySlug, serviceSlug] = parts;
+    const citySlug = parts[1].toLowerCase();
+    const serviceSlug = parts[2].toLowerCase();
+    const cityInfo = getMunicipalityBySlug(citySlug);
     const service = getServiceBySlug(serviceSlug);
-    if (service) {
-      const cityInfo = getCityInfo('rj', citySlug);
+    if (cityInfo && service && isValidCombinedRoute(cityInfo.citySlug, service.slug)) {
       return {
         type: 'local-service',
         path: `/rj/${cityInfo.citySlug}/${service.slug}/`,
@@ -84,12 +92,28 @@ export function matchRoute(pathname) {
         service,
       };
     }
+    return { type: 'not-found', path };
   }
 
-  return { type: 'home', path: '/' };
+  return { type: 'not-found', path };
 }
 
 export function getPageMetadata(route) {
+  const ogImage = `${SITE_URL}/og-image.png`;
+
+  if (route.type === 'not-found') {
+    return {
+      title: 'Página não encontrada (404) — QUARTO SALA Serviços Residenciais',
+      description:
+        'A página solicitada não foi encontrada no portal Quarto Sala Serviços Residenciais no Rio de Janeiro.',
+      robots: 'noindex,nofollow',
+      canonicalUrl: null,
+      ogUrl: SITE_URL,
+      ogImage,
+      jsonLd: null,
+    };
+  }
+
   const canonicalUrl = `${SITE_URL}${route.path === '/' ? '/' : route.path}`;
 
   if (route.type === 'service') {
@@ -107,7 +131,7 @@ export function getPageMetadata(route) {
       provider: {
         '@type': 'Organization',
         name: 'QUARTO SALA Serviços Residenciais',
-        url: SITE_URL,
+        url: `${SITE_URL}/`,
         telephone: WHATSAPP_SCHEMA_TEL,
       },
       areaServed: {
@@ -120,7 +144,7 @@ export function getPageMetadata(route) {
         description: service.priceRange,
       },
     };
-    return { title, description, canonicalUrl, jsonLd };
+    return { title, description, robots: 'index, follow', canonicalUrl, ogUrl: canonicalUrl, ogImage, jsonLd };
   }
 
   if (route.type === 'city') {
@@ -129,25 +153,23 @@ export function getPageMetadata(route) {
     const description = `Contrate diaristas, eletricistas, encanadores, pintores, reformas, cuidadores e serviços para condomínios em ${cityInfo.city} (${cityInfo.regionName} - RJ) com contato direto pelo WhatsApp.`;
     const jsonLd = {
       '@context': 'https://schema.org',
-      '@type': 'LocalBusiness',
-      name: `QUARTO SALA Serviços - ${cityInfo.city} (RJ)`,
+      '@type': 'Service',
+      name: `Serviços Residenciais em ${cityInfo.city} (RJ)`,
       description,
       url: canonicalUrl,
-      telephone: WHATSAPP_SCHEMA_TEL,
-      email: CONTACT_EMAIL,
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: cityInfo.city,
-        addressRegion: 'RJ',
-        addressCountry: 'BR',
+      provider: {
+        '@type': 'Organization',
+        name: 'QUARTO SALA Serviços Residenciais',
+        url: `${SITE_URL}/`,
+        telephone: WHATSAPP_SCHEMA_TEL,
+        email: CONTACT_EMAIL,
       },
       areaServed: {
         '@type': 'City',
         name: cityInfo.city,
       },
-      priceRange: '$$',
     };
-    return { title, description, canonicalUrl, jsonLd };
+    return { title, description, robots: 'index, follow', canonicalUrl, ogUrl: canonicalUrl, ogImage, jsonLd };
   }
 
   if (route.type === 'region') {
@@ -165,7 +187,7 @@ export function getPageMetadata(route) {
         name: `${region.name}, Rio de Janeiro`,
       },
     };
-    return { title, description, canonicalUrl, jsonLd };
+    return { title, description, robots: 'index, follow', canonicalUrl, ogUrl: canonicalUrl, ogImage, jsonLd };
   }
 
   if (route.type === 'local-service') {
@@ -180,15 +202,10 @@ export function getPageMetadata(route) {
       description,
       url: canonicalUrl,
       provider: {
-        '@type': 'LocalBusiness',
-        name: `QUARTO SALA Serviços - ${cityInfo.city}`,
+        '@type': 'Organization',
+        name: 'QUARTO SALA Serviços Residenciais',
+        url: `${SITE_URL}/`,
         telephone: WHATSAPP_SCHEMA_TEL,
-        address: {
-          '@type': 'PostalAddress',
-          addressLocality: cityInfo.city,
-          addressRegion: 'RJ',
-          addressCountry: 'BR',
-        },
       },
       areaServed: {
         '@type': 'City',
@@ -200,7 +217,7 @@ export function getPageMetadata(route) {
         description: `Estimativa regional: ${service.priceRange}`,
       },
     };
-    return { title, description, canonicalUrl, jsonLd };
+    return { title, description, robots: 'index, follow', canonicalUrl, ogUrl: canonicalUrl, ogImage, jsonLd };
   }
 
   if (route.type === 'cities-index') {
@@ -214,7 +231,7 @@ export function getPageMetadata(route) {
       description,
       url: canonicalUrl,
     };
-    return { title, description, canonicalUrl, jsonLd };
+    return { title, description, robots: 'index, follow', canonicalUrl, ogUrl: canonicalUrl, ogImage, jsonLd };
   }
 
   if (route.type === 'services-index') {
@@ -227,7 +244,7 @@ export function getPageMetadata(route) {
       description,
       url: canonicalUrl,
     };
-    return { title, description, canonicalUrl, jsonLd };
+    return { title, description, robots: 'index, follow', canonicalUrl, ogUrl: canonicalUrl, ogImage, jsonLd };
   }
 
   if (route.type === 'regions-index') {
@@ -240,7 +257,7 @@ export function getPageMetadata(route) {
       description,
       url: canonicalUrl,
     };
-    return { title, description, canonicalUrl, jsonLd };
+    return { title, description, robots: 'index, follow', canonicalUrl, ogUrl: canonicalUrl, ogImage, jsonLd };
   }
 
   // Default Home
@@ -248,24 +265,24 @@ export function getPageMetadata(route) {
     title: 'QUARTO SALA Serviços Residenciais no Rio de Janeiro | Encontre Profissionais no RJ',
     description:
       'Contrate profissionais de confiança nos 92 municípios do Rio de Janeiro (RJ) para serviços residenciais e condominiais. Limpeza, elétrica, pintura, reformas e jardinagem direto via WhatsApp.',
+    robots: 'index, follow',
     canonicalUrl: `${SITE_URL}/`,
+    ogUrl: `${SITE_URL}/`,
+    ogImage,
     jsonLd: {
       '@context': 'https://schema.org',
-      '@type': 'LocalBusiness',
+      '@type': 'Organization',
       name: 'QUARTO SALA Serviços Residenciais',
       description:
         'Plataforma de contratação direta de serviços residenciais e condominiais em todo o Estado do Rio de Janeiro. Limpeza, reformas, elétrica, hidráulica e cuidadores.',
       url: `${SITE_URL}/`,
+      logo: ogImage,
       telephone: WHATSAPP_SCHEMA_TEL,
       email: CONTACT_EMAIL,
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Rio de Janeiro',
-        addressRegion: 'RJ',
-        addressCountry: 'BR',
+      areaServed: {
+        '@type': 'State',
+        name: 'Rio de Janeiro',
       },
-      priceRange: '$$',
-      areaServed: 'Rio de Janeiro, RJ, BR',
     },
   };
 }
@@ -275,24 +292,54 @@ export function useDocumentMeta(route) {
     const meta = getPageMetadata(route);
     document.title = meta.title;
 
-    const setMetaTag = (selector, attr, value) => {
-      const el = document.querySelector(selector);
+    const setMetaTag = (selector, attr, value, createTag, createAttrs) => {
+      let el = document.querySelector(selector);
+      if (!el && createTag) {
+        el = document.createElement(createTag);
+        Object.entries(createAttrs || {}).forEach(([k, v]) => el.setAttribute(k, v));
+        document.head.appendChild(el);
+      }
       if (el) {
         el.setAttribute(attr, value);
       }
     };
 
+    setMetaTag('meta[name="robots"]', 'content', meta.robots, 'meta', { name: 'robots' });
     setMetaTag('meta[name="description"]', 'content', meta.description);
     setMetaTag('meta[property="og:title"]', 'content', meta.title);
     setMetaTag('meta[property="og:description"]', 'content', meta.description);
-    setMetaTag('meta[property="og:url"]', 'content', meta.canonicalUrl);
+    setMetaTag('meta[property="og:url"]', 'content', meta.ogUrl);
+    setMetaTag('meta[property="og:image"]', 'content', meta.ogImage);
     setMetaTag('meta[name="twitter:title"]', 'content', meta.title);
     setMetaTag('meta[name="twitter:description"]', 'content', meta.description);
-    setMetaTag('link[rel="canonical"]', 'href', meta.canonicalUrl);
+    setMetaTag('meta[name="twitter:image"]', 'content', meta.ogImage);
+
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (meta.canonicalUrl) {
+      if (canonicalEl) {
+        canonicalEl.setAttribute('href', meta.canonicalUrl);
+      } else {
+        const link = document.createElement('link');
+        link.setAttribute('rel', 'canonical');
+        link.setAttribute('href', meta.canonicalUrl);
+        document.head.appendChild(link);
+      }
+    } else if (canonicalEl) {
+      canonicalEl.remove();
+    }
 
     const ldScript = document.querySelector('script[type="application/ld+json"]');
-    if (ldScript) {
-      ldScript.textContent = JSON.stringify(meta.jsonLd);
+    if (meta.jsonLd) {
+      if (ldScript) {
+        ldScript.textContent = JSON.stringify(meta.jsonLd);
+      } else {
+        const script = document.createElement('script');
+        script.setAttribute('type', 'application/ld+json');
+        script.textContent = JSON.stringify(meta.jsonLd);
+        document.head.appendChild(script);
+      }
+    } else if (ldScript) {
+      ldScript.textContent = '';
     }
   }, [route]);
 }

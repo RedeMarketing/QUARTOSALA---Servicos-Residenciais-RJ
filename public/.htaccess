@@ -1,46 +1,85 @@
+Options -Indexes
 DirectoryIndex index.html
 DirectorySlash On
+ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
 
-  # 1. Redireciona dominio sem www (quartosalaservicos.com.br) para https://www.quartosalaservicos.com.br (301)
+  # 1. Redireciona /index.html acessado diretamente para / (301) sem looping em rewrite interno
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ https://%{HTTP_HOST}/ [L,R=301]
+
+  # 2a. Redireciona dominio sem www + /index.html em 1 salto para https://www.quartosalaservicos.com.br/ (301)
+  RewriteCond %{HTTP_HOST} ^quartosalaservicos\.com\.br$ [NC]
+  RewriteRule ^index\.html$ https://www.quartosalaservicos.com.br/ [L,R=301,NC]
+
+  # 2b. Redireciona dominio sem www sem barra final em 1 salto para https://www.quartosalaservicos.com.br/.../ (301)
+  RewriteCond %{HTTP_HOST} ^quartosalaservicos\.com\.br$ [NC]
+  RewriteCond %{REQUEST_URI} !/$
+  RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]{1,8}$
+  RewriteRule ^(.*)$ https://www.quartosalaservicos.com.br/$1/ [L,R=301]
+
+  # 2c. Redireciona restante do dominio sem www para https://www.quartosalaservicos.com.br (301)
   RewriteCond %{HTTP_HOST} ^quartosalaservicos\.com\.br$ [NC]
   RewriteRule ^ https://www.quartosalaservicos.com.br%{REQUEST_URI} [L,R=301]
 
-  # 2. Redireciona HTTP para HTTPS no dominio principal (301)
+  # 3a. Redireciona HTTP para HTTPS no dominio principal sem barra final em 1 salto (301)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteCond %{HTTP_HOST} ^www\.quartosalaservicos\.com\.br$ [NC]
+  RewriteCond %{REQUEST_URI} !/$
+  RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]{1,8}$
+  RewriteRule ^(.*)$ https://www.quartosalaservicos.com.br/$1/ [L,R=301]
+
+  # 3b. Redireciona HTTP para HTTPS no dominio principal (301)
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteCond %{HTTP_HOST} ^www\.quartosalaservicos\.com\.br$ [NC]
   RewriteRule ^ https://www.quartosalaservicos.com.br%{REQUEST_URI} [L,R=301]
 
-  # 3. Serve arquivos estaticos reais diretamente (assets, sitemap.xml, robots.txt, index.html)
+  # 4. Redirect 301 do slug antigo terapeuta-occupacional para terapeuta-ocupacional
+  RewriteRule ^servicos/terapeuta-occupacional/?$ https://%{HTTP_HOST}/servicos/terapeuta-ocupacional/ [L,R=301,NC]
+
+  # 5. Bloqueia acesso direto a arquivos de infraestrutura e /404.html com HTTP 404 real
+  RewriteCond %{ENV:REDIRECT_STATUS} ^$
+  RewriteRule ^(404\.html|server\.js)$ - [R=404,L,NC]
+
+  # 6. Serve arquivos estaticos reais diretamente (assets, favicon.ico, og-image.png, sitemap.xml, robots.txt, index.html)
   RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]
 
-  # 4. Garante barra final em rotas/diretorios sem extensao mantendo o host atual (funciona no dominio principal e no preview *.hostingersite.com)
+  # 7. Para URLs sem extensao que nao terminam com /, redireciona (301) apenas se o diretorio pre-renderizado valido existir
   RewriteCond %{REQUEST_URI} !/$
   RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]{1,8}$
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
   RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1/ [L,R=301]
 
-  # 5. Serve diretorios pre-renderizados (/rj/marica/ -> /rj/marica/index.html)
+  # 8. Serve diretorios pre-renderizados que possuam index.html (/rj/marica/ -> /rj/marica/index.html)
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteCond %{REQUEST_FILENAME}/index.html -f
   RewriteRule ^ - [L]
 
-  # 6. Fallback para rotas dinamicas do React SPA (ex: /rj/municipio/servico/)
-  RewriteRule ^ /index.html [L]
+  # 9. Qualquer outra URL fora das rotas validas devolve HTTP 404 real (sem fallback SPA)
+  RewriteCond %{ENV:REDIRECT_STATUS} ^$
+  RewriteRule ^ - [R=404,L]
 </IfModule>
 
 <IfModule mod_headers.c>
+  <Files "404.html">
+    Header always set X-Robots-Tag "noindex, nofollow"
+    Header always set Cache-Control "no-cache, no-store, must-revalidate"
+  </Files>
+
   # Garante que HTML, sitemap.xml e robots.txt atualizem imediatamente apos deploy do GitHub
   <FilesMatch "\.(html|htm|xml|txt)$">
     Header set Cache-Control "no-cache, no-store, must-revalidate"
   </FilesMatch>
 
-  # Cache longo para assets estaticos com hash do Vite
-  <FilesMatch "\.(js|css|svg|png|jpg|jpeg|webp|woff2)$">
+  # Cache longo para assets estaticos e icones/imagem social
+  <FilesMatch "\.(js|css|svg|png|jpg|jpeg|webp|ico|woff2)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
 </IfModule>

@@ -120,7 +120,6 @@ export default function RegionPage({ region }) {
           {/* Right Sidebar */}
           <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
             <WhatsAppQuoteBox
-              defaultCityLabel={`${region.featuredCities[0]?.city || region.name} (RJ)`}
               heading={`Contratar na ${region.name}`}
               subheading={`Solicite orçamento direto via WhatsApp com profissionais atuando na ${region.name} (RJ).`}
             />

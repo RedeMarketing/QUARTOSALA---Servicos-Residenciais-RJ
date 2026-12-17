@@ -11,7 +11,7 @@ import {
   Clock,
 } from 'lucide-react';
 import { Link } from '../utils/navigation.jsx';
-import { REGIONS, SERVICES, getAllCitiesFlat } from '../data/catalog.js';
+import { REGIONS, SERVICES, getAllCitiesFlat, isValidCombinedRoute } from '../data/catalog.js';
 import WhatsAppQuoteBox from '../components/WhatsAppQuoteBox.jsx';
 
 export default function ServicePage({ service }) {
@@ -158,18 +158,23 @@ export default function ServicePage({ service }) {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 max-h-96 overflow-y-auto pr-1">
-                {filteredCities.map((city) => (
-                  <Link
-                    key={city.citySlug}
-                    to={`/rj/${city.citySlug}/${service.slug}`}
-                    className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200/70 hover:border-emerald-300 transition-all text-xs font-bold text-slate-700 hover:text-[#2B6E4F]"
-                  >
-                    <span className="flex items-center gap-1.5 truncate">
-                      <MapPin className="w-3.5 h-3.5 text-[#2B6E4F] shrink-0" />
-                      {city.city} (RJ)
-                    </span>
-                  </Link>
-                ))}
+                {filteredCities.map((city) => {
+                  const targetUrl = isValidCombinedRoute(city.citySlug, service.slug)
+                    ? `/rj/${city.citySlug}/${service.slug}`
+                    : `/rj/${city.citySlug}`;
+                  return (
+                    <Link
+                      key={city.citySlug}
+                      to={targetUrl}
+                      className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200/70 hover:border-emerald-300 transition-all text-xs font-bold text-slate-700 hover:text-[#2B6E4F]"
+                    >
+                      <span className="flex items-center gap-1.5 truncate">
+                        <MapPin className="w-3.5 h-3.5 text-[#2B6E4F] shrink-0" />
+                        {city.city} (RJ)
+                      </span>
+                    </Link>
+                  );
+                })}
               </div>
             </div>
           </div>

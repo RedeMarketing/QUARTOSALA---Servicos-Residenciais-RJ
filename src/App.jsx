@@ -9,12 +9,16 @@ import ServicesIndexPage from './pages/ServicesIndexPage.jsx';
 import RegionsIndexPage from './pages/RegionsIndexPage.jsx';
 import CityPage from './pages/CityPage.jsx';
 import CitiesIndexPage from './pages/CitiesIndexPage.jsx';
+import NotFoundPage from './pages/NotFoundPage.jsx';
 import { WHATSAPP_NUMBER } from './data/catalog.js';
 import { RouterProvider, useRouter } from './utils/navigation.jsx';
 
 function PageView() {
   const { route } = useRouter();
 
+  if (route.type === 'home') {
+    return <HomePage />;
+  }
   if (route.type === 'service') {
     return <ServicePage service={route.service} />;
   }
@@ -36,7 +40,7 @@ function PageView() {
   if (route.type === 'regions-index') {
     return <RegionsIndexPage />;
   }
-  return <HomePage />;
+  return <NotFoundPage />;
 }
 
 export default function App({ initialPath = '/' }) {

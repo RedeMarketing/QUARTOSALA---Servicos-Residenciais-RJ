@@ -239,7 +239,7 @@ export default function Navbar() {
             to="/#cadastro-cliente"
             className="flex items-center gap-1.5 text-xs text-slate-600 hover:text-[#2B6E4F] font-bold uppercase tracking-wider transition-colors mr-2 px-3 py-2 rounded-full hover:bg-slate-50"
           >
-            <User className="w-4 h-4" /> Conta
+            <User className="w-4 h-4" /> Cadastro
           </Link>
           <Link
             to="/#encontrar"
@@ -321,7 +321,7 @@ export default function Navbar() {
               onClick={() => setMobileMenuOpen(false)}
               className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl border border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-700 hover:bg-slate-50"
             >
-              <User className="w-4 h-4" /> Acessar Conta
+              <User className="w-4 h-4" /> Cadastro
             </Link>
             <Link
               to="/rj"

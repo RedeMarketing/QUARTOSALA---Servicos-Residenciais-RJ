@@ -128,7 +128,7 @@ export default function Footer() {
             Regiões do RJ
           </p>
           <ul className="space-y-2 text-slate-400 text-xs font-semibold">
-            {REGIONS.slice(0, 6).map((reg) => (
+            {REGIONS.map((reg) => (
               <li key={reg.slug}>
                 <Link
                   to={`/regioes/${reg.slug}`}

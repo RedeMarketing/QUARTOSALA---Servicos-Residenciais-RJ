@@ -23,13 +23,26 @@ function injectMetadataAndHtml(template, appHtml, metadata) {
 
   const safeTitle = escapeHtml(metadata.title);
   const safeDesc = escapeHtml(metadata.description);
-  const safeUrl = escapeHtml(metadata.canonicalUrl);
+  const safeRobots = escapeHtml(metadata.robots || 'index, follow');
+  const safeOgUrl = escapeHtml(metadata.ogUrl || metadata.canonicalUrl || `${SITE_URL}/`);
+  const safeOgImage = escapeHtml(metadata.ogImage || `${SITE_URL}/og-image.png`);
 
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${safeTitle}</title>`);
   html = html.replace(
-    /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/,
-    `<link rel="canonical" href="${safeUrl}" />`
+    /<meta\s+name="robots"[\s\S]*?\/?>/,
+    `<meta name="robots" content="${safeRobots}" />`
   );
+
+  if (metadata.canonicalUrl) {
+    const safeCanonical = escapeHtml(metadata.canonicalUrl);
+    html = html.replace(
+      /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/,
+      `<link rel="canonical" href="${safeCanonical}" />`
+    );
+  } else {
+    html = html.replace(/\s*<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/, '');
+  }
+
   html = html.replace(
     /<meta\s+name="description"[\s\S]*?\/?>/,
     `<meta name="description" content="${safeDesc}" />`
@@ -44,7 +57,11 @@ function injectMetadataAndHtml(template, appHtml, metadata) {
   );
   html = html.replace(
     /<meta\s+property="og:url"[\s\S]*?\/?>/,
-    `<meta property="og:url" content="${safeUrl}" />`
+    `<meta property="og:url" content="${safeOgUrl}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:image"[\s\S]*?\/?>/,
+    `<meta property="og:image" content="${safeOgImage}" />`
   );
   html = html.replace(
     /<meta\s+name="twitter:title"[\s\S]*?\/?>/,
@@ -55,9 +72,20 @@ function injectMetadataAndHtml(template, appHtml, metadata) {
     `<meta name="twitter:description" content="${safeDesc}" />`
   );
   html = html.replace(
-    /<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/,
-    `<script type="application/ld+json">\n${JSON.stringify(metadata.jsonLd, null, 2)}\n</script>`
+    /<meta\s+name="twitter:image"[\s\S]*?\/?>/,
+    `<meta name="twitter:image" content="${safeOgImage}" />`
   );
+
+  if (metadata.jsonLd) {
+    html = html.replace(
+      /<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/,
+      `<script type="application/ld+json">\n${JSON.stringify(metadata.jsonLd, null, 2)}\n</script>`
+    );
+  } else {
+    html = html.replace(/\s*<!-- Schema\.org JSON-LD -->\s*<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/, '');
+    html = html.replace(/\s*<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/, '');
+  }
+
   html = html.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
 
   return html;
@@ -107,7 +135,12 @@ async function main() {
     }
   }
 
-  // Generate sitemap.xml in both dist/ and public/
+  // Pre-render dedicated Portuguese 404.html (noindex,nofollow, no canonical to home)
+  const notFoundRender = renderRoute('/__not_found_404__/');
+  const notFoundHtml = injectMetadataAndHtml(template, notFoundRender.appHtml, notFoundRender.metadata);
+  fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf-8');
+
+  // Generate sitemap.xml in both dist/ and public/ (strictly the 189 indexable URLs)
   const today = new Date().toISOString().split('T')[0];
   const urlEntries = routes
     .map((routePath) => {
@@ -129,7 +162,9 @@ async function main() {
   // Remove temporary SSR folder
   fs.rmSync(ssrDir, { recursive: true, force: true });
 
-  console.log(`[prerender] Generated ${routes.length} static SEO HTML pages, sitemap.xml, and robots.txt in dist/ and public/`);
+  console.log(
+    `[prerender] Generated ${routes.length} static SEO HTML pages + 404.html, sitemap.xml (${routes.length} URLs), and robots.txt in dist/ and public/`
+  );
 }
 
 main().catch((err) => {
