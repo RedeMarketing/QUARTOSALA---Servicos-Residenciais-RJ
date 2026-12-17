@@ -25,13 +25,24 @@ O projeto gera automaticamente **189 páginas HTML estáticas individuais** em `
 
 ## Opção B: Puxando direto pelo painel da Hostinger (Integração Git / Node.js & Static Sites)
 
-Se você conectar o repositório diretamente pela aba **Git / Implantar do GitHub** dentro da Hostinger:
-- **Branch:** `main`
-- **Comando de build (Build Command):** `npm run build`
-- **Diretório de saída (Output / Publish Directory):** `dist`
-- **Versão do Node.js:** `22` (ou `20.19+`)
+Se você conectar o repositório diretamente pela aba **Git / Implantar do GitHub** dentro da Hostinger, clique em **Editar** em **Configurações de compilação** e escolha uma das duas opções abaixo:
 
-> **Atenção:** A aba antiga **Avançado → Git** da hospedagem compartilhada apenas copia os arquivos crus do repositório sem executar `npm run build`. Como este é um projeto Vite + React com pré-renderização, utilize a **Opção A (GitHub Actions)** ou o deploy com etapa de build (`npm run build` → `dist`) para que `index.html`, `sitemap.xml`, `robots.txt` e as 189 páginas sejam gravados dentro de `public_html/`.
+1. **Recomendado (Site Estático / Vite):**
+   - **Predefinição (Framework):** `Vite` (ou Site Estático)
+   - **Diretório raiz:** `./`
+   - **Gerenciador de pacotes:** `npm`
+   - **Comando de build (Build Command):** `npm run build`
+   - **Diretório de saída (Output Directory):** `dist`
+   - **Versão do Node.js:** `22.x` (ou `20.19+`)
+2. **Caso mantenha `Expresso · Node.js`:**
+   - **Arquivo de entrada:** `public/server.js` (este arquivo já existe no repositório e serve automaticamente a pasta `dist/` com as 189 páginas HTML, `sitemap.xml` e `robots.txt`)
+   - **Comando de compilação:** `npm run build`
+   - **Versão do Node.js:** `22.x` (ou `20.19+`)
+
+**Variáveis de ambiente na Hostinger:**
+- Deixe `APP_URL=https://www.quartosalaservicos.com.br` (ou remova chaves vazias para não travar o deploy).
+
+> **Atenção:** A aba antiga **Avançado → Git** da hospedagem compartilhada apenas copia os arquivos crus do repositório sem executar `npm run build`. Utilize a **Opção A (GitHub Actions)** ou o deploy com etapa de build (`npm run build` → `dist`) para que `index.html`, `sitemap.xml`, `robots.txt` e as 189 páginas sejam servidos corretamente.
 
 ---
 
