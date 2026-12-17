@@ -9,7 +9,7 @@ DirectorySlash On
   RewriteCond %{HTTP_HOST} ^quartosalaservicos\.com\.br$ [NC]
   RewriteRule ^ https://www.quartosalaservicos.com.br%{REQUEST_URI} [L,R=301]
 
-  # 2. Redireciona HTTP para HTTPS no dominio www.quartosalaservicos.com.br (301)
+  # 2. Redireciona HTTP para HTTPS no dominio principal (301)
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteCond %{HTTP_HOST} ^www\.quartosalaservicos\.com\.br$ [NC]
@@ -19,10 +19,10 @@ DirectorySlash On
   RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]
 
-  # 4. Garante barra final em rotas/diretorios sem extensao (padrao Hostinger para bater 100% com canonical e sitemap.xml)
+  # 4. Garante barra final em rotas/diretorios sem extensao mantendo o host atual (funciona no dominio principal e no preview *.hostingersite.com)
   RewriteCond %{REQUEST_URI} !/$
   RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]{1,8}$
-  RewriteRule ^(.*)$ https://www.quartosalaservicos.com.br/$1/ [L,R=301]
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1/ [L,R=301]
 
   # 5. Serve diretorios pre-renderizados (/rj/marica/ -> /rj/marica/index.html)
   RewriteCond %{REQUEST_FILENAME} -d

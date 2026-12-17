@@ -16,27 +16,37 @@ jobs:
       - name: Baixar codigo do repositorio
         uses: actions/checkout@v4
 
-      - name: Configurar Node.js 20
+      - name: Configurar Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
 
       - name: Instalar dependencias
         run: npm ci || npm install
 
-      - name: Gerar build estatico, paginas pre-renderizadas e sitemap.xml
+      - name: Gerar build estatico, 189 paginas pre-renderizadas e sitemap.xml
         run: npm run build
 
-      - name: Enviar pasta dist/ para Hostinger via FTP
+      - name: Validar arquivos essenciais em dist/
+        run: |
+          test -f dist/index.html
+          test -f dist/sitemap.xml
+          test -f dist/robots.txt
+          test -f dist/.htaccess
+          test -f dist/rj/marica/index.html
+          test -f dist/servicos/faxineira/index.html
+
+      - name: Enviar conteudo de dist/ para public_html/ na Hostinger via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.HOSTINGER_FTP_SERVER }}
           username: ${{ secrets.HOSTINGER_FTP_USERNAME }}
           password: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
           local-dir: ./dist/
-          server-dir: ./public_html/
+          server-dir: ${{ vars.HOSTINGER_FTP_DIR || 'public_html/' }}
           exclude: |
             **/.git*
             **/.git*/**
             **/node_modules/**
+            server.js
