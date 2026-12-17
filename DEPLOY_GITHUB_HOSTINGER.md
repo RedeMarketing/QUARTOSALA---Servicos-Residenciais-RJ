@@ -32,8 +32,8 @@ O projeto está configurado para gerar automaticamente **páginas HTML estática
 3. No menu lateral, clique em **Sitemaps** e envie:
    - `sitemap.xml`
 4. Use a barra **Inspeção de URL** para solicitar indexação das páginas principais:
-   - `https://www.quartosalaservicos.com.br/rj`
-   - `https://www.quartosalaservicos.com.br/servicos`
-   - `https://www.quartosalaservicos.com.br/regioes`
-   - `https://www.quartosalaservicos.com.br/rj/marica`
-   - `https://www.quartosalaservicos.com.br/rj/rio-de-janeiro`
+   - `https://www.quartosalaservicos.com.br/rj/`
+   - `https://www.quartosalaservicos.com.br/servicos/`
+   - `https://www.quartosalaservicos.com.br/regioes/`
+   - `https://www.quartosalaservicos.com.br/rj/marica/`
+   - `https://www.quartosalaservicos.com.br/rj/rio-de-janeiro/`

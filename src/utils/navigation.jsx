@@ -65,8 +65,18 @@ export function useRouter() {
   return useContext(RouterContext);
 }
 
+export function formatHref(to) {
+  if (!to || to.startsWith('http') || to.startsWith('mailto:') || to.startsWith('tel:')) {
+    return to;
+  }
+  const [rawPath, hash] = to.split('#');
+  const norm = normalizePathname(rawPath || '/');
+  return hash ? `${norm}#${hash}` : norm;
+}
+
 export function Link({ to, children, className = '', title, onClick, ...rest }) {
   const { navigate } = useRouter();
+  const href = formatHref(to);
 
   const handleClick = (e) => {
     if (onClick) onClick(e);
@@ -88,7 +98,7 @@ export function Link({ to, children, className = '', title, onClick, ...rest }) 
   };
 
   return (
-    <a href={to} onClick={handleClick} className={className} title={title} {...rest}>
+    <a href={href} onClick={handleClick} className={className} title={title} {...rest}>
       {children}
     </a>
   );

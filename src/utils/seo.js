@@ -14,10 +14,9 @@ import {
 export function normalizePathname(pathname) {
   if (!pathname) return '/';
   const clean = pathname.split('?')[0].split('#')[0];
-  if (clean.length > 1 && clean.endsWith('/')) {
-    return clean.slice(0, -1);
-  }
-  return clean || '/';
+  if (clean === '/' || clean === '') return '/';
+  const trimmed = clean.replace(/\/+$/, '');
+  return `${trimmed}/`;
 }
 
 export function matchRoute(pathname) {
@@ -27,49 +26,49 @@ export function matchRoute(pathname) {
     return { type: 'home', path: '/' };
   }
 
-  if (path === '/rj') {
-    return { type: 'cities-index', path: '/rj' };
+  if (path === '/rj/') {
+    return { type: 'cities-index', path: '/rj/' };
   }
 
-  if (path === '/servicos') {
-    return { type: 'services-index', path: '/servicos' };
+  if (path === '/servicos/') {
+    return { type: 'services-index', path: '/servicos/' };
   }
 
   if (path.startsWith('/servicos/')) {
-    const slug = path.replace('/servicos/', '');
+    const slug = path.replace(/^\/servicos\//, '').replace(/\/$/, '');
     const service = getServiceBySlug(slug);
     if (service) {
-      return { type: 'service', path, slug, service };
+      return { type: 'service', path: `/servicos/${service.slug}/`, slug: service.slug, service };
     }
   }
 
-  if (path === '/regioes') {
-    return { type: 'regions-index', path: '/regioes' };
+  if (path === '/regioes/') {
+    return { type: 'regions-index', path: '/regioes/' };
   }
 
   if (path.startsWith('/regioes/')) {
-    const slug = path.replace('/regioes/', '');
+    const slug = path.replace(/^\/regioes\//, '').replace(/\/$/, '');
     const region = getRegionBySlug(slug);
     if (region) {
-      return { type: 'region', path, slug, region };
+      return { type: 'region', path: `/regioes/${region.slug}/`, slug: region.slug, region };
     }
   }
 
   const parts = path.split('/').filter(Boolean);
 
-  // Match /rj/:citySlug (dedicated page for each of the 92 RJ municipalities)
+  // Match /rj/:citySlug/ (dedicated page for each of the 92 RJ municipalities)
   if (parts.length === 2 && parts[0].toLowerCase() === 'rj') {
     const citySlug = parts[1].toLowerCase();
     const cityInfo = getMunicipalityBySlug(citySlug) || getCityInfo('rj', citySlug);
     return {
       type: 'city',
-      path: `/rj/${cityInfo.citySlug}`,
+      path: `/rj/${cityInfo.citySlug}/`,
       citySlug: cityInfo.citySlug,
       cityInfo,
     };
   }
 
-  // Match /rj/:citySlug/:serviceSlug
+  // Match /rj/:citySlug/:serviceSlug/
   if (parts.length === 3 && parts[0].toLowerCase() === 'rj') {
     const [, citySlug, serviceSlug] = parts;
     const service = getServiceBySlug(serviceSlug);
@@ -77,7 +76,7 @@ export function matchRoute(pathname) {
       const cityInfo = getCityInfo('rj', citySlug);
       return {
         type: 'local-service',
-        path: `/rj/${cityInfo.citySlug}/${service.slug}`,
+        path: `/rj/${cityInfo.citySlug}/${service.slug}/`,
         uf: 'rj',
         citySlug: cityInfo.citySlug,
         serviceSlug: service.slug,

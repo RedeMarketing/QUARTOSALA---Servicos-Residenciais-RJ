@@ -1,5 +1,5 @@
 DirectoryIndex index.html
-DirectorySlash Off
+DirectorySlash On
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -15,21 +15,21 @@ DirectorySlash Off
   RewriteCond %{HTTP_HOST} ^www\.quartosalaservicos\.com\.br$ [NC]
   RewriteRule ^ https://www.quartosalaservicos.com.br%{REQUEST_URI} [L,R=301]
 
-  # 3. Remove barra final de subpaginas (ex: /servicos/ -> /servicos) para bater 100% com canonical e sitemap.xml
-  RewriteCond %{HTTP_HOST} ^www\.quartosalaservicos\.com\.br$ [NC]
-  RewriteCond %{REQUEST_URI} ^/(.+)/$
-  RewriteRule ^(.+)/$ https://www.quartosalaservicos.com.br/$1 [L,R=301]
-
-  # 4. Serve arquivos estaticos reais diretamente (assets, sitemap.xml, robots.txt, index.html)
+  # 3. Serve arquivos estaticos reais diretamente (assets, sitemap.xml, robots.txt, index.html)
   RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]
 
-  # 5. Serve /rota/index.html internamente sem redirect 301 quando /rota e um diretorio pre-renderizado
+  # 4. Garante barra final em rotas/diretorios sem extensao (padrao Hostinger para bater 100% com canonical e sitemap.xml)
+  RewriteCond %{REQUEST_URI} !/$
+  RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]{1,8}$
+  RewriteRule ^(.*)$ https://www.quartosalaservicos.com.br/$1/ [L,R=301]
+
+  # 5. Serve diretorios pre-renderizados (/rj/marica/ -> /rj/marica/index.html)
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteCond %{REQUEST_FILENAME}/index.html -f
-  RewriteRule ^(.*)$ /$1/index.html [L]
+  RewriteRule ^ - [L]
 
-  # 6. Fallback para rotas dinamicas do React SPA
+  # 6. Fallback para rotas dinamicas do React SPA (ex: /rj/municipio/servico/)
   RewriteRule ^ /index.html [L]
 </IfModule>
 

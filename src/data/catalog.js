@@ -1065,27 +1065,27 @@ export function getCityInfo(uf, citySlug) {
 }
 
 export function getAllStaticRoutes() {
-  const routes = new Set(['/', '/rj', '/servicos', '/regioes']);
+  const routes = new Set(['/', '/rj/', '/servicos/', '/regioes/']);
 
   // Dedicated page for each service (28)
   SERVICES.forEach((s) => {
-    routes.add(`/servicos/${s.slug}`);
+    routes.add(`/servicos/${s.slug}/`);
   });
 
   // Dedicated page for each of the 9 RJ regions
   REGIONS.forEach((r) => {
-    routes.add(`/regioes/${r.slug}`);
+    routes.add(`/regioes/${r.slug}/`);
   });
 
-  // Dedicated indexable page for EVERY ONE of the 92 RJ municipalities (/rj/:citySlug)
+  // Dedicated indexable page for EVERY ONE of the 92 RJ municipalities (/rj/:citySlug/)
   getAllCitiesFlat().forEach((city) => {
-    routes.add(`/rj/${city.citySlug}`);
+    routes.add(`/rj/${city.citySlug}/`);
   });
 
-  // Featured local city + service pages (/rj/:citySlug/:serviceSlug)
+  // Featured local city + service pages (/rj/:citySlug/:serviceSlug/)
   Object.values(LOCAL_SERVICE_LINKS).forEach((list) => {
     list.forEach((item) => {
-      routes.add(`/rj/${item.citySlug}/${item.serviceSlug}`);
+      routes.add(`/rj/${item.citySlug}/${item.serviceSlug}/`);
     });
   });
 

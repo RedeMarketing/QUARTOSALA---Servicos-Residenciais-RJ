@@ -65,7 +65,7 @@ function injectMetadataAndHtml(template, appHtml, metadata) {
 
 function getRoutePriority(routePath) {
   if (routePath === '/') return { priority: '1.0', changefreq: 'daily' };
-  if (routePath === '/servicos' || routePath === '/regioes' || routePath === '/rj') {
+  if (routePath === '/servicos/' || routePath === '/regioes/' || routePath === '/rj/') {
     return { priority: '0.9', changefreq: 'weekly' };
   }
   if (
@@ -86,6 +86,9 @@ async function main() {
     throw new Error('dist-ssr/entry-server.js not found. Run vite build --ssr first.');
   }
 
+  const publicDir = path.join(rootDir, 'public');
+  fs.mkdirSync(publicDir, { recursive: true });
+
   const template = fs.readFileSync(templatePath, 'utf-8');
   const { renderRoute, getAllStaticRoutes } = await import(pathToFileURL(ssrEntryPath).href);
   const routes = getAllStaticRoutes();
@@ -97,14 +100,14 @@ async function main() {
     if (routePath === '/') {
       fs.writeFileSync(templatePath, renderedHtml, 'utf-8');
     } else {
-      const cleanRel = routePath.replace(/^\/+/, '');
+      const cleanRel = routePath.replace(/^\/+|\/+$/g, '');
       const targetDir = path.join(distDir, cleanRel);
       fs.mkdirSync(targetDir, { recursive: true });
       fs.writeFileSync(path.join(targetDir, 'index.html'), renderedHtml, 'utf-8');
     }
   }
 
-  // Generate sitemap.xml
+  // Generate sitemap.xml in both dist/ and public/
   const today = new Date().toISOString().split('T')[0];
   const urlEntries = routes
     .map((routePath) => {
@@ -116,15 +119,17 @@ async function main() {
 
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlEntries}\n</urlset>\n`;
   fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
+  fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapXml, 'utf-8');
 
-  // Generate robots.txt
-  const robotsTxt = `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`;
+  // Generate robots.txt in both dist/ and public/
+  const robotsTxt = `User-agent: *\nAllow: /\n\n# Production Sitemap\nSitemap: ${SITE_URL}/sitemap.xml\n`;
   fs.writeFileSync(path.join(distDir, 'robots.txt'), robotsTxt, 'utf-8');
+  fs.writeFileSync(path.join(publicDir, 'robots.txt'), robotsTxt, 'utf-8');
 
   // Remove temporary SSR folder
   fs.rmSync(ssrDir, { recursive: true, force: true });
 
-  console.log(`[prerender] Generated ${routes.length} static SEO HTML pages, sitemap.xml, and robots.txt in dist/`);
+  console.log(`[prerender] Generated ${routes.length} static SEO HTML pages, sitemap.xml, and robots.txt in dist/ and public/`);
 }
 
 main().catch((err) => {

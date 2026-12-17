@@ -219,7 +219,7 @@ export default function HomePage() {
               <div className="bg-white border border-slate-200/70 rounded-lg px-3 py-1 text-xs text-slate-400 font-medium select-none truncate flex items-center gap-1.5 flex-1 max-w-xl">
                 <Globe className="w-3.5 h-3.5 text-slate-400" />
                 <span className="text-slate-700 font-semibold font-mono text-[11px]">
-                  https://www.quartosalaservicos.com.br/rj/{selectedCity}/{selectedService}
+                  https://www.quartosalaservicos.com.br/rj/{selectedCity}/{selectedService}/
                 </span>
               </div>
               <div className="hidden sm:flex items-center gap-1 text-[10px] font-bold text-slate-400 select-none">
