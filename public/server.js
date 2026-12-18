@@ -44,9 +44,6 @@ app.use((req, res, next) => {
   if (targetPath.toLowerCase() === '/index.html') {
     targetPath = '/';
     pathChanged = true;
-  } else if (/^\/servicos\/terapeuta-occupacional\/?$/i.test(targetPath)) {
-    targetPath = '/servicos/terapeuta-ocupacional/';
-    pathChanged = true;
   } else {
     const hasExtension = /\.[a-zA-Z0-9]{1,8}$/.test(targetPath);
     if (targetPath !== '/' && !targetPath.endsWith('/') && !hasExtension) {

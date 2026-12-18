@@ -1,6 +1,6 @@
 import React from 'react';
 import { Home, Info, Shield, FileText, Phone } from 'lucide-react';
-import { REGIONS, WHATSAPP_DISPLAY } from '../data/catalog.js';
+import { REGIONS, SERVICES, WHATSAPP_DISPLAY } from '../data/catalog.js';
 import { Link } from '../utils/navigation.jsx';
 
 export default function Footer() {
@@ -93,8 +93,13 @@ export default function Footer() {
               </Link>
             </li>
             <li>
-              <Link to="/servicos/cuidador-idosos" className="hover:text-white transition-colors">
-                Cuidador de Idosos
+              <Link to="/airbnb" className="hover:text-white transition-colors">
+                Serviços para Airbnb
+              </Link>
+            </li>
+            <li>
+              <Link to="/servicos/limpeza-airbnb" className="hover:text-white transition-colors">
+                Limpeza para Airbnb / Turnover
               </Link>
             </li>
             <li>
@@ -114,7 +119,7 @@ export default function Footer() {
             </li>
             <li>
               <Link to="/servicos" className="text-emerald-300 hover:text-white font-semibold transition-colors">
-                Ver todos os 28 serviços →
+                Ver todos os {SERVICES.length} serviços →
               </Link>
             </li>
           </ul>

@@ -1,13 +1,45 @@
-import React, { useState, useEffect } from 'react';
-import { ChevronDown, Search, User, Menu, X } from 'lucide-react';
-import { REGIONS } from '../data/catalog.js';
+import React, { useState, useEffect, useRef } from 'react';
+import { ChevronDown, Search, User, Menu, X, MessageCircle } from 'lucide-react';
+import { REGIONS, SERVICES, WHATSAPP_NUMBER } from '../data/catalog.js';
 import { Link, useRouter } from '../utils/navigation.jsx';
+import AirbnbIcon from './AirbnbIcon.jsx';
+
+const AIRBNB_SUBMENU = [
+  {
+    label: 'Visão Geral / Serviços para Airbnb',
+    to: '/airbnb',
+    external: false,
+  },
+  {
+    label: 'Limpeza entre Hóspedes (Turnover)',
+    to: '/servicos/limpeza-entre-hospedes',
+    external: false,
+  },
+  {
+    label: 'Enxoval, Lavanderia e Amenities',
+    to: '/servicos/troca-enxoval-airbnb',
+    external: false,
+  },
+  {
+    label: 'Vistoria e Reparos Rápidos para Anfitriões',
+    to: '/servicos/manutencao-expressa-airbnb',
+    external: false,
+  },
+  {
+    label: 'Falar no WhatsApp (RJ)',
+    to: `https://wa.me/${WHATSAPP_NUMBER}?text=Ol%C3%A1%2C%20gostaria%20de%20contratar%20servi%C3%A7os%20para%20Airbnb%20no%20RJ.`,
+    external: true,
+  },
+];
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [categoryDropdownOpen, setCategoryDropdownOpen] = useState(false);
   const [regionDropdownOpen, setRegionDropdownOpen] = useState(false);
+  const [airbnbDropdownOpen, setAirbnbDropdownOpen] = useState(false);
+  const [mobileAirbnbOpen, setMobileAirbnbOpen] = useState(false);
+  const airbnbMenuRef = useRef(null);
   const { route } = useRouter();
 
   useEffect(() => {
@@ -18,8 +50,32 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Close Airbnb dropdown on Escape or outside click
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setAirbnbDropdownOpen(false);
+        setCategoryDropdownOpen(false);
+        setRegionDropdownOpen(false);
+        setMobileAirbnbOpen(false);
+      }
+    };
+    const handleClickOutside = (e) => {
+      if (airbnbMenuRef.current && !airbnbMenuRef.current.contains(e.target)) {
+        setAirbnbDropdownOpen(false);
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
+
   const isHome = route.type === 'home';
-  const isServices = route.type === 'services-index' || route.type === 'service';
+  const isServices = route.type === 'services-index' || (route.type === 'service' && route.service?.categoryId !== 'airbnb');
+  const isAirbnb = route.type === 'airbnb-hub' || (route.type === 'service' && route.service?.categoryId === 'airbnb');
   const isRegions = route.type === 'regions-index' || route.type === 'region';
   const isCities = route.type === 'cities-index' || route.type === 'city' || route.type === 'local-service';
 
@@ -92,7 +148,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Menu */}
-        <div className="hidden lg:flex items-center gap-6 text-xs font-bold text-slate-600">
+        <div className="hidden lg:flex items-center gap-5 xl:gap-6 text-xs font-bold text-slate-600">
           <Link
             to="/"
             className={`py-2 uppercase tracking-wider whitespace-nowrap transition-colors border-b-2 ${
@@ -103,6 +159,71 @@ export default function Navbar() {
           >
             Home
           </Link>
+
+          {/* Airbnb Exclusive Submenu */}
+          <div
+            ref={airbnbMenuRef}
+            className="relative py-2"
+            onMouseEnter={() => setAirbnbDropdownOpen(true)}
+            onMouseLeave={() => setAirbnbDropdownOpen(false)}
+          >
+            <button
+              type="button"
+              aria-expanded={airbnbDropdownOpen}
+              aria-haspopup="menu"
+              onClick={() => setAirbnbDropdownOpen((prev) => !prev)}
+              className={`flex items-center gap-1.5 uppercase tracking-wider whitespace-nowrap cursor-pointer outline-none transition-colors border-b-2 py-2 -my-2 ${
+                isAirbnb
+                  ? 'text-[#0F172A] border-[#FF385C]'
+                  : 'border-transparent hover:text-[#FF385C]'
+              }`}
+            >
+              <AirbnbIcon className="w-4 h-4 text-[#FF385C] shrink-0" />
+              <span>Airbnb</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 opacity-60 transition-transform duration-200 ${
+                  airbnbDropdownOpen ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+
+            <div
+              role="menu"
+              aria-label="Submenu Serviços para Airbnb"
+              className={`absolute top-full left-0 mt-1 w-72 bg-white border border-stone-200/90 rounded-2xl shadow-lg transition-all duration-150 transform origin-top flex flex-col py-2.5 px-2 z-50 ${
+                airbnbDropdownOpen
+                  ? 'opacity-100 visible translate-y-0'
+                  : 'opacity-0 invisible -translate-y-1 pointer-events-none'
+              }`}
+            >
+              {AIRBNB_SUBMENU.map((item) =>
+                item.external ? (
+                  <a
+                    key={item.label}
+                    href={item.to}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    role="menuitem"
+                    onClick={() => setAirbnbDropdownOpen(false)}
+                    className="mt-1 pt-2.5 border-t border-stone-100 px-3 py-2 text-xs font-bold text-[#1F5E3B] hover:bg-[#EFF6F1] rounded-xl transition-colors flex items-center gap-2"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+                    <span>{item.label}</span>
+                  </a>
+                ) : (
+                  <Link
+                    key={item.label}
+                    to={item.to}
+                    role="menuitem"
+                    onClick={() => setAirbnbDropdownOpen(false)}
+                    className="px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#1F5E3B] hover:bg-[#FAF9F5] rounded-xl transition-colors"
+                  >
+                    {item.label}
+                  </Link>
+                )
+              )}
+            </div>
+          </div>
 
           {/* Serviços Dropdown */}
           <div
@@ -133,6 +254,13 @@ export default function Navbar() {
               }`}
             >
               <Link
+                to="/servicos/limpeza-airbnb"
+                onClick={() => setCategoryDropdownOpen(false)}
+                className="px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#1F5E3B] hover:bg-[#FAF9F5] rounded-xl transition-colors"
+              >
+                Limpeza para Airbnb / Turnover
+              </Link>
+              <Link
                 to="/servicos/faxineira"
                 onClick={() => setCategoryDropdownOpen(false)}
                 className="px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#1F5E3B] hover:bg-[#FAF9F5] rounded-xl transition-colors"
@@ -161,13 +289,6 @@ export default function Navbar() {
                 Pintor Profissional
               </Link>
               <Link
-                to="/servicos/cuidador-idosos"
-                onClick={() => setCategoryDropdownOpen(false)}
-                className="px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#1F5E3B] hover:bg-[#FAF9F5] rounded-xl transition-colors"
-              >
-                Cuidador de Idosos
-              </Link>
-              <Link
                 to="/servicos/jardinagem"
                 onClick={() => setCategoryDropdownOpen(false)}
                 className="px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#1F5E3B] hover:bg-[#FAF9F5] rounded-xl transition-colors"
@@ -187,7 +308,7 @@ export default function Navbar() {
                 onClick={() => setCategoryDropdownOpen(false)}
                 className="px-3 py-2 text-xs font-bold text-[#1F5E3B] hover:bg-[#EFF6F1] rounded-xl transition-colors"
               >
-                Ver Todos os 28 Serviços →
+                Ver Todos os {SERVICES.length} Serviços →
               </Link>
             </div>
           </div>
@@ -291,6 +412,7 @@ export default function Navbar() {
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Abrir menu"
+            aria-expanded={mobileMenuOpen}
             className="p-2 text-slate-700 hover:text-[#1F5E3B] hover:bg-[#FAF9F5] rounded-lg transition-colors outline-none cursor-pointer"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -300,7 +422,7 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-t border-stone-200 px-4 pt-3 pb-5 space-y-3 shadow-lg">
+        <div className="lg:hidden bg-white border-t border-stone-200 px-4 pt-3 pb-5 space-y-3 shadow-lg max-h-[80vh] overflow-y-auto">
           <div className="flex flex-col space-y-1 text-sm font-bold text-slate-700">
             <Link
               to="/"
@@ -309,6 +431,61 @@ export default function Navbar() {
             >
               Home
             </Link>
+
+            {/* Mobile Airbnb Accordion */}
+            <div className="rounded-xl border border-stone-200/80 overflow-hidden bg-[#FAF9F5]/60">
+              <button
+                type="button"
+                aria-expanded={mobileAirbnbOpen}
+                onClick={() => setMobileAirbnbOpen((prev) => !prev)}
+                className="w-full py-2.5 px-3 flex items-center justify-between text-[#0F172A] uppercase tracking-wider text-xs font-bold cursor-pointer"
+              >
+                <span className="flex items-center gap-2">
+                  <AirbnbIcon className="w-4 h-4 text-[#FF385C]" />
+                  Airbnb
+                </span>
+                <ChevronDown
+                  className={`w-4 h-4 text-slate-500 transition-transform duration-200 ${
+                    mobileAirbnbOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+              {mobileAirbnbOpen && (
+                <div className="flex flex-col px-2 pb-2 space-y-1 bg-white border-t border-stone-100">
+                  {AIRBNB_SUBMENU.map((item) =>
+                    item.external ? (
+                      <a
+                        key={item.label}
+                        href={item.to}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => {
+                          setMobileAirbnbOpen(false);
+                          setMobileMenuOpen(false);
+                        }}
+                        className="py-2 px-3 rounded-lg text-xs font-bold text-[#1F5E3B] hover:bg-[#EFF6F1] flex items-center gap-2"
+                      >
+                        <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+                        <span>{item.label}</span>
+                      </a>
+                    ) : (
+                      <Link
+                        key={item.label}
+                        to={item.to}
+                        onClick={() => {
+                          setMobileAirbnbOpen(false);
+                          setMobileMenuOpen(false);
+                        }}
+                        className="py-2 px-3 rounded-lg text-xs font-semibold text-slate-700 hover:bg-[#FAF9F5] hover:text-[#1F5E3B]"
+                      >
+                        {item.label}
+                      </Link>
+                    )
+                  )}
+                </div>
+              )}
+            </div>
+
             <Link
               to="/servicos"
               onClick={() => setMobileMenuOpen(false)}

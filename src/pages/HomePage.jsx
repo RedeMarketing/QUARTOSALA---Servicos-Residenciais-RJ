@@ -456,7 +456,7 @@ export default function HomePage() {
                   Selecione o Canal Desejado
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-                  Atendimento direto para clientes, suporte, parcerias comerciais e síndicos de condomínios no RJ.
+                  Atendimento direto para clientes, suporte, parcerias comerciais, anfitriões Airbnb e condomínios no RJ.
                 </p>
               </div>
 

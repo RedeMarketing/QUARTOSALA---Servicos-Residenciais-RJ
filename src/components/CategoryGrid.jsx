@@ -9,10 +9,10 @@ const CATEGORY_PHOTOS = {
     alt: 'Profissional realizando limpeza e conservação residencial no Rio de Janeiro',
     shortTitle: 'Limpeza',
   },
-  cuidadores: {
-    src: '/images/cuidadores-idosos-saude-domiciliar-rio-de-janeiro-quarto-sala.webp',
-    alt: 'Cuidadora de idosos oferecendo assistência domiciliar acolhedora no Rio de Janeiro',
-    shortTitle: 'Cuidadores',
+  airbnb: {
+    src: '/images/limpeza-airbnb-turnover-rio-de-janeiro-quarto-sala.webp',
+    alt: 'Apartamento preparado para hóspedes Airbnb com limpeza turnover no Rio de Janeiro',
+    shortTitle: 'Airbnb',
   },
   jardinagem: {
     src: '/images/jardinagem-paisagismo-residencial-rio-de-janeiro-quarto-sala.webp',
@@ -191,10 +191,10 @@ export default function CategoryGrid({ onSelectService }) {
           </div>
         </div>
 
-        {/* Always-rendered crawlable directory of ALL 28 service pages */}
+        {/* Always-rendered crawlable directory of ALL active service pages */}
         <div className="mt-10 pt-8 border-t border-stone-200/80">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500 mb-3">
-            Acesso direto a todas as 28 especialidades no RJ
+            Acesso direto a todas as {SERVICES.length} especialidades no RJ
           </p>
           <div className="flex flex-wrap gap-2">
             {SERVICES.map((srv) => (

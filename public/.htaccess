@@ -39,10 +39,7 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTP_HOST} ^www\.quartosalaservicos\.com\.br$ [NC]
   RewriteRule ^ https://www.quartosalaservicos.com.br%{REQUEST_URI} [L,R=301]
 
-  # 4. Redirect 301 do slug antigo terapeuta-occupacional para terapeuta-ocupacional
-  RewriteRule ^servicos/terapeuta-occupacional/?$ https://%{HTTP_HOST}/servicos/terapeuta-ocupacional/ [L,R=301,NC]
-
-  # 5. Bloqueia acesso direto a arquivos de infraestrutura e /404.html com HTTP 404 real
+  # 4. Bloqueia acesso direto a arquivos de infraestrutura e /404.html com HTTP 404 real
   RewriteCond %{ENV:REDIRECT_STATUS} ^$
   RewriteRule ^(404\.html|server\.js)$ - [R=404,L,NC]
 

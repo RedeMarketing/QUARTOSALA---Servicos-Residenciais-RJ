@@ -16,7 +16,7 @@ export default function LocalServicePage({ cityInfo, service }) {
   const otherServicesInCity = SERVICES.filter((s) => s.slug !== service.slug).slice(0, 10);
 
   return (
-    <div className="pt-28 pb-20 bg-[#FAF9F5] min-h-screen">
+    <div className="pt-[156px] sm:pt-[176px] lg:pt-[184px] pb-20 bg-[#FAF9F5] min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold text-slate-500 mb-8 flex-wrap">
@@ -136,7 +136,7 @@ export default function LocalServicePage({ cityInfo, service }) {
                   to={`/rj/${cityInfo.citySlug}`}
                   className="text-xs font-bold text-[#1F5E3B] hover:underline"
                 >
-                  Ver todos os 28 serviços em {cityInfo.city} →
+                  Ver todos os {SERVICES.length} serviços em {cityInfo.city} →
                 </Link>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">

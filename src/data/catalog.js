@@ -13,11 +13,11 @@ export const CATEGORIES = [
       'Todos os prestadores cadastrados no Rio de Janeiro passam por verificação de idoneidade, referências profissionais e histórico de avaliações antes de atender solicitações da Quarto Sala.',
   },
   {
-    id: 'cuidadores',
-    name: 'Cuidadores e Saúde',
-    icon: '👵',
+    id: 'airbnb',
+    name: 'Serviços para Airbnb',
+    icon: '🔑',
     description:
-      'Cuidado humanizado e suporte integral para seus entes queridos com profissionais capacitados, histórico referenciado e dedicação exclusiva em todo o RJ.',
+      'Soluções ágeis para anfitriões e imóveis de temporada no Rio de Janeiro: limpeza turnover entre hóspedes, troca de enxoval, reposição de amenities, vistoria fotográfica e reparos expressos.',
   },
   {
     id: 'jardinagem',
@@ -38,7 +38,7 @@ export const CATEGORIES = [
     name: 'Serviços para Condomínios',
     icon: '🏢',
     description:
-      'Soluções integradas para condomínios horizontais e verticais no Estado do Rio de Janeiro: portaria, conservação predial preventiva e segurança.',
+      'Soluções práticas para condomínios horizontais e verticais no Estado do Rio de Janeiro: conservação de áreas comuns, limpeza predial e manutenção preventiva de equipamentos.',
   },
 ];
 
@@ -84,7 +84,7 @@ export const SERVICES = [
     highlights: [
       'Cronograma diário ou semanal adaptado ao porte do condomínio',
       'Higienização de áreas comuns, elevadores e garagens',
-      'Atendimento direto a síndicos e administradoras no RJ',
+      'Atendimento direto a condomínios e administradoras no RJ',
       'Orçamentos rápidos sem taxa de intermediação',
     ],
     faqs: [
@@ -186,115 +186,123 @@ export const SERVICES = [
     ],
   },
 
-  // Cuidadores e Saúde
+  // Serviços para Airbnb
   {
-    slug: 'cuidador-idosos',
-    title: 'Cuidador de Idosos',
-    categoryId: 'cuidadores',
-    categoryName: 'Cuidadores e Saúde',
-    icon: '👴',
-    shortDesc: 'Acompanhamento diário com carinho, administração de rotinas e auxílio na locomoção.',
+    slug: 'limpeza-airbnb',
+    title: 'Limpeza para Airbnb / Turnover',
+    categoryId: 'airbnb',
+    categoryName: 'Serviços para Airbnb',
+    icon: '🔑',
+    shortDesc: 'Preparação completa do imóvel entre estadias com padrão hotelaria para notas 5 estrelas.',
     fullDesc:
-      'Cuidadores de idosos experientes e referenciados em todo o Estado do Rio de Janeiro para acompanhamento domiciliar em turnos diurnos, noturnos ou plantões. Atenção integral à higiene, alimentação, horários de medicação e bem-estar.',
-    priceRange: 'R$ 140 a R$ 260 por plantão',
+      'Contrate equipes e profissionais especializadas em limpeza para Airbnb e imóveis de temporada no Estado do Rio de Janeiro. Higienização completa, arrumação padrão hotelaria e pontualidade rigorosa entre check-out e check-in com contato direto via WhatsApp.',
+    priceRange: 'R$ 160 a R$ 350 por turnover',
     highlights: [
-      'Profissionais com formação e experiência prática comprovada',
-      'Auxílio na mobilidade, banho, refeições e companhia',
-      'Escalas flexíveis: 8h, 12h ou plantões 24h',
-      'Entrevista e alinhamento direto com a família pelo WhatsApp',
+      'Cronograma alinhado ao horário de check-out e check-in dos hóspedes',
+      'Higienização detalhada de quartos, cozinha, banheiros e áreas comuns',
+      'Envio de fotos de conferência ao final da preparação pelo WhatsApp',
+      'Contratação direta nos 92 municípios do RJ sem taxas extras',
     ],
     faqs: [
       {
-        q: 'Posso conversar com o cuidador antes de fechar o plantão?',
-        a: 'Sim! Você recebe o contato direto via WhatsApp para alinhar a rotina do idoso e combinar todos os detalhes.',
+        q: 'Qual o prazo mínimo para agendar um turnover?',
+        a: 'Recomendamos reservar assim que confirmar a estadia, mas também conectamos profissionais para giros rápidos no mesmo dia conforme disponibilidade na sua cidade do RJ.',
+      },
+      {
+        q: 'Posso fechar pacote recorrente para vários imóveis?',
+        a: 'Sim! Você combina diretamente com o profissional ou equipe pelo WhatsApp para atender flats, apartamentos e casas de temporada.',
       },
     ],
   },
   {
-    slug: 'acompanhante-hospitalar',
-    title: 'Acompanhante Hospitalar',
-    categoryId: 'cuidadores',
-    categoryName: 'Cuidadores e Saúde',
-    icon: '🏥',
-    shortDesc: 'Assistência durante internações e pós-operatórios com prontidão.',
+    slug: 'limpeza-entre-hospedes',
+    title: 'Limpeza entre Hóspedes (Check-out / Check-in)',
+    categoryId: 'airbnb',
+    categoryName: 'Serviços para Airbnb',
+    icon: '✨',
+    shortDesc: 'Giro ágil e detalhado entre saídas e chegadas para manter sua agenda sempre disponível.',
     fullDesc:
-      'Acompanhantes hospitalares preparados para oferecer apoio contínuo a pacientes internados em hospitais do Rio de Janeiro ou em recuperação pós-cirúrgica domiciliar.',
-    priceRange: 'R$ 180 a R$ 320 por turno',
+      'Serviço focado em limpeza rápida e minuciosa entre check-out e check-in de hospedagens de curta temporada no Rio de Janeiro. Retirada de lixo, desinfecção de superfícies de alto toque, banheiros brilhando e cozinha pronta para receber os próximos hóspedes.',
+    priceRange: 'R$ 150 a R$ 320 por atendimento',
     highlights: [
-      'Turnos diurnos e noturnos em hospitais e clínicas do RJ',
-      'Apoio em pós-operatório e alta hospitalar',
-      'Relato constante da evolução para os familiares',
+      'Desinfecção de maçanetas, controles remotos, bancadas e eletrodomésticos',
+      'Checklist visual para zerar esquecimentos antes da chegada do hóspede',
+      'Conferência de itens deixados para trás pelo hóspede anterior',
+      'Agendamento ágil direto via WhatsApp',
     ],
     faqs: [
       {
-        q: 'Atendem solicitações de urgência para o mesmo dia?',
-        a: 'Sim, conectamos você rapidamente com profissionais disponíveis no seu município do RJ para cobertura imediata.',
+        q: 'A equipe consegue atender dois check-outs no mesmo dia?',
+        a: 'Sim, basta informar os horários e bairros pelo WhatsApp para organizar a disponibilidade da equipe local.',
       },
     ],
   },
   {
-    slug: 'baba',
-    title: 'Babá e Recreação',
-    categoryId: 'cuidadores',
-    categoryName: 'Cuidadores e Saúde',
-    icon: '👶',
-    shortDesc: 'Cuidado afetuoso, alimentação saudável e estímulo ao desenvolvimento infantil.',
+    slug: 'troca-enxoval-airbnb',
+    title: 'Troca de Enxoval, Roupa de Cama e Banho',
+    categoryId: 'airbnb',
+    categoryName: 'Serviços para Airbnb',
+    icon: '🛏️',
+    shortDesc: 'Troca completa, dobra padronizada e apoio de lavanderia para lençóis e toalhas.',
     fullDesc:
-      'Babás de confiança no RJ para cuidados diários, folguistas de fim de semana ou apoio noturno. Profissionais atentas à segurança, rotina de sono, preparo de refeições e atividades educativas.',
-    priceRange: 'R$ 130 a R$ 240 por dia',
+      'Profissionais dedicadas à troca de roupa de cama e banho em imóveis Airbnb no Estado do RJ. Arrumação de camas com dobra estética, posicionamento de toalhas de rosto/banho/piso e organização da lavagem do enxoval utilizado.',
+    priceRange: 'R$ 100 a R$ 220 por troca',
     highlights: [
-      'Atendimento a bebês e crianças em idade escolar',
-      'Modalidades mensalista, diarista ou eventual',
-      'Referências verificadas e entrevista direta com os pais',
+      'Troca e esticamento impecável de lençóis, fronhas e mantas',
+      'Disposição organizada de toalhas e tapetes de banheiro',
+      'Separação e higienização opcional de enxoval de temporada',
+      'Atendimento avulso ou integrado ao turnover',
     ],
     faqs: [
       {
-        q: 'Há opções de babá para eventos ou finais de semana?',
-        a: 'Sim, basta informar a data e o período desejado ao solicitar o contato.',
+        q: 'É necessário ter jogo de enxoval reserva no imóvel?',
+        a: 'Sim, manter um ou dois jogos extras no imóvel acelera o giro entre estadias, principalmente em finais de semana e feriados.',
       },
     ],
   },
   {
-    slug: 'enfermeiro-domiciliar',
-    title: 'Enfermeiro Domiciliar',
-    categoryId: 'cuidadores',
-    categoryName: 'Cuidadores e Saúde',
-    icon: '💉',
-    shortDesc: 'Procedimentos técnicos, curativos especiais, administração de medicação e soro.',
+    slug: 'amenities-vistoria-airbnb',
+    title: 'Reposição de Amenities e Vistoria Fotográfica',
+    categoryId: 'airbnb',
+    categoryName: 'Serviços para Airbnb',
+    icon: '📸',
+    shortDesc: 'Conferência de estoque básico, checagem de avarias e registro em fotos após o check-out.',
     fullDesc:
-      'Técnicos de enfermagem e enfermeiros graduados para atendimento home care no Estado do Rio de Janeiro: curativos complexos, retirada de pontos, aplicação de injetáveis, sondas e monitoramento de sinais vitais.',
-    priceRange: 'R$ 180 a R$ 350 por visita',
+      'Tenha tranquilidade administrando seu imóvel à distância no RJ. Realizamos a reposição de itens de boas-vindas e amenities (sabonetes, papel higiênico, café, itens de cozinha), conferência de inventário e envio de vistoria fotográfica pelo WhatsApp.',
+    priceRange: 'R$ 120 a R$ 250 por vistoria',
     highlights: [
-      'Registro ativo no conselho profissional (COREN-RJ)',
-      'Visitas pontuais ou acompanhamento contínuo home care',
-      'Atendimento humanizado e rigor técnico em domicílio',
+      'Registro fotográfico dos cômodos, enxoval e eletrodomésticos',
+      'Reposição organizada de itens básicos de banho, copa e limpeza',
+      'Relato imediato de possíveis avarias ou itens faltantes',
+      'Ideal para anfitriões que gerenciam imóveis de outra cidade',
     ],
     faqs: [
       {
-        q: 'Preciso de prescrição médica para aplicações?',
-        a: 'Sim, para administração de medicamentos e procedimentos invasivos é necessária a receita ou pedido médico.',
+        q: 'Como recebo as fotos da vistoria?',
+        a: 'O profissional envia o relatório fotográfico diretamente no seu WhatsApp logo após a conclusão da checagem.',
       },
     ],
   },
   {
-    slug: 'terapeuta-ocupacional',
-    title: 'Terapeuta Ocupacional',
-    categoryId: 'cuidadores',
-    categoryName: 'Cuidadores e Saúde',
-    icon: '🧠',
-    shortDesc: 'Reabilitação cognitiva e motora para autonomia e qualidade de vida no lar.',
+    slug: 'manutencao-expressa-airbnb',
+    title: 'Manutenção Expressa para Anfitriões',
+    categoryId: 'airbnb',
+    categoryName: 'Serviços para Airbnb',
+    icon: '⚡',
+    shortDesc: 'Reparos rápidos de elétrica, hidráulica, fechaduras e ar-condicionado sem perder reservas.',
     fullDesc:
-      'Sessões domiciliares de terapia ocupacional no RJ voltadas para reabilitação motora, estimulação cognitiva em idosos e adaptação de ambientes residenciais para maior autonomia e prevenção de quedas.',
-    priceRange: 'R$ 150 a R$ 300 por sessão',
+      'Atendimento ágil para imprevistos em imóveis de temporada no Rio de Janeiro: troca de lâmpadas e tomadas, ajuste de fechaduras eletrônicas, pequenos vazamentos, fixação de suportes e revisão rápida de climatização entre reservas.',
+    priceRange: 'R$ 120 a R$ 280 por visita',
     highlights: [
-      'Avaliação personalizada no ambiente doméstico',
-      'Estimulação cognitiva e coordenação motora',
-      'Orientação prática para familiares e cuidadores',
+      'Solução rápida para evitar cancelamentos e avaliações negativas',
+      'Ajustes elétricos, hidráulicos, portas, dobradiças e suportes de TV',
+      'Atendimento nos principais polos turísticos e nos 92 municípios do RJ',
+      'Negociação direta e transparente via WhatsApp',
     ],
     faqs: [
       {
-        q: 'As sessões acontecem na casa do paciente?',
-        a: 'Sim, o atendimento é realizado diretamente na residência para maior conforto e adaptação real ao ambiente.',
+        q: 'Atendem urgências em finais de semana ou feriados?',
+        a: 'Sim, conforme disponibilidade local na sua cidade do RJ, conectamos profissionais para resolver o chamado rapidamente.',
       },
     ],
   },
@@ -570,28 +578,6 @@ export const SERVICES = [
 
   // Serviços para Condomínios
   {
-    slug: 'portaria-remota',
-    title: 'Portaria Remota e Controle de Acesso',
-    categoryId: 'condominios',
-    categoryName: 'Serviços para Condomínios',
-    icon: '📹',
-    shortDesc: 'Tecnologia de ponta para portaria virtual, biometria facial e interfonia IP.',
-    fullDesc:
-      'Modernize a segurança do seu condomínio no Rio de Janeiro reduzindo custos fixos com soluções de portaria remota, monitoramento 24h, controle de acesso por reconhecimento facial e tag veicular.',
-    priceRange: 'Sob plano condominial',
-    highlights: [
-      'Redução de até 50% nos custos operacionais de portaria',
-      'Registro em nuvem de entradas de moradores, visitantes e entregas',
-      'Atendimento consultivo para síndicos e conselhos no RJ',
-    ],
-    faqs: [
-      {
-        q: 'Como funciona caso falte energia ou internet no prédio?',
-        a: 'Os sistemas contam com nobreak e redundância de links para manter o acesso operacional.',
-      },
-    ],
-  },
-  {
     slug: 'limpeza-areas-comuns',
     title: 'Limpeza de Áreas Comuns',
     categoryId: 'condominios',
@@ -604,7 +590,7 @@ export const SERVICES = [
     highlights: [
       'Cobertura de halls, elevadores, escadas, academia e salões',
       'Flexibilidade de contratação por diária ou pacote semanal',
-      'Supervisão direta com o síndico ou zelador',
+      'Supervisão direta com o zelador ou administradora',
     ],
     faqs: [
       {
@@ -632,50 +618,6 @@ export const SERVICES = [
       {
         q: 'Atendem diferentes marcas de elevadores?',
         a: 'Sim, contamos com técnicos multimarcas capacitados para os principais modelos do mercado.',
-      },
-    ],
-  },
-  {
-    slug: 'seguranca-condominio',
-    title: 'Segurança Patrimonial para Condomínios',
-    categoryId: 'condominios',
-    categoryName: 'Serviços para Condomínios',
-    icon: '🔒',
-    shortDesc: 'Vigilância patrimonial, rondas, CFTV e monitoramento 24h para condomínios.',
-    fullDesc:
-      'Projetos de segurança patrimonial no Estado do Rio de Janeiro, instalação de câmeras HD com acesso remoto, alarmes perimetrais e controle rigoroso de portarias para condomínios horizontais e verticais.',
-    priceRange: 'Sob escala de postos',
-    highlights: [
-      'Projeto personalizado para os pontos vulneráveis do condomínio',
-      'Integração de câmeras CFTV e sensores de perímetro',
-      'Suporte direto ao síndico no RJ',
-    ],
-    faqs: [
-      {
-        q: 'Fazem vistoria no local antes de orçar?',
-        a: 'Sim, o levantamento técnico presencial é agendado sem compromisso.',
-      },
-    ],
-  },
-  {
-    slug: 'gestao-condominios',
-    title: 'Gestão e Síndico Profissional',
-    categoryId: 'condominios',
-    categoryName: 'Serviços para Condomínios',
-    icon: '📊',
-    shortDesc: 'Gestão orçamentária, assembleias, manutenção predial e assessoria condominial.',
-    fullDesc:
-      'Síndicos profissionais e consultoria de gestão condominial no RJ com foco em transparência financeira, redução de inadimplência, organização de manutenções obrigatórias e mediação eficiente.',
-    priceRange: 'Sob dimensionamento de unidades',
-    highlights: [
-      'Prestação de contas mensal clara para todos os condôminos',
-      'Negociação inteligente com fornecedores e prestadores do RJ',
-      'Acompanhamento de assembleias e atas',
-    ],
-    faqs: [
-      {
-        q: 'Atendem condomínios novos recém-implantados?',
-        a: 'Sim, atuamos desde a assembleia de instalação até a gestão contínua.',
       },
     ],
   },
@@ -777,7 +719,7 @@ export const REGIONS = [
     shortDesc:
       'Cobertura completa em Petrópolis, Teresópolis, Nova Friburgo, Bom Jardim, Cordeiro, Cantagalo e municípios serranos.',
     fullDesc:
-      'Na Região Serrana do Rio de Janeiro conectamos residências, sítios e condomínios em Petrópolis, Teresópolis, Nova Friburgo e cidades vizinhas com jardineiros, cuidadores, eletricistas e equipes de reforma.',
+      'Na Região Serrana do Rio de Janeiro conectamos residências, sítios e condomínios em Petrópolis, Teresópolis, Nova Friburgo e cidades vizinhas com jardineiros, limpeza para Airbnb, eletricistas e equipes de reforma.',
     highlights: [
       'Cobertura integral nos 14 municípios da Serra Fluminense',
       'Equipes preparadas para manutenção contra umidade e paisagismo serrano',
@@ -867,7 +809,7 @@ export const REGIONS = [
     shortDesc:
       'Atendimento em Volta Redonda, Barra Mansa, Resende, Barra do Piraí, Valença, Itatiaia, Porto Real e municípios do Médio Paraíba.',
     fullDesc:
-      'No Sul Fluminense e Vale do Paraíba, conectamos moradores e síndicos de Volta Redonda, Barra Mansa, Resende, Valença e todos os 12 municípios do Médio Paraíba diretamente a profissionais qualificados.',
+      'No Sul Fluminense e Vale do Paraíba, conectamos moradores e condomínios de Volta Redonda, Barra Mansa, Resende, Valença e todos os 12 municípios do Médio Paraíba diretamente a profissionais qualificados.',
     highlights: [
       'Cobertura nos 12 municípios do Médio Paraíba',
       'Forte atuação em reformas, elétrica, hidráulica e conservação condominial',
@@ -897,7 +839,7 @@ export const REGIONS = [
     shortDesc:
       'Cobertura em Três Rios, Vassouras, Paraíba do Sul, Miguel Pereira, Paty do Alferes, Mendes e municípios vizinhos.',
     fullDesc:
-      'Para casas urbanas, fazendas, sítios e condomínios no Centro-Sul Fluminense, conte com eletricistas, encanadores, jardineiros, cuidadores e diaristas de confiança com contato direto.',
+      'Para casas urbanas, fazendas, sítios e condomínios no Centro-Sul Fluminense, conte com eletricistas, encanadores, jardineiros, limpeza para Airbnb e diaristas de confiança com contato direto.',
     highlights: [
       'Todos os 10 municípios do Centro-Sul Fluminense atendidos',
       'Excelente cobertura para sítios, pousadas e residências em Miguel Pereira e Vassouras',
@@ -977,7 +919,6 @@ export const LOCAL_SERVICE_LINKS = {
   ],
   'regiao-serrana': [
     { state: 'RJ', stateName: 'Rio de Janeiro', city: 'Petrópolis', citySlug: 'petropolis', service: 'Faxineira Residencial', serviceSlug: 'faxineira' },
-    { state: 'RJ', stateName: 'Rio de Janeiro', city: 'Petrópolis', citySlug: 'petropolis', service: 'Cuidador de Idosos', serviceSlug: 'cuidador-idosos' },
     { state: 'RJ', stateName: 'Rio de Janeiro', city: 'Teresópolis', citySlug: 'teresopolis', service: 'Jardinagem Residencial', serviceSlug: 'jardinagem' },
     { state: 'RJ', stateName: 'Rio de Janeiro', city: 'Nova Friburgo', citySlug: 'nova-friburgo', service: 'Eletricista Residencial', serviceSlug: 'eletricista' },
     { state: 'RJ', stateName: 'Rio de Janeiro', city: 'Nova Friburgo', citySlug: 'nova-friburgo', service: 'Reforma Residencial', serviceSlug: 'reforma-residencial' },
@@ -1081,9 +1022,9 @@ export function isValidCombinedRoute(citySlug, serviceSlug) {
 }
 
 export function getAllStaticRoutes() {
-  const routes = new Set(['/', '/rj/', '/servicos/', '/regioes/']);
+  const routes = new Set(['/', '/rj/', '/servicos/', '/regioes/', '/airbnb/']);
 
-  // Dedicated page for each service (28)
+  // Dedicated page for each active service
   SERVICES.forEach((s) => {
     routes.add(`/servicos/${s.slug}/`);
   });

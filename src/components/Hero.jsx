@@ -66,21 +66,16 @@ export default function Hero({ onSearch }) {
         className="absolute inset-0 bg-gradient-to-t from-[#09150F]/65 via-transparent to-[#09150F]/20"
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-12 sm:py-16 lg:py-20">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-[96px] pb-12 sm:pt-[116px] sm:pb-16 lg:pt-[124px] lg:pb-20">
         {/* Left-aligned headline & proposition */}
-        <div className="max-w-2xl space-y-5 text-left">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white text-[11px] font-bold uppercase tracking-[0.14em]">
-            <span aria-hidden="true" className="text-amber-300">✦</span>
-            Atendimento exclusivo no Estado do Rio de Janeiro
-          </div>
-
-          <h1 className="font-display text-3xl sm:text-5xl lg:text-[56px] font-extrabold text-white tracking-tight leading-[1.07] text-balance drop-shadow-sm">
-            Contrato Direto pelo WhatsApp no RJ
+        <div className="max-w-3xl space-y-5 text-left">
+          <h1 className="font-display text-3xl sm:text-4xl lg:text-[48px] font-extrabold text-white tracking-tight leading-[1.1] text-balance drop-shadow-sm">
+            Serviços Profissionais de Limpeza, Reformas e Manutenção na Região do Rio de Janeiro (RJ)
           </h1>
 
-          <p className="text-white/90 text-sm sm:text-base lg:text-lg max-w-xl leading-relaxed font-medium">
-            Encontre profissionais qualificados para reformas, limpeza e manutenção com contato direto via WhatsApp.
-            Sem taxas, sem intermediários nos 92 municípios fluminenses.
+          <p className="text-white/92 text-sm sm:text-base lg:text-lg max-w-2xl leading-relaxed font-medium">
+            Profissionais qualificados para reformas, manutenção, faxina residencial e limpeza para Airbnb. Fale direto
+            pelo WhatsApp, sem taxas extras, nos 92 municípios fluminenses.
           </p>
         </div>
 

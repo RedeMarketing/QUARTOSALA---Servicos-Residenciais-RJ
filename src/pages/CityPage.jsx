@@ -34,7 +34,7 @@ export default function CityPage({ cityInfo }) {
   });
 
   return (
-    <div className="pt-28 pb-20 bg-[#FAF9F5] min-h-screen">
+    <div className="pt-[156px] sm:pt-[176px] lg:pt-[184px] pb-20 bg-[#FAF9F5] min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold text-slate-500 mb-8 flex-wrap">
@@ -72,8 +72,8 @@ export default function CityPage({ cityInfo }) {
               </div>
 
               <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
-                Contrate profissionais verificados em <strong>{cityInfo.city} (RJ)</strong> para limpeza, elétrica,
-                hidráulica, pintura, reformas, jardinagem, cuidadores e manutenção de condomínios com orçamento direto via
+                Contrate profissionais verificados em <strong>{cityInfo.city} (RJ)</strong> para limpeza, Airbnb, elétrica,
+                hidráulica, pintura, reformas, jardinagem e manutenção de condomínios com orçamento direto via
                 WhatsApp e zero comissão da plataforma.
               </p>
 
@@ -150,8 +150,8 @@ export default function CityPage({ cityInfo }) {
                 {[
                   { id: 'all', label: 'Todos' },
                   { id: 'limpeza', label: 'Limpeza' },
+                  { id: 'airbnb', label: 'Airbnb' },
                   { id: 'manutencao', label: 'Manutenção e Reformas' },
-                  { id: 'cuidadores', label: 'Cuidadores' },
                   { id: 'jardinagem', label: 'Jardinagem' },
                   { id: 'condominios', label: 'Condomínios' },
                 ].map((cat) => (

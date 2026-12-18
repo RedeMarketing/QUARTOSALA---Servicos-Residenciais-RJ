@@ -1,11 +1,11 @@
 import React from 'react';
 import { Home, MapPin, Briefcase, MessageCircle, AlertTriangle } from 'lucide-react';
 import { Link } from '../utils/navigation.jsx';
-import { WHATSAPP_NUMBER, WHATSAPP_DISPLAY } from '../data/catalog.js';
+import { SERVICES, WHATSAPP_NUMBER, WHATSAPP_DISPLAY } from '../data/catalog.js';
 
 export default function NotFoundPage() {
   return (
-    <section className="pt-32 pb-24 bg-[#FAF9F5] min-h-[75vh] flex items-center">
+    <section className="pt-[160px] sm:pt-[180px] lg:pt-[188px] pb-24 bg-[#FAF9F5] min-h-[75vh] flex items-center">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="bg-white border border-stone-200/80 rounded-3xl p-8 sm:p-12 shadow-xs text-center space-y-6">
           <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-amber-50 text-amber-700 mx-auto">
@@ -67,7 +67,7 @@ export default function NotFoundPage() {
                 <p className="text-sm font-bold text-[#0F172A] group-hover:text-[#1F5E3B]">
                   Catálogo de Serviços
                 </p>
-                <p className="text-xs text-slate-500">Ver todas as 28 especialidades no RJ</p>
+                <p className="text-xs text-slate-500">Ver todas as {SERVICES.length} especialidades no RJ</p>
               </div>
             </Link>
 

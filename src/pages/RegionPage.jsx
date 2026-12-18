@@ -16,7 +16,7 @@ export default function RegionPage({ region }) {
   const otherRegions = REGIONS.filter((r) => r.slug !== region.slug);
 
   return (
-    <div className="pt-28 pb-20 bg-[#FAF9F5] min-h-screen">
+    <div className="pt-[156px] sm:pt-[176px] lg:pt-[184px] pb-20 bg-[#FAF9F5] min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold text-slate-500 mb-8 flex-wrap">
@@ -69,7 +69,7 @@ export default function RegionPage({ region }) {
                 Municípios Atendidos na {region.name} ({region.featuredCities.length})
               </h2>
               <p className="text-xs text-slate-500 font-medium">
-                Clique em qualquer município abaixo para abrir sua página dedicada com todos os 28 serviços disponíveis na cidade:
+                Clique em qualquer município abaixo para abrir sua página dedicada com todos os {SERVICES.length} serviços disponíveis na cidade:
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {region.featuredCities.map((city) => (

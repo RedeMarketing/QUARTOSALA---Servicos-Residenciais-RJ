@@ -93,7 +93,7 @@ function injectMetadataAndHtml(template, appHtml, metadata) {
 
 function getRoutePriority(routePath) {
   if (routePath === '/') return { priority: '1.0', changefreq: 'daily' };
-  if (routePath === '/servicos/' || routePath === '/regioes/' || routePath === '/rj/') {
+  if (routePath === '/servicos/' || routePath === '/regioes/' || routePath === '/rj/' || routePath === '/airbnb/') {
     return { priority: '0.9', changefreq: 'weekly' };
   }
   if (
@@ -140,7 +140,7 @@ async function main() {
   const notFoundHtml = injectMetadataAndHtml(template, notFoundRender.appHtml, notFoundRender.metadata);
   fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf-8');
 
-  // Generate sitemap.xml in both dist/ and public/ (strictly the 189 indexable URLs)
+  // Generate sitemap.xml in both dist/ and public/ (strictly active indexable URLs)
   const today = new Date().toISOString().split('T')[0];
   const urlEntries = routes
     .map((routePath) => {

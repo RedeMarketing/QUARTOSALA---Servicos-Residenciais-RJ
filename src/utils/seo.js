@@ -38,9 +38,13 @@ export function matchRoute(pathname) {
     return { type: 'regions-index', path: '/regioes/' };
   }
 
+  if (path === '/airbnb/') {
+    return { type: 'airbnb-hub', path: '/airbnb/' };
+  }
+
   const parts = path.split('/').filter(Boolean);
 
-  // Match /servicos/:slug/ (strictly the 28 catalog services)
+  // Match /servicos/:slug/ (strictly active catalog services)
   if (parts.length === 2 && parts[0].toLowerCase() === 'servicos') {
     const slug = parts[1].toLowerCase();
     const service = getServiceBySlug(slug);
@@ -75,7 +79,7 @@ export function matchRoute(pathname) {
     return { type: 'not-found', path };
   }
 
-  // Match /rj/:citySlug/:serviceSlug/ (strictly the 56 combined sitemap routes)
+  // Match /rj/:citySlug/:serviceSlug/ (strictly valid combined sitemap routes)
   if (parts.length === 3 && parts[0].toLowerCase() === 'rj') {
     const citySlug = parts[1].toLowerCase();
     const serviceSlug = parts[2].toLowerCase();
@@ -150,7 +154,7 @@ export function getPageMetadata(route) {
   if (route.type === 'city') {
     const { cityInfo } = route;
     const title = `Serviços Residenciais em ${cityInfo.city} (RJ) | Orçamento WhatsApp — QUARTO SALA`;
-    const description = `Contrate diaristas, eletricistas, encanadores, pintores, reformas, cuidadores e serviços para condomínios em ${cityInfo.city} (${cityInfo.regionName} - RJ) com contato direto pelo WhatsApp.`;
+    const description = `Contrate diaristas, eletricistas, encanadores, pintores, reformas, limpeza para Airbnb e serviços para condomínios em ${cityInfo.city} (${cityInfo.regionName} - RJ) com contato direto pelo WhatsApp.`;
     const jsonLd = {
       '@context': 'https://schema.org',
       '@type': 'Service',
@@ -175,7 +179,7 @@ export function getPageMetadata(route) {
   if (route.type === 'region') {
     const { region } = route;
     const title = `Serviços Residenciais na ${region.name} (RJ) | QUARTO SALA`;
-    const description = `Encontre profissionais verificados na ${region.name}, Estado do Rio de Janeiro. Limpeza, elétrica, pintura, reformas e cuidadores com contato direto via WhatsApp.`;
+    const description = `Encontre profissionais verificados na ${region.name}, Estado do Rio de Janeiro. Limpeza, elétrica, pintura, reformas e limpeza para Airbnb com contato direto via WhatsApp.`;
     const jsonLd = {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
@@ -236,7 +240,7 @@ export function getPageMetadata(route) {
 
   if (route.type === 'services-index') {
     const title = 'Todos os Serviços Residenciais e Condominiais no RJ | QUARTO SALA';
-    const description = `Confira todas as ${SERVICES.length} especialidades de serviços residenciais e condominiais no Estado do Rio de Janeiro: faxineira, eletricista, encanador, pintor, reformas, cuidadores e jardinagem.`;
+    const description = `Confira todas as ${SERVICES.length} especialidades de serviços residenciais, Airbnb e condominiais no Estado do Rio de Janeiro: faxineira, limpeza para Airbnb, eletricista, encanador, pintor, reformas e jardinagem.`;
     const jsonLd = {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
@@ -260,6 +264,32 @@ export function getPageMetadata(route) {
     return { title, description, robots: 'index, follow', canonicalUrl, ogUrl: canonicalUrl, ogImage, jsonLd };
   }
 
+  if (route.type === 'airbnb-hub') {
+    const title = 'Serviços de Limpeza, Enxoval e Manutenção para Airbnb no RJ | QUARTO SALA';
+    const description =
+      'Especialistas em limpeza turnover para Airbnb, troca de enxoval, reposição de amenities, vistoria fotográfica e manutenção expressa nos 92 municípios do Rio de Janeiro. Contato direto via WhatsApp.';
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: 'Serviços para Airbnb no Rio de Janeiro (RJ)',
+      serviceType: 'Limpeza para Airbnb / Turnover',
+      description,
+      url: canonicalUrl,
+      provider: {
+        '@type': 'Organization',
+        name: 'QUARTO SALA Serviços Residenciais',
+        url: `${SITE_URL}/`,
+        telephone: WHATSAPP_SCHEMA_TEL,
+        email: CONTACT_EMAIL,
+      },
+      areaServed: {
+        '@type': 'State',
+        name: 'Rio de Janeiro',
+      },
+    };
+    return { title, description, robots: 'index, follow', canonicalUrl, ogUrl: canonicalUrl, ogImage, jsonLd };
+  }
+
   // Default Home
   return {
     title: 'QUARTO SALA Serviços Residenciais no Rio de Janeiro | Encontre Profissionais no RJ',
@@ -274,7 +304,7 @@ export function getPageMetadata(route) {
       '@type': 'Organization',
       name: 'QUARTO SALA Serviços Residenciais',
       description:
-        'Plataforma de contratação direta de serviços residenciais e condominiais em todo o Estado do Rio de Janeiro. Limpeza, reformas, elétrica, hidráulica e cuidadores.',
+        'Plataforma de contratação direta de serviços residenciais, Airbnb e condominiais em todo o Estado do Rio de Janeiro. Limpeza, reformas, elétrica, hidráulica e jardinagem.',
       url: `${SITE_URL}/`,
       logo: ogImage,
       telephone: WHATSAPP_SCHEMA_TEL,

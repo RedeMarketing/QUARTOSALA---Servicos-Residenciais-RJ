@@ -1,6 +1,7 @@
 import React from 'react';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
+import AirbnbFixedBadge from './components/AirbnbFixedBadge.jsx';
 import HomePage from './pages/HomePage.jsx';
 import ServicePage from './pages/ServicePage.jsx';
 import RegionPage from './pages/RegionPage.jsx';
@@ -9,6 +10,7 @@ import ServicesIndexPage from './pages/ServicesIndexPage.jsx';
 import RegionsIndexPage from './pages/RegionsIndexPage.jsx';
 import CityPage from './pages/CityPage.jsx';
 import CitiesIndexPage from './pages/CitiesIndexPage.jsx';
+import AirbnbPage from './pages/AirbnbPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import { WHATSAPP_NUMBER } from './data/catalog.js';
 import { RouterProvider, useRouter } from './utils/navigation.jsx';
@@ -40,14 +42,18 @@ function PageView() {
   if (route.type === 'regions-index') {
     return <RegionsIndexPage />;
   }
+  if (route.type === 'airbnb-hub') {
+    return <AirbnbPage />;
+  }
   return <NotFoundPage />;
 }
 
 export default function App({ initialPath = '/' }) {
   return (
     <RouterProvider initialPath={initialPath}>
-      <div className="relative min-h-screen bg-[#FAF9F5] text-[#0F172A] selection:bg-[#EFF6F1] selection:text-[#1F5E3B]">
+      <div className="relative flow-root min-h-screen bg-[#FAF9F5] text-[#0F172A] selection:bg-[#EFF6F1] selection:text-[#1F5E3B]">
         <Navbar />
+        <AirbnbFixedBadge />
 
         <main>
           <PageView />
