@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Sparkles, Search, MapPin, ShieldCheck, CheckCircle2, Users } from 'lucide-react';
+import { Search, Check } from 'lucide-react';
 import { CATEGORIES, REGIONS, SERVICES, isValidCombinedRoute } from '../data/catalog.js';
 import { useRouter } from '../utils/navigation.jsx';
 
@@ -42,102 +42,134 @@ export default function Hero({ onSearch }) {
   return (
     <section
       id="encontrar"
-      className="relative pt-32 pb-24 md:pt-40 lg:pb-32 bg-gradient-to-b from-slate-50 via-emerald-50/20 to-white overflow-hidden"
+      className="relative mt-[68px] lg:mt-[72px] min-h-[540px] sm:min-h-[590px] lg:min-h-[640px] flex items-center overflow-hidden bg-[#0F1E16]"
     >
-      {/* Background glow orbs */}
-      <div className="absolute inset-0 z-0 opacity-40 pointer-events-none">
-        <div className="absolute top-[10%] left-[5%] w-96 h-96 rounded-full bg-emerald-200/20 blur-3xl" />
-        <div className="absolute bottom-[20%] right-[5%] w-96 h-96 rounded-full bg-teal-200/25 blur-3xl" />
-      </div>
+      {/* Full-bleed photographic backdrop */}
+      <img
+        src="/images/quarto-sala-servicos-residenciais-rio-de-janeiro-contrato-direto.webp"
+        alt="Residência moderna iluminada no Rio de Janeiro atendida por profissionais da Quarto Sala Serviços"
+        width={1600}
+        height={900}
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
+        className="absolute inset-0 w-full h-full object-cover object-center"
+      />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center space-y-6 max-w-4xl mx-auto">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-emerald-50 border border-emerald-100 rounded-full text-emerald-800 text-xs font-bold uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
-            Atendimento Exclusivo nos 92 Municípios do Rio de Janeiro (RJ)
+      {/* Directional contrast scrim for WCAG AA+ readability on left-aligned headline and search bar */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-r from-[#09150F]/88 via-[#09150F]/58 to-[#09150F]/22"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-t from-[#09150F]/65 via-transparent to-[#09150F]/20"
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-12 sm:py-16 lg:py-20">
+        {/* Left-aligned headline & proposition */}
+        <div className="max-w-2xl space-y-5 text-left">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white text-[11px] font-bold uppercase tracking-[0.14em]">
+            <span aria-hidden="true" className="text-amber-300">✦</span>
+            Atendimento exclusivo no Estado do Rio de Janeiro
           </div>
 
-          {/* Mandatory SEO H1 */}
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-800 tracking-tight leading-tight">
-            Serviços Residenciais e Condominiais com{' '}
-            <span className="text-[#2B6E4F] underline decoration-emerald-200 decoration-4 underline-offset-4">
-              Contrato Direto
-            </span>
+          <h1 className="font-display text-3xl sm:text-5xl lg:text-[56px] font-extrabold text-white tracking-tight leading-[1.07] text-balance drop-shadow-sm">
+            Contrato Direto pelo WhatsApp no RJ
           </h1>
 
-          {/* Subtitle */}
-          <p className="text-slate-600 text-base sm:text-lg lg:text-xl max-w-2xl mx-auto leading-relaxed font-medium">
-            Encontre profissionais qualificados no Estado do Rio de Janeiro para reformas, limpeza e manutenção com
-            contato direto via WhatsApp. Atendimento nos 92 municípios fluminenses sem comissões abusivas.
+          <p className="text-white/90 text-sm sm:text-base lg:text-lg max-w-xl leading-relaxed font-medium">
+            Encontre profissionais qualificados para reformas, limpeza e manutenção com contato direto via WhatsApp.
+            Sem taxas, sem intermediários nos 92 municípios fluminenses.
           </p>
+        </div>
 
-          {/* Search Bar Form */}
-          <div className="w-full max-w-3xl mx-auto bg-white p-3 sm:p-5 rounded-3xl sm:rounded-full shadow-xl border border-slate-100 mt-10">
-            <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row items-center gap-3 w-full">
-              {/* Service Select */}
-              <div className="flex items-center gap-2 px-4 py-3 bg-slate-50 rounded-2xl sm:rounded-full w-full sm:w-1/2 border border-slate-100 focus-within:border-emerald-400 focus-within:bg-white transition-all">
-                <span className="text-xl shrink-0">📋</span>
-                <select
-                  value={selectedService}
-                  onChange={(e) => setSelectedService(e.target.value)}
-                  className="bg-transparent text-xs sm:text-sm font-semibold text-slate-700 w-full focus:outline-none cursor-pointer"
-                >
-                  <option value="">Selecione o Serviço...</option>
-                  {CATEGORIES.map((cat) => (
-                    <optgroup key={cat.id} label={`${cat.icon} ${cat.name}`}>
-                      {SERVICES.filter((srv) => srv.categoryId === cat.id).map((srv) => (
-                        <option key={srv.slug} value={srv.slug}>
-                          {srv.icon} {srv.title}
-                        </option>
-                      ))}
-                    </optgroup>
-                  ))}
-                </select>
-              </div>
-
-              {/* RJ Municipality Select (All 92 municipalities grouped by RJ region) */}
-              <div className="flex items-center gap-2 px-4 py-3 bg-slate-50 rounded-2xl sm:rounded-full w-full sm:w-1/2 border border-slate-100 focus-within:border-emerald-400 focus-within:bg-white transition-all">
-                <MapPin className="w-5 h-5 text-emerald-600 shrink-0" />
-                <select
-                  value={selectedCity}
-                  onChange={(e) => setSelectedCity(e.target.value)}
-                  className="bg-transparent text-xs sm:text-sm font-semibold text-slate-700 w-full focus:outline-none cursor-pointer"
-                  required
-                >
-                  <option value="">Escolha o Município (RJ)...</option>
-                  {REGIONS.map((region) => (
-                    <optgroup key={region.slug} label={region.name}>
-                      {region.featuredCities.map((city) => (
-                        <option key={city.citySlug} value={city.citySlug}>
-                          {city.city} (RJ){city.isCapital ? ' ⭐ Capital' : ''}
-                        </option>
-                      ))}
-                    </optgroup>
-                  ))}
-                </select>
-              </div>
-
-              {/* Submit CTA */}
-              <button
-                type="submit"
-                className="bg-[#2B6E4F] hover:bg-[#20533c] text-white font-bold text-xs uppercase tracking-wider px-8 py-4 rounded-2xl sm:rounded-full w-full sm:w-auto transition-all shadow-md hover:shadow-lg active:scale-95 flex items-center justify-center gap-2 shrink-0 cursor-pointer"
+        {/* Centered floating search bar */}
+        <div className="mt-9 sm:mt-11 max-w-4xl mx-auto">
+          <form
+            onSubmit={handleSubmit}
+            className="bg-white rounded-2xl md:rounded-full p-2.5 sm:p-3 shadow-[0_24px_60px_rgba(0,0,0,0.32)] border border-white/90 flex flex-col md:flex-row items-stretch md:items-center gap-2 md:gap-0"
+          >
+            {/* Service field */}
+            <div className="flex-1 px-4 py-2 md:py-1.5 md:border-r border-stone-200 min-w-0">
+              <label
+                htmlFor="hero-service-select"
+                className="block text-[11px] font-semibold text-slate-500 mb-0.5"
               >
-                <Search className="w-4 h-4" /> Encontrar Agora
-              </button>
-            </form>
-          </div>
+                O que você precisa?
+              </label>
+              <select
+                id="hero-service-select"
+                value={selectedService}
+                onChange={(e) => setSelectedService(e.target.value)}
+                className="w-full bg-transparent text-sm font-bold text-[#0F172A] focus:outline-none cursor-pointer truncate pr-2"
+              >
+                <option value="">Escolha o serviço</option>
+                {CATEGORIES.map((cat) => (
+                  <optgroup key={cat.id} label={cat.name}>
+                    {SERVICES.filter((srv) => srv.categoryId === cat.id).map((srv) => (
+                      <option key={srv.slug} value={srv.slug}>
+                        {srv.title}
+                      </option>
+                    ))}
+                  </optgroup>
+                ))}
+              </select>
+            </div>
 
-          {/* Trust Guarantees */}
-          <div className="flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-6 text-xs text-slate-500 font-bold max-w-xl mx-auto pt-3">
-            <span className="flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-[#2B6E4F]" /> Profissionais Verificados no RJ
+            {/* Municipality field */}
+            <div className="flex-1 px-4 py-2 md:py-1.5 min-w-0">
+              <label
+                htmlFor="hero-city-select"
+                className="block text-[11px] font-semibold text-slate-500 mb-0.5"
+              >
+                Onde?
+              </label>
+              <select
+                id="hero-city-select"
+                value={selectedCity}
+                onChange={(e) => setSelectedCity(e.target.value)}
+                className="w-full bg-transparent text-sm font-bold text-[#0F172A] focus:outline-none cursor-pointer truncate pr-2"
+                required
+              >
+                <option value="">Cidade no RJ</option>
+                {REGIONS.map((region) => (
+                  <optgroup key={region.slug} label={region.name}>
+                    {region.featuredCities.map((city) => (
+                      <option key={city.citySlug} value={city.citySlug}>
+                        {city.city} (RJ){city.isCapital ? ' — Capital' : ''}
+                      </option>
+                    ))}
+                  </optgroup>
+                ))}
+              </select>
+            </div>
+
+            {/* Submit CTA */}
+            <button
+              type="submit"
+              className="bg-[#1F5E3B] hover:bg-[#17492E] text-white font-bold text-sm px-7 py-3.5 rounded-xl md:rounded-full transition-colors flex items-center justify-center gap-2 shrink-0 cursor-pointer shadow-sm"
+            >
+              <Search className="w-4 h-4" />
+              Buscar Profissional
+            </button>
+          </form>
+
+          {/* Trust bar */}
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-semibold text-white/95">
+            <span className="inline-flex items-center gap-1.5">
+              <Check className="w-3.5 h-3.5 text-emerald-300" />
+              Contato Direto via WhatsApp
             </span>
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-[#2B6E4F]" /> Contato Direto via WhatsApp
+            <span className="hidden sm:inline text-white/40" aria-hidden="true">·</span>
+            <span className="inline-flex items-center gap-1.5">
+              <Check className="w-3.5 h-3.5 text-emerald-300" />
+              Sem Taxas de Intermediação
             </span>
-            <span className="flex items-center gap-1.5">
-              <Users className="w-4 h-4 text-[#2B6E4F]" /> Todos os 92 Municípios do RJ
+            <span className="hidden sm:inline text-white/40" aria-hidden="true">·</span>
+            <span className="inline-flex items-center gap-1.5">
+              <Check className="w-3.5 h-3.5 text-emerald-300" />
+              92 Cidades Fluminenses
             </span>
           </div>
         </div>

@@ -35,35 +35,35 @@ export default function ServicePage({ service }) {
   });
 
   return (
-    <div className="pt-28 pb-20 bg-slate-50 min-h-screen">
+    <div className="pt-28 pb-20 bg-[#FAF9F5] min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold text-slate-500 mb-8 flex-wrap">
-          <Link to="/" className="hover:text-[#2B6E4F]">
+          <Link to="/" className="hover:text-[#1F5E3B]">
             Home
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-          <Link to="/servicos" className="hover:text-[#2B6E4F]">
+          <Link to="/servicos" className="hover:text-[#1F5E3B]">
             Serviços no RJ
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-          <span className="text-[#2B6E4F] font-bold">{service.title}</span>
+          <span className="text-[#1F5E3B] font-bold">{service.title}</span>
         </nav>
 
-        {/* Hero / Main Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        {/* Main Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left Content */}
           <div className="lg:col-span-7 space-y-8">
-            <div className="bg-white border border-slate-100 rounded-3xl p-6 sm:p-10 shadow-sm space-y-6">
-              <div className="flex items-center gap-3 flex-wrap">
-                <span className="text-3xl bg-emerald-50 w-14 h-14 rounded-2xl flex items-center justify-center">
+            <div className="bg-white border border-stone-200/80 rounded-3xl p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="flex items-start gap-4">
+                <span className="text-2xl bg-[#EFF6F1] w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shrink-0" aria-hidden="true">
                   {service.icon}
                 </span>
                 <div>
-                  <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#2B6E4F] bg-emerald-50 px-3 py-1 rounded-full">
-                    {service.categoryName} • Estado do RJ
-                  </span>
-                  <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0f172a] tracking-tight mt-2">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#1F5E3B]">
+                    {service.categoryName} · Estado do RJ
+                  </p>
+                  <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight mt-1.5 leading-tight">
                     {service.title} no Rio de Janeiro (RJ)
                   </h1>
                 </div>
@@ -73,43 +73,43 @@ export default function ServicePage({ service }) {
                 {service.fullDesc}
               </p>
 
-              {/* Price & Guarantees Strip */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-                <div className="bg-slate-50 border border-slate-100 rounded-2xl p-4">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1">
-                    <BadgeDollarSign className="w-3.5 h-3.5 text-[#2B6E4F]" /> Faixa Média no RJ
+              {/* Price & Guarantees Strip with hairline dividers */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-5 border-t border-stone-200/80">
+                <div className="sm:pr-4 sm:border-r border-stone-200/80">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                    <BadgeDollarSign className="w-3.5 h-3.5 text-[#1F5E3B]" /> Faixa Média no RJ
                   </p>
-                  <p className="text-xs sm:text-sm font-extrabold text-[#0f172a] mt-1">
+                  <p className="text-sm font-extrabold text-[#0F172A] mt-1">
                     {service.priceRange}
                   </p>
                 </div>
-                <div className="bg-slate-50 border border-slate-100 rounded-2xl p-4">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1">
-                    <Clock className="w-3.5 h-3.5 text-[#2B6E4F]" /> Resposta
+                <div className="sm:pr-4 sm:border-r border-stone-200/80">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                    <Clock className="w-3.5 h-3.5 text-[#1F5E3B]" /> Resposta
                   </p>
-                  <p className="text-xs sm:text-sm font-extrabold text-[#0f172a] mt-1">
+                  <p className="text-sm font-extrabold text-[#0F172A] mt-1">
                     Em até 60 minutos
                   </p>
                 </div>
-                <div className="bg-slate-50 border border-slate-100 rounded-2xl p-4">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#2B6E4F]" /> Contratação
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#1F5E3B]" /> Contratação
                   </p>
-                  <p className="text-xs sm:text-sm font-extrabold text-[#0f172a] mt-1">
+                  <p className="text-sm font-extrabold text-[#0F172A] mt-1">
                     Direta via WhatsApp
                   </p>
                 </div>
               </div>
 
               {/* Service Highlights */}
-              <div className="pt-4 border-t border-slate-100 space-y-3">
-                <h2 className="text-lg font-extrabold text-[#0f172a]">
+              <div className="pt-5 border-t border-stone-200/80 space-y-3">
+                <h2 className="font-display text-lg font-extrabold text-[#0F172A]">
                   O que está incluído em {service.title}
                 </h2>
                 <ul className="space-y-2.5">
                   {service.highlights.map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-600 font-semibold">
-                      <CheckCircle2 className="w-4 h-4 text-[#2B6E4F] shrink-0 mt-0.5" />
+                    <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-600 font-medium">
+                      <CheckCircle2 className="w-4 h-4 text-[#1F5E3B] shrink-0 mt-0.5" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -119,15 +119,15 @@ export default function ServicePage({ service }) {
 
             {/* FAQ Section */}
             {service.faqs && service.faqs.length > 0 && (
-              <div className="bg-white border border-slate-100 rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
-                <h2 className="text-xl font-extrabold text-[#0f172a] flex items-center gap-2">
-                  <HelpCircle className="w-5 h-5 text-[#2B6E4F]" /> Perguntas Frequentes sobre {service.title}
+              <div className="bg-white border border-stone-200/80 rounded-3xl p-6 sm:p-8 shadow-xs space-y-4">
+                <h2 className="font-display text-xl font-extrabold text-[#0F172A] flex items-center gap-2">
+                  <HelpCircle className="w-5 h-5 text-[#1F5E3B]" /> Perguntas Frequentes sobre {service.title}
                 </h2>
-                <div className="space-y-3">
+                <div className="divide-y divide-stone-200/80">
                   {service.faqs.map((faq, idx) => (
-                    <div key={idx} className="bg-slate-50 border border-slate-100 rounded-2xl p-4">
-                      <h3 className="text-xs sm:text-sm font-extrabold text-slate-800">{faq.q}</h3>
-                      <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">{faq.a}</p>
+                    <div key={idx} className="py-4 first:pt-1 last:pb-1">
+                      <h3 className="text-sm font-bold text-[#0F172A]">{faq.q}</h3>
+                      <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">{faq.a}</p>
                     </div>
                   ))}
                 </div>
@@ -135,10 +135,10 @@ export default function ServicePage({ service }) {
             )}
 
             {/* All 92 RJ Municipalities offering this service */}
-            <div className="bg-white border border-slate-100 rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
+            <div className="bg-white border border-stone-200/80 rounded-3xl p-6 sm:p-8 shadow-xs space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <div>
-                  <h2 className="text-xl font-extrabold text-[#0f172a]">
+                  <h2 className="font-display text-xl font-extrabold text-[#0F172A]">
                     {service.title} nos 92 Municípios do RJ
                   </h2>
                   <p className="text-xs text-slate-500 font-medium mt-1">
@@ -152,7 +152,7 @@ export default function ServicePage({ service }) {
                     placeholder="Buscar município do RJ..."
                     value={citySearch}
                     onChange={(e) => setCitySearch(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#2B6E4F] focus:bg-white transition-colors"
+                    className="w-full bg-[#FAF9F5] border border-stone-200 rounded-xl pl-9 pr-3 py-2 text-xs font-medium text-[#0F172A] focus:outline-none focus:border-[#1F5E3B] focus:bg-white transition-colors"
                   />
                 </div>
               </div>
@@ -166,10 +166,10 @@ export default function ServicePage({ service }) {
                     <Link
                       key={city.citySlug}
                       to={targetUrl}
-                      className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200/70 hover:border-emerald-300 transition-all text-xs font-bold text-slate-700 hover:text-[#2B6E4F]"
+                      className="flex items-center justify-between p-2.5 rounded-xl bg-[#FAF9F5] hover:bg-[#EFF6F1] border border-stone-200/80 hover:border-[#1F5E3B]/40 transition-all text-xs font-semibold text-slate-700 hover:text-[#1F5E3B]"
                     >
                       <span className="flex items-center gap-1.5 truncate">
-                        <MapPin className="w-3.5 h-3.5 text-[#2B6E4F] shrink-0" />
+                        <MapPin className="w-3.5 h-3.5 text-[#1F5E3B] shrink-0" />
                         {city.city} (RJ)
                       </span>
                     </Link>
@@ -180,7 +180,7 @@ export default function ServicePage({ service }) {
           </div>
 
           {/* Right Sticky Quote Box */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+          <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
             <WhatsAppQuoteBox
               defaultServiceSlug={service.slug}
               heading={`Orçamento de ${service.title}`}
@@ -188,8 +188,8 @@ export default function ServicePage({ service }) {
             />
 
             {/* RJ Regions Links Box */}
-            <div className="bg-white border border-slate-100 rounded-3xl p-6 shadow-sm space-y-3">
-              <h3 className="text-xs font-extrabold uppercase tracking-widest text-slate-400">
+            <div className="bg-white border border-stone-200/80 rounded-3xl p-6 shadow-xs space-y-3">
+              <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">
                 Regiões do Rio de Janeiro
               </h3>
               <div className="flex flex-wrap gap-2">
@@ -197,7 +197,7 @@ export default function ServicePage({ service }) {
                   <Link
                     key={reg.slug}
                     to={`/regioes/${reg.slug}`}
-                    className="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 text-slate-700 hover:text-[#2B6E4F] transition-colors"
+                    className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#FAF9F5] hover:bg-[#EFF6F1] border border-stone-200 text-slate-700 hover:text-[#1F5E3B] transition-colors"
                   >
                     {reg.name}
                   </Link>
@@ -207,8 +207,8 @@ export default function ServicePage({ service }) {
 
             {/* Related Services */}
             {relatedServices.length > 0 && (
-              <div className="bg-white border border-slate-100 rounded-3xl p-6 shadow-sm space-y-3">
-                <h3 className="text-xs font-extrabold uppercase tracking-widest text-slate-400">
+              <div className="bg-white border border-stone-200/80 rounded-3xl p-6 shadow-xs space-y-3">
+                <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">
                   Outros Serviços de {service.categoryName}
                 </h3>
                 <div className="space-y-2">
@@ -216,10 +216,10 @@ export default function ServicePage({ service }) {
                     <Link
                       key={rel.slug}
                       to={`/servicos/${rel.slug}`}
-                      className="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-100 text-xs font-bold text-slate-700 hover:text-[#2B6E4F] transition-all"
+                      className="flex items-center justify-between p-3 rounded-xl bg-[#FAF9F5] hover:bg-[#EFF6F1] border border-stone-200/80 text-xs font-bold text-slate-700 hover:text-[#1F5E3B] transition-all"
                     >
                       <span className="flex items-center gap-2">
-                        <span>{rel.icon}</span> {rel.title}
+                        <span aria-hidden="true">{rel.icon}</span> {rel.title}
                       </span>
                       <ChevronRight className="w-3.5 h-3.5" />
                     </Link>
@@ -230,7 +230,7 @@ export default function ServicePage({ service }) {
 
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-[#2B6E4F]"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-[#1F5E3B]"
             >
               <ArrowLeft className="w-3.5 h-3.5" /> Voltar para a página inicial
             </Link>

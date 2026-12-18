@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import Hero from '../components/Hero.jsx';
 import CategoryGrid from '../components/CategoryGrid.jsx';
 import CityLinksGrid from '../components/CityLinksGrid.jsx';
-import { Link } from '../utils/navigation.jsx';
 import {
   CATEGORIES,
   SERVICES,
@@ -16,6 +15,8 @@ import {
   Mail,
   CheckCircle2,
   Briefcase,
+  MessageCircle,
+  Search,
 } from 'lucide-react';
 
 export default function HomePage() {
@@ -101,67 +102,67 @@ export default function HomePage() {
       <CityLinksGrid />
 
       {/* Lead Onboarding Section */}
-      <section id="cadastro-cliente" className="scroll-mt-24 py-24 bg-[#f8fafc] border-b border-slate-100">
+      <section id="cadastro-cliente" className="scroll-mt-24 py-16 sm:py-24 bg-[#FAF9F5] border-b border-stone-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#2B6E4F] bg-emerald-50 px-3 py-1 rounded-full">
-              📋 Solicitação e Cadastro Rápido
-            </span>
-            <h2 className="text-3xl md:text-5xl font-extrabold text-[#0f172a] tracking-tight mt-4">
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#1F5E3B]">
+              Solicitação e Cadastro Rápido · RJ
+            </p>
+            <h2 className="font-display text-2xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0F172A] tracking-tight mt-2.5">
               Faça seu cadastro agora mesmo
             </h2>
-            <p className="text-slate-500 font-medium text-sm sm:text-base mt-2">
+            <p className="text-slate-600 font-medium text-sm sm:text-base mt-3">
               Escolha se deseja solicitar orçamentos para sua residência/condomínio ou se quer se cadastrar como profissional parceiro.
             </p>
           </div>
 
-          <div className="flex justify-center items-center gap-3 max-w-md mx-auto mb-12">
+          <div className="flex justify-center items-center gap-3 max-w-md mx-auto mb-10">
             <button
               type="button"
               onClick={() => setOnboardingTab('cliente')}
-              className={`flex-1 py-4 rounded-2xl font-bold text-xs uppercase tracking-wider transition-all border outline-none cursor-pointer text-center ${
+              className={`flex-1 py-3.5 px-4 rounded-xl font-bold text-xs uppercase tracking-wider transition-all border outline-none cursor-pointer text-center ${
                 onboardingTab === 'cliente'
-                  ? 'bg-white text-[#2B6E4F] border-[#2B6E4F] shadow-md'
-                  : 'bg-slate-100 hover:bg-slate-200 text-slate-500 border-slate-200'
+                  ? 'bg-[#1F5E3B] text-white border-[#1F5E3B] shadow-xs'
+                  : 'bg-white hover:bg-[#EFF6F1] text-[#0F172A] border-stone-200'
               }`}
             >
-              📋 Sou Cliente (Contratar)
+              Sou Cliente (Contratar)
             </button>
             <button
               type="button"
               onClick={() => setOnboardingTab('profissional')}
-              className={`flex-1 py-4 rounded-2xl font-bold text-xs uppercase tracking-wider transition-all border outline-none cursor-pointer text-center ${
+              className={`flex-1 py-3.5 px-4 rounded-xl font-bold text-xs uppercase tracking-wider transition-all border outline-none cursor-pointer text-center ${
                 onboardingTab === 'profissional'
-                  ? 'bg-white text-[#2B6E4F] border-[#2B6E4F] shadow-md'
-                  : 'bg-slate-100 hover:bg-slate-200 text-slate-500 border-slate-200'
+                  ? 'bg-[#1F5E3B] text-white border-[#1F5E3B] shadow-xs'
+                  : 'bg-white hover:bg-[#EFF6F1] text-[#0F172A] border-stone-200'
               }`}
             >
-              👨‍🔧 Sou Profissional (Vender)
+              Sou Profissional (Vender)
             </button>
           </div>
 
-          <div className="max-w-3xl mx-auto bg-white border border-slate-100 rounded-3xl p-6 sm:p-10 shadow-lg relative min-h-[500px]">
+          <div className="max-w-3xl mx-auto bg-white border border-stone-200/80 rounded-3xl p-6 sm:p-10 shadow-sm relative min-h-[480px]">
             {submittedMessage && (
-              <div className="mb-6 p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-2xl text-xs font-bold text-center flex items-center justify-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+              <div className="mb-6 p-4 bg-[#EFF6F1] border border-[#1F5E3B]/30 text-[#1F5E3B] rounded-2xl text-xs font-bold text-center flex items-center justify-center gap-2">
+                <CheckCircle2 className="w-4 h-4 shrink-0" />
                 {submittedMessage}
               </div>
             )}
 
             {onboardingTab === 'cliente' ? (
-              <form onSubmit={handleClientSubmit} className="space-y-6 text-left">
-                <div className="border-b border-slate-100 pb-4">
-                  <h3 className="text-lg font-extrabold text-[#0f172a]">
+              <form onSubmit={handleClientSubmit} className="space-y-5 text-left">
+                <div className="border-b border-stone-200/80 pb-4">
+                  <h3 className="font-display text-lg font-extrabold text-[#0F172A]">
                     Encontre especialistas na sua cidade
                   </h3>
-                  <p className="text-xs text-slate-400 mt-1">
+                  <p className="text-xs text-slate-500 mt-1">
                     Insira seus dados para receber o contato direto de prestadores disponíveis via WhatsApp.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="flex flex-col">
-                    <label className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-1.5 pl-1">
+                    <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5 pl-0.5">
                       Nome Completo *
                     </label>
                     <input
@@ -169,12 +170,12 @@ export default function HomePage() {
                       required
                       value={clientForm.nome}
                       onChange={(e) => setClientForm({ ...clientForm, nome: e.target.value })}
-                      className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#2B6E4F] transition-colors"
+                      className="bg-[#FAF9F5] border border-stone-200 rounded-xl px-4 py-3 text-sm font-medium text-[#0F172A] focus:outline-none focus:border-[#1F5E3B] focus:bg-white transition-colors"
                       placeholder="Nome Sobrenome"
                     />
                   </div>
                   <div className="flex flex-col">
-                    <label className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-1.5 pl-1">
+                    <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5 pl-0.5">
                       E-mail *
                     </label>
                     <input
@@ -182,7 +183,7 @@ export default function HomePage() {
                       required
                       value={clientForm.email}
                       onChange={(e) => setClientForm({ ...clientForm, email: e.target.value })}
-                      className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#2B6E4F] transition-colors"
+                      className="bg-[#FAF9F5] border border-stone-200 rounded-xl px-4 py-3 text-sm font-medium text-[#0F172A] focus:outline-none focus:border-[#1F5E3B] focus:bg-white transition-colors"
                       placeholder="nome@email.com"
                     />
                   </div>
@@ -190,7 +191,7 @@ export default function HomePage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="flex flex-col">
-                    <label className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-1.5 pl-1">
+                    <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5 pl-0.5">
                       WhatsApp com DDD *
                     </label>
                     <input
@@ -198,12 +199,12 @@ export default function HomePage() {
                       required
                       value={clientForm.whatsapp}
                       onChange={(e) => setClientForm({ ...clientForm, whatsapp: e.target.value })}
-                      className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#2B6E4F] transition-colors"
+                      className="bg-[#FAF9F5] border border-stone-200 rounded-xl px-4 py-3 text-sm font-medium text-[#0F172A] focus:outline-none focus:border-[#1F5E3B] focus:bg-white transition-colors"
                       placeholder="Seu WhatsApp"
                     />
                   </div>
                   <div className="flex flex-col">
-                    <label className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-1.5 pl-1">
+                    <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5 pl-0.5">
                       Bairro ou CEP no RJ *
                     </label>
                     <input
@@ -211,7 +212,7 @@ export default function HomePage() {
                       required
                       value={clientForm.cep}
                       onChange={(e) => setClientForm({ ...clientForm, cep: e.target.value })}
-                      className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#2B6E4F] transition-colors"
+                      className="bg-[#FAF9F5] border border-stone-200 rounded-xl px-4 py-3 text-sm font-medium text-[#0F172A] focus:outline-none focus:border-[#1F5E3B] focus:bg-white transition-colors"
                       placeholder="Seu bairro ou CEP no RJ"
                     />
                   </div>
@@ -219,14 +220,14 @@ export default function HomePage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="flex flex-col">
-                    <label className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-1.5 pl-1">
+                    <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5 pl-0.5">
                       Serviço Desejado *
                     </label>
                     <select
                       required
                       value={clientForm.servico}
                       onChange={(e) => setClientForm({ ...clientForm, servico: e.target.value })}
-                      className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-700 text-xs font-semibold focus:outline-none focus:border-[#2B6E4F] transition-colors cursor-pointer"
+                      className="bg-[#FAF9F5] border border-stone-200 rounded-xl px-4 py-3 text-[#0F172A] text-sm font-medium focus:outline-none focus:border-[#1F5E3B] focus:bg-white transition-colors cursor-pointer"
                     >
                       {CATEGORIES.map((cat) => (
                         <optgroup key={cat.id} label={`${cat.icon} ${cat.name}`}>
@@ -241,7 +242,7 @@ export default function HomePage() {
                   </div>
 
                   <div className="flex flex-col">
-                    <label className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-1.5 pl-1">
+                    <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5 pl-0.5">
                       Data para Execução *
                     </label>
                     <input
@@ -249,13 +250,13 @@ export default function HomePage() {
                       required
                       value={clientForm.data}
                       onChange={(e) => setClientForm({ ...clientForm, data: e.target.value })}
-                      className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#2B6E4F] transition-colors"
+                      className="bg-[#FAF9F5] border border-stone-200 rounded-xl px-4 py-3 text-sm font-medium text-[#0F172A] focus:outline-none focus:border-[#1F5E3B] focus:bg-white transition-colors"
                     />
                   </div>
                 </div>
 
                 <div className="flex flex-col">
-                  <label className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-1.5 pl-1">
+                  <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5 pl-0.5">
                     Preferência de Período
                   </label>
                   <div className="grid grid-cols-3 gap-2">
@@ -264,66 +265,66 @@ export default function HomePage() {
                         key={periodo}
                         type="button"
                         onClick={() => setClientForm({ ...clientForm, periodo })}
-                        className={`py-2 px-3 border rounded-xl text-xs font-bold uppercase transition-colors outline-none cursor-pointer text-center ${
+                        className={`py-2.5 px-3 border rounded-xl text-xs font-bold uppercase transition-colors outline-none cursor-pointer text-center ${
                           clientForm.periodo === periodo
-                            ? 'bg-[#2B6E4F]/10 border-[#2B6E4F] text-[#2B6E4F]'
-                            : 'bg-slate-50 border-slate-200 text-slate-500 hover:bg-slate-100'
+                            ? 'bg-[#EFF6F1] border-[#1F5E3B] text-[#1F5E3B]'
+                            : 'bg-[#FAF9F5] border-stone-200 text-slate-600 hover:bg-stone-100'
                         }`}
                       >
-                        {periodo === 'Manhã' ? '🌅 Manhã' : periodo === 'Tarde' ? '🌇 Tarde' : '📅 Integral'}
+                        {periodo}
                       </button>
                     ))}
                   </div>
                 </div>
 
                 <div className="flex flex-col">
-                  <label className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-1.5 pl-1">
+                  <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5 pl-0.5">
                     Descrição da Necessidade (Opcional)
                   </label>
                   <textarea
                     rows={3}
                     value={clientForm.descricao}
                     onChange={(e) => setClientForm({ ...clientForm, descricao: e.target.value })}
-                    className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#2B6E4F] transition-colors resize-none"
+                    className="bg-[#FAF9F5] border border-stone-200 rounded-xl px-4 py-3 text-sm font-medium text-[#0F172A] focus:outline-none focus:border-[#1F5E3B] focus:bg-white transition-colors resize-none"
                     placeholder="Descreva detalhes como metragem, tipo de reparo ou urgência..."
                   />
                 </div>
 
-                <div className="flex items-start gap-2.5 pt-2">
+                <div className="flex items-start gap-2.5 pt-1">
                   <input
                     type="checkbox"
                     id="clientLgpdCheck"
                     required
                     checked={clientForm.lgpd}
                     onChange={(e) => setClientForm({ ...clientForm, lgpd: e.target.checked })}
-                    className="mt-1 accent-[#2B6E4F] cursor-pointer"
+                    className="mt-1 accent-[#1F5E3B] cursor-pointer"
                   />
-                  <label htmlFor="clientLgpdCheck" className="text-[11px] text-slate-400 font-bold select-none cursor-pointer">
+                  <label htmlFor="clientLgpdCheck" className="text-xs text-slate-500 font-medium select-none cursor-pointer">
                     Aceito os termos da LGPD e autorizo o processamento seguro dos dados para contato comercial do profissional Quarto Sala.
                   </label>
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full bg-[#2B6E4F] hover:bg-[#20533c] text-white font-extrabold text-xs uppercase tracking-wider py-4 rounded-xl shadow-md transition-all active:scale-95 text-center flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-full bg-[#1F5E3B] hover:bg-[#17492E] text-white font-bold text-xs uppercase tracking-wider py-4 rounded-xl transition-colors text-center flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  🔍 Encontrar Profissional Agora via WhatsApp
+                  <Search className="w-4 h-4" /> Encontrar Profissional Agora via WhatsApp
                 </button>
               </form>
             ) : (
-              <form onSubmit={handleProSubmit} className="space-y-6 text-left">
-                <div className="border-b border-slate-100 pb-4">
-                  <h3 className="text-lg font-extrabold text-[#0f172a]">
+              <form onSubmit={handleProSubmit} className="space-y-5 text-left">
+                <div className="border-b border-stone-200/80 pb-4">
+                  <h3 className="font-display text-lg font-extrabold text-[#0F172A]">
                     Receba pedidos de serviços na sua cidade
                   </h3>
-                  <p className="text-xs text-slate-400 mt-1">
+                  <p className="text-xs text-slate-500 mt-1">
                     Cadastre-se na Quarto Sala para receber contatos diretos de clientes da sua região sem intermediários.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="flex flex-col">
-                    <label className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-1.5 pl-1">
+                    <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5 pl-0.5">
                       Seu Nome ou Empresa *
                     </label>
                     <input
@@ -331,12 +332,12 @@ export default function HomePage() {
                       required
                       value={proForm.nome}
                       onChange={(e) => setProForm({ ...proForm, nome: e.target.value })}
-                      className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#2B6E4F] transition-colors"
+                      className="bg-[#FAF9F5] border border-stone-200 rounded-xl px-4 py-3 text-sm font-medium text-[#0F172A] focus:outline-none focus:border-[#1F5E3B] focus:bg-white transition-colors"
                       placeholder="Ex: João da Silva / Silva Elétrica"
                     />
                   </div>
                   <div className="flex flex-col">
-                    <label className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-1.5 pl-1">
+                    <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5 pl-0.5">
                       WhatsApp Comercial *
                     </label>
                     <input
@@ -344,7 +345,7 @@ export default function HomePage() {
                       required
                       value={proForm.whatsapp}
                       onChange={(e) => setProForm({ ...proForm, whatsapp: e.target.value })}
-                      className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#2B6E4F] transition-colors"
+                      className="bg-[#FAF9F5] border border-stone-200 rounded-xl px-4 py-3 text-sm font-medium text-[#0F172A] focus:outline-none focus:border-[#1F5E3B] focus:bg-white transition-colors"
                       placeholder="Seu WhatsApp"
                     />
                   </div>
@@ -352,14 +353,14 @@ export default function HomePage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="flex flex-col">
-                    <label className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-1.5 pl-1">
+                    <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5 pl-0.5">
                       Serviço / Especialidade Principal *
                     </label>
                     <select
                       required
                       value={proForm.categoria}
                       onChange={(e) => setProForm({ ...proForm, categoria: e.target.value })}
-                      className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-700 text-xs font-semibold focus:outline-none focus:border-[#2B6E4F] cursor-pointer"
+                      className="bg-[#FAF9F5] border border-stone-200 rounded-xl px-4 py-3 text-[#0F172A] text-sm font-medium focus:outline-none focus:border-[#1F5E3B] focus:bg-white cursor-pointer"
                     >
                       {CATEGORIES.map((cat) => (
                         <optgroup key={cat.id} label={`${cat.icon} ${cat.name}`}>
@@ -374,7 +375,7 @@ export default function HomePage() {
                   </div>
 
                   <div className="flex flex-col">
-                    <label className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-1.5 pl-1">
+                    <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5 pl-0.5">
                       Município / Região no RJ *
                     </label>
                     <input
@@ -382,20 +383,20 @@ export default function HomePage() {
                       required
                       value={proForm.cidade}
                       onChange={(e) => setProForm({ ...proForm, cidade: e.target.value })}
-                      className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#2B6E4F] transition-colors"
+                      className="bg-[#FAF9F5] border border-stone-200 rounded-xl px-4 py-3 text-sm font-medium text-[#0F172A] focus:outline-none focus:border-[#1F5E3B] focus:bg-white transition-colors"
                       placeholder="Seu município no RJ"
                     />
                   </div>
                 </div>
 
                 <div className="flex flex-col">
-                  <label className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-1.5 pl-1">
+                  <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5 pl-0.5">
                     Tempo de Atuação / Experiência
                   </label>
                   <select
                     value={proForm.experiencia}
                     onChange={(e) => setProForm({ ...proForm, experiencia: e.target.value })}
-                    className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-700 text-xs font-semibold focus:outline-none focus:border-[#2B6E4F] cursor-pointer"
+                    className="bg-[#FAF9F5] border border-stone-200 rounded-xl px-4 py-3 text-[#0F172A] text-sm font-medium focus:outline-none focus:border-[#1F5E3B] focus:bg-white cursor-pointer"
                   >
                     <option value="menos de 1 ano">Iniciando na profissão (menos de 1 ano)</option>
                     <option value="1 a 3 anos">1 a 3 anos de experiência</option>
@@ -404,23 +405,23 @@ export default function HomePage() {
                   </select>
                 </div>
 
-                <div className="flex items-start gap-2.5 pt-2">
+                <div className="flex items-start gap-2.5 pt-1">
                   <input
                     type="checkbox"
                     id="proLgpdCheck"
                     required
                     checked={proForm.lgpd}
                     onChange={(e) => setProForm({ ...proForm, lgpd: e.target.checked })}
-                    className="mt-1 accent-[#2B6E4F] cursor-pointer"
+                    className="mt-1 accent-[#1F5E3B] cursor-pointer"
                   />
-                  <label htmlFor="proLgpdCheck" className="text-[11px] text-slate-400 font-bold select-none cursor-pointer">
+                  <label htmlFor="proLgpdCheck" className="text-xs text-slate-500 font-medium select-none cursor-pointer">
                     Declaro que possuo antecedentes limpos e autorizo o cadastro como prestador verificado.
                   </label>
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full bg-[#2B6E4F] hover:bg-[#20533c] text-white font-extrabold text-xs uppercase tracking-wider py-4 rounded-xl shadow-md transition-all active:scale-95 text-center flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-full bg-[#1F5E3B] hover:bg-[#17492E] text-white font-bold text-xs uppercase tracking-wider py-4 rounded-xl transition-colors text-center flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Briefcase className="w-4 h-4" /> Cadastrar como Profissional Parceiro
                 </button>
@@ -431,109 +432,111 @@ export default function HomePage() {
       </section>
 
       {/* Contact Channels Section */}
-      <section id="contato" className="scroll-mt-24 py-24 bg-white border-b border-slate-100">
+      <section id="contato" className="scroll-mt-24 py-16 sm:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#2B6E4F] bg-emerald-50 px-3 py-1 rounded-full">
-              📞 Central de Atendimento Ágil
-            </span>
-            <h2 className="text-3xl md:text-5xl font-extrabold text-[#0f172a] tracking-tight mt-4">
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#1F5E3B]">
+              Central de Atendimento Ágil
+            </p>
+            <h2 className="font-display text-2xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0F172A] tracking-tight mt-2.5">
               Canais de Atendimento Direto
             </h2>
-            <p className="text-slate-500 font-medium text-sm sm:text-base mt-2">
+            <p className="text-slate-600 font-medium text-sm sm:text-base mt-3">
               Converse com nossa equipe ou tire dúvidas instantaneamente através dos nossos canais de WhatsApp segmentados ou por e-mail.
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-7 bg-slate-50 border border-slate-200/60 rounded-3xl p-6 sm:p-8 space-y-6">
-              <div className="flex flex-col gap-2">
-                <span className="text-[10px] bg-emerald-100 text-[#2B6E4F] w-max px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider">
-                  Canais de Atendimento Segmentado
-                </span>
-                <h3 className="text-xl font-extrabold text-[#0f172a]">Selecione o Canal Desejado</h3>
-                <p className="text-xs text-slate-400 font-medium leading-relaxed">
-                  Cada departamento possui atendentes focados e treinados para responder em menos de 15 minutos, evitando filas e burocracia.
+            <div className="lg:col-span-7 bg-[#FAF9F5] border border-stone-200/80 rounded-3xl p-6 sm:p-8 space-y-6">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#1F5E3B]">
+                  Canais Segmentados
+                </p>
+                <h3 className="font-display text-xl font-extrabold text-[#0F172A] mt-1">
+                  Selecione o Canal Desejado
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                  Atendimento direto para clientes, suporte, parcerias comerciais e síndicos de condomínios no RJ.
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                {[
-                  { name: 'Atendimento', color: 'bg-emerald-500' },
-                  { name: 'Suporte', color: 'bg-blue-500' },
-                  { name: 'Parcerias', color: 'bg-amber-500' },
-                  { name: 'Condomínios', color: 'bg-purple-500' },
-                ].map((chan) => (
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                {['Atendimento', 'Suporte', 'Parcerias', 'Condomínios'].map((chan) => (
                   <button
-                    key={chan.name}
+                    key={chan}
                     type="button"
-                    onClick={() => setActiveChannel(chan.name)}
-                    className={`p-3.5 rounded-xl border font-bold text-left transition-all cursor-pointer outline-none flex flex-col justify-between h-24 ${
-                      activeChannel === chan.name
-                        ? 'bg-white border-[#2B6E4F] shadow-sm text-[#2B6E4F]'
-                        : 'bg-slate-50 border-slate-200 text-slate-500 hover:bg-slate-100'
+                    onClick={() => setActiveChannel(chan)}
+                    className={`p-3.5 rounded-xl border font-bold text-left transition-all cursor-pointer outline-none flex flex-col justify-between h-20 ${
+                      activeChannel === chan
+                        ? 'bg-[#1F5E3B] border-[#1F5E3B] text-white shadow-xs'
+                        : 'bg-white border-stone-200 text-[#0F172A] hover:border-[#1F5E3B]/40'
                     }`}
                   >
-                    <div className="flex justify-between items-center w-full">
-                      <span className="text-sm">💬</span>
-                      <span className={`w-2.5 h-2.5 rounded-full ${chan.color} animate-ping`} />
-                    </div>
-                    <span className="text-[10px] uppercase tracking-wider block mt-2 whitespace-nowrap overflow-hidden text-ellipsis">
-                      {chan.name}
+                    <MessageCircle
+                      className={`w-4 h-4 ${
+                        activeChannel === chan ? 'text-emerald-200' : 'text-[#1F5E3B]'
+                      }`}
+                    />
+                    <span className="text-xs tracking-wide block whitespace-nowrap overflow-hidden text-ellipsis">
+                      {chan}
                     </span>
                   </button>
                 ))}
               </div>
 
-              <div className="bg-white border border-slate-100 rounded-2xl p-5 space-y-4 shadow-sm relative overflow-hidden">
-                <div className="absolute top-4 right-4">
-                  <span className="text-[9px] bg-slate-100 text-slate-500 font-extrabold py-0.5 px-2 rounded-full uppercase">
-                    RESPOSTA RÁPIDA
+              <div className="bg-white border border-stone-200/80 rounded-2xl p-5 sm:p-6 space-y-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <h4 className="font-display font-extrabold text-[#0F172A] text-base">
+                      {activeChannel} — Quarto Sala
+                    </h4>
+                    <p className="text-xs text-[#1F5E3B] font-semibold flex items-center gap-1.5 mt-1">
+                      <Clock className="w-3.5 h-3.5" /> Retorno ágil via WhatsApp no RJ
+                    </p>
+                  </div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    Direto
                   </span>
                 </div>
 
-                <div className="flex items-center gap-3">
-                  <span className="p-3 bg-emerald-50 rounded-full text-xl inline-block text-[#2B6E4F]">📞</span>
-                  <div>
-                    <h4 className="font-extrabold text-slate-800 text-sm sm:text-base">{activeChannel} - Quarto Sala</h4>
-                    <p className="text-xs text-[#2B6E4F] font-bold flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5" /> SLA Médio de Resposta: 10 minutos
-                    </p>
-                  </div>
-                </div>
-
-                <p className="text-xs sm:text-sm text-slate-500 font-semibold leading-relaxed">
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                   Contratação ágil de especialistas, orçamentos personalizados e suporte para clientes e prestadores.
                 </p>
 
-                <form onSubmit={handleQuickContact} className="bg-slate-50 rounded-xl p-3 border border-slate-100 flex items-center gap-2 mt-4">
+                <form
+                  onSubmit={handleQuickContact}
+                  className="bg-[#FAF9F5] rounded-xl p-2 border border-stone-200 flex items-center gap-2"
+                >
                   <input
                     type="text"
                     required
                     placeholder={`Digite sua mensagem p/ ${activeChannel}...`}
                     value={contactMessage}
                     onChange={(e) => setContactMessage(e.target.value)}
-                    className="bg-transparent text-xs text-slate-700 font-semibold focus:outline-none flex-1 pl-2"
+                    className="bg-transparent text-xs sm:text-sm text-[#0F172A] font-medium focus:outline-none flex-1 pl-2.5"
                   />
                   <button
                     type="submit"
-                    className="bg-[#2B6E4F] hover:bg-[#20533c] text-white p-2.5 rounded-lg transition-colors cursor-pointer"
+                    className="bg-[#1F5E3B] hover:bg-[#17492E] text-white p-2.5 rounded-lg transition-colors cursor-pointer"
                     title="Enviar via WhatsApp"
+                    aria-label="Enviar mensagem via WhatsApp"
                   >
-                    <Send className="w-3.5 h-3.5" />
+                    <Send className="w-4 h-4" />
                   </button>
                 </form>
 
-                <div className="text-[10px] text-slate-400 font-medium font-mono text-center">
-                  Central Telefônica / WhatsApp RJ: +55 {WHATSAPP_DISPLAY} • Segunda a Sábado das 08h às 19h
+                <div className="text-xs text-slate-500 text-center">
+                  WhatsApp RJ: +55 {WHATSAPP_DISPLAY} · Segunda a Sábado das 08h às 19h
                 </div>
               </div>
             </div>
 
-            <div className="lg:col-span-5 bg-gradient-to-br from-slate-50 to-[#f1f5f9] border border-slate-200/60 rounded-3xl p-6 sm:p-8 space-y-6 text-left">
-              <div className="space-y-1">
-                <h3 className="text-lg font-extrabold text-[#0f172a]">Canal Geral de Atendimento</h3>
-                <p className="text-xs text-slate-500 font-semibold">
+            <div className="lg:col-span-5 bg-[#FAF9F5] border border-stone-200/80 rounded-3xl p-6 sm:p-8 space-y-5 text-left">
+              <div>
+                <h3 className="font-display text-lg font-extrabold text-[#0F172A]">
+                  Canal Geral de Atendimento
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 mt-1">
                   Prefere e-mail comercial? Preencha o formulário rápido abaixo.
                 </p>
               </div>
@@ -546,45 +549,47 @@ export default function HomePage() {
                 className="space-y-4"
               >
                 <div className="flex flex-col">
-                  <label className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-1 pl-1">
+                  <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1 pl-0.5">
                     Assunto Geral *
                   </label>
                   <input
                     type="text"
                     required
-                    className="bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#2B6E4F]"
+                    className="bg-white border border-stone-200 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#0F172A] focus:outline-none focus:border-[#1F5E3B]"
                     placeholder="Ex: Parceria ou Dúvida sobre Serviços no RJ"
                   />
                 </div>
                 <div className="flex flex-col">
-                  <label className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-1 pl-1">
+                  <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1 pl-0.5">
                     Mensagem ou Dúvida *
                   </label>
                   <textarea
                     rows={4}
                     required
-                    className="bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#2B6E4F] resize-none"
+                    className="bg-white border border-stone-200 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#0F172A] focus:outline-none focus:border-[#1F5E3B] resize-none"
                     placeholder="Escreva sua mensagem com detalhes..."
                   />
                 </div>
                 <button
                   type="submit"
-                  className="w-full bg-slate-800 hover:bg-slate-900 text-white font-extrabold text-xs uppercase tracking-wider py-3.5 rounded-xl shadow-md transition-all text-center flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-full bg-[#0F172A] hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider py-3.5 rounded-xl transition-colors text-center flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Mail className="w-4 h-4" /> Enviar Mensagem por E-mail
                 </button>
               </form>
 
-              <div className="border-t border-slate-200 pt-5 space-y-3 font-semibold text-xs text-slate-600">
-                <div className="flex items-center gap-2">
-                  <span className="p-1 px-2.5 bg-slate-200 rounded font-bold font-mono">E-mail</span>
-                  <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#2B6E4F] font-bold hover:underline">
+              <div className="border-t border-stone-200/80 pt-4 space-y-2 text-xs text-slate-600">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-bold text-slate-500 uppercase tracking-wider text-[11px]">E-mail</span>
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#1F5E3B] font-bold hover:underline">
                     {CONTACT_EMAIL}
                   </a>
                 </div>
-                <div className="flex items-center gap-2">
-                  <span className="p-1 px-2.5 bg-slate-200 rounded font-bold font-mono">Cobertura</span>
-                  <span className="text-slate-500 font-bold">Estado do Rio de Janeiro (Todos os 92 municípios)</span>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-bold text-slate-500 uppercase tracking-wider text-[11px]">Cobertura</span>
+                  <span className="text-[#0F172A] font-semibold text-right">
+                    Todos os 92 municípios do RJ
+                  </span>
                 </div>
               </div>
             </div>

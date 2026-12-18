@@ -1,42 +1,49 @@
 import React, { useState, useEffect } from 'react';
 import { ChevronDown, Search, User, Menu, X } from 'lucide-react';
 import { REGIONS } from '../data/catalog.js';
-import { Link } from '../utils/navigation.jsx';
+import { Link, useRouter } from '../utils/navigation.jsx';
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [categoryDropdownOpen, setCategoryDropdownOpen] = useState(false);
   const [regionDropdownOpen, setRegionDropdownOpen] = useState(false);
+  const { route } = useRouter();
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 12);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const isHome = route.type === 'home';
+  const isServices = route.type === 'services-index' || route.type === 'service';
+  const isRegions = route.type === 'regions-index' || route.type === 'region';
+  const isCities = route.type === 'cities-index' || route.type === 'city' || route.type === 'local-service';
+
   return (
     <nav
       id="navbar"
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 w-full border-b border-slate-100 bg-white/95 backdrop-blur-md ${
-        isScrolled ? 'py-3 shadow-md' : 'py-4'
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 w-full bg-white/95 backdrop-blur-md border-b border-stone-200/80 ${
+        isScrolled ? 'h-[68px] shadow-sm' : 'h-[72px]'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-4">
         {/* Brand Logo */}
-        <Link to="/" className="flex items-center gap-2 group">
-          <div className="relative flex items-center justify-center w-9 h-9 transition-transform group-hover:scale-105 duration-300">
+        <Link to="/" className="flex items-center gap-2.5 group shrink-0">
+          <div className="relative flex items-center justify-center w-9 h-9 transition-transform group-hover:scale-105 duration-200">
             <svg
-              className="w-full h-full drop-shadow-sm"
+              className="w-full h-full"
               viewBox="0 0 100 100"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
             >
               <defs>
                 <linearGradient id="birdgrad-left-high" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#2B6E4F" />
+                  <stop offset="0%" stopColor="#1F5E3B" />
                   <stop offset="100%" stopColor="#3ca884" />
                 </linearGradient>
                 <linearGradient id="birdgrad-right-high" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -70,23 +77,30 @@ export default function Navbar() {
               />
               <path
                 d="M50 20 C46 20, 43 28, 46 36 C48 42, 52 42, 54 36 C57 28, 54 20, 50 20 Z"
-                fill="#3c96a7"
+                fill="#1F5E3B"
               />
             </svg>
           </div>
           <div className="flex flex-col select-none">
-            <span className="font-extrabold text-[#0f172a] text-lg sm:text-xl tracking-tight leading-none">
-              QUARTO <span className="text-[#2B6E4F]">SALA</span>
+            <span className="font-display font-extrabold text-[#0F172A] text-lg sm:text-xl tracking-tight leading-none">
+              QUARTO <span className="text-[#1F5E3B]">SALA</span>
             </span>
-            <span className="text-[10px] font-semibold text-slate-400 tracking-widest uppercase leading-none mt-1">
-              Serviços Residenciais • RJ
+            <span className="text-[10px] font-semibold text-slate-500 tracking-[0.16em] uppercase leading-none mt-1">
+              Serviços Residenciais · RJ
             </span>
           </div>
         </Link>
 
         {/* Desktop Menu */}
-        <div className="hidden lg:flex items-center gap-6 text-[13px] font-bold text-slate-600">
-          <Link to="/" className="hover:text-[#2B6E4F] transition-colors uppercase tracking-wider">
+        <div className="hidden lg:flex items-center gap-6 text-xs font-bold text-slate-600">
+          <Link
+            to="/"
+            className={`py-2 uppercase tracking-wider whitespace-nowrap transition-colors border-b-2 ${
+              isHome
+                ? 'text-[#0F172A] border-[#1F5E3B]'
+                : 'border-transparent hover:text-[#1F5E3B]'
+            }`}
+          >
             Home
           </Link>
 
@@ -98,78 +112,82 @@ export default function Navbar() {
           >
             <Link
               to="/servicos"
-              className="flex items-center gap-1 hover:text-[#2B6E4F] transition-colors uppercase tracking-wider cursor-pointer outline-none"
+              className={`flex items-center gap-1 uppercase tracking-wider whitespace-nowrap cursor-pointer outline-none transition-colors border-b-2 py-2 -my-2 ${
+                isServices
+                  ? 'text-[#0F172A] border-[#1F5E3B]'
+                  : 'border-transparent hover:text-[#1F5E3B]'
+              }`}
             >
               Serviços{' '}
               <ChevronDown
-                className={`w-3.5 h-3.5 opacity-60 transition-transform duration-300 ${
+                className={`w-3.5 h-3.5 opacity-60 transition-transform duration-200 ${
                   categoryDropdownOpen ? 'rotate-180' : ''
                 }`}
               />
             </Link>
             <div
-              className={`absolute top-full left-0 mt-1 w-64 bg-white border border-slate-100 rounded-2xl shadow-xl transition-all duration-200 transform origin-top flex flex-col py-3 px-2 z-50 ${
+              className={`absolute top-full left-0 mt-1 w-64 bg-white border border-stone-200/90 rounded-2xl shadow-lg transition-all duration-150 transform origin-top flex flex-col py-2.5 px-2 z-50 ${
                 categoryDropdownOpen
                   ? 'opacity-100 visible translate-y-0'
-                  : 'opacity-0 invisible -translate-y-2 pointer-events-none'
+                  : 'opacity-0 invisible -translate-y-1 pointer-events-none'
               }`}
             >
               <Link
                 to="/servicos/faxineira"
                 onClick={() => setCategoryDropdownOpen(false)}
-                className="px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#2B6E4F] hover:bg-slate-50 rounded-xl transition-colors flex items-center gap-2"
+                className="px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#1F5E3B] hover:bg-[#FAF9F5] rounded-xl transition-colors"
               >
-                <span className="text-sm">🧹</span> Faxineira Residencial
+                Faxineira Residencial
               </Link>
               <Link
                 to="/servicos/eletricista"
                 onClick={() => setCategoryDropdownOpen(false)}
-                className="px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#2B6E4F] hover:bg-slate-50 rounded-xl transition-colors flex items-center gap-2"
+                className="px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#1F5E3B] hover:bg-[#FAF9F5] rounded-xl transition-colors"
               >
-                <span className="text-sm">⚡</span> Eletricista Residencial
+                Eletricista Residencial
               </Link>
               <Link
                 to="/servicos/encanador"
                 onClick={() => setCategoryDropdownOpen(false)}
-                className="px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#2B6E4F] hover:bg-slate-50 rounded-xl transition-colors flex items-center gap-2"
+                className="px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#1F5E3B] hover:bg-[#FAF9F5] rounded-xl transition-colors"
               >
-                <span className="text-sm">🔧</span> Encanador
+                Encanador e Hidráulica
               </Link>
               <Link
                 to="/servicos/pintor"
                 onClick={() => setCategoryDropdownOpen(false)}
-                className="px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#2B6E4F] hover:bg-slate-50 rounded-xl transition-colors flex items-center gap-2"
+                className="px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#1F5E3B] hover:bg-[#FAF9F5] rounded-xl transition-colors"
               >
-                <span className="text-sm">🎨</span> Pintor Profissional
+                Pintor Profissional
               </Link>
               <Link
                 to="/servicos/cuidador-idosos"
                 onClick={() => setCategoryDropdownOpen(false)}
-                className="px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#2B6E4F] hover:bg-slate-50 rounded-xl transition-colors flex items-center gap-2"
+                className="px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#1F5E3B] hover:bg-[#FAF9F5] rounded-xl transition-colors"
               >
-                <span className="text-sm">👵</span> Cuidador de Idosos
+                Cuidador de Idosos
               </Link>
               <Link
                 to="/servicos/jardinagem"
                 onClick={() => setCategoryDropdownOpen(false)}
-                className="px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#2B6E4F] hover:bg-slate-50 rounded-xl transition-colors flex items-center gap-2"
+                className="px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#1F5E3B] hover:bg-[#FAF9F5] rounded-xl transition-colors"
               >
-                <span className="text-sm">🌿</span> Jardinagem e Paisagismo
+                Jardinagem e Paisagismo
               </Link>
               <Link
                 to="/servicos/limpeza-condominio"
                 onClick={() => setCategoryDropdownOpen(false)}
-                className="px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#2B6E4F] hover:bg-slate-50 rounded-xl transition-colors flex items-center gap-2"
+                className="px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#1F5E3B] hover:bg-[#FAF9F5] rounded-xl transition-colors"
               >
-                <span className="text-sm">🏢</span> Serviços para Condomínios
+                Serviços para Condomínios
               </Link>
-              <div className="my-1 border-t border-slate-100" />
+              <div className="my-1.5 border-t border-stone-100" />
               <Link
                 to="/servicos"
                 onClick={() => setCategoryDropdownOpen(false)}
-                className="px-3 py-2 text-xs font-extrabold text-[#2B6E4F] hover:bg-emerald-50 rounded-xl transition-colors"
+                className="px-3 py-2 text-xs font-bold text-[#1F5E3B] hover:bg-[#EFF6F1] rounded-xl transition-colors"
               >
-                Ver Todos os Serviços →
+                Ver Todos os 28 Serviços →
               </Link>
             </div>
           </div>
@@ -182,20 +200,24 @@ export default function Navbar() {
           >
             <Link
               to="/regioes"
-              className="flex items-center gap-1 hover:text-[#2B6E4F] transition-colors uppercase tracking-wider cursor-pointer outline-none"
+              className={`flex items-center gap-1 uppercase tracking-wider whitespace-nowrap cursor-pointer outline-none transition-colors border-b-2 py-2 -my-2 ${
+                isRegions
+                  ? 'text-[#0F172A] border-[#1F5E3B]'
+                  : 'border-transparent hover:text-[#1F5E3B]'
+              }`}
             >
               Regiões RJ{' '}
               <ChevronDown
-                className={`w-3.5 h-3.5 opacity-60 transition-transform duration-300 ${
+                className={`w-3.5 h-3.5 opacity-60 transition-transform duration-200 ${
                   regionDropdownOpen ? 'rotate-180' : ''
                 }`}
               />
             </Link>
             <div
-              className={`absolute top-full left-0 mt-1 w-72 bg-white border border-slate-100 rounded-2xl shadow-xl transition-all duration-200 transform origin-top flex flex-col py-3 px-2 z-50 ${
+              className={`absolute top-full left-0 mt-1 w-72 bg-white border border-stone-200/90 rounded-2xl shadow-lg transition-all duration-150 transform origin-top flex flex-col py-2.5 px-2 z-50 ${
                 regionDropdownOpen
                   ? 'opacity-100 visible translate-y-0'
-                  : 'opacity-0 invisible -translate-y-2 pointer-events-none'
+                  : 'opacity-0 invisible -translate-y-1 pointer-events-none'
               }`}
             >
               {REGIONS.map((reg) => (
@@ -203,132 +225,140 @@ export default function Navbar() {
                   key={reg.slug}
                   to={`/regioes/${reg.slug}`}
                   onClick={() => setRegionDropdownOpen(false)}
-                  className="px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#2B6E4F] hover:bg-slate-50 rounded-xl transition-colors flex items-center justify-between"
+                  className="px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#1F5E3B] hover:bg-[#FAF9F5] rounded-xl transition-colors flex items-center justify-between"
                 >
                   <span>{reg.name}</span>
-                  <span className="text-[10px] bg-emerald-50 text-emerald-700 py-0.5 px-2 rounded-full font-mono font-bold">
+                  <span className="text-[11px] text-slate-400 font-semibold">
                     {reg.featuredCities.length} cid.
                   </span>
                 </Link>
               ))}
-              <div className="my-1 border-t border-slate-100" />
+              <div className="my-1.5 border-t border-stone-100" />
               <Link
                 to="/rj"
                 onClick={() => setRegionDropdownOpen(false)}
-                className="px-3 py-2 text-xs font-extrabold text-[#2B6E4F] hover:bg-emerald-50 rounded-xl transition-colors"
+                className="px-3 py-2 text-xs font-bold text-[#1F5E3B] hover:bg-[#EFF6F1] rounded-xl transition-colors"
               >
                 Buscar nos 92 Municípios do RJ →
               </Link>
             </div>
           </div>
 
-          <Link to="/rj" className="hover:text-[#2B6E4F] transition-colors uppercase tracking-wider">
+          <Link
+            to="/rj"
+            className={`py-2 uppercase tracking-wider whitespace-nowrap transition-colors border-b-2 ${
+              isCities
+                ? 'text-[#0F172A] border-[#1F5E3B]'
+                : 'border-transparent hover:text-[#1F5E3B]'
+            }`}
+          >
             92 Cidades RJ
           </Link>
-          <Link to="/#cadastro-cliente" className="hover:text-[#2B6E4F] transition-colors uppercase tracking-wider">
+          <Link
+            to="/#cadastro-cliente"
+            className="py-2 uppercase tracking-wider whitespace-nowrap border-b-2 border-transparent hover:text-[#1F5E3B] transition-colors"
+          >
             Cadastro
           </Link>
-          <Link to="/#contato" className="hover:text-[#2B6E4F] transition-colors uppercase tracking-wider">
+          <Link
+            to="/#contato"
+            className="py-2 uppercase tracking-wider whitespace-nowrap border-b-2 border-transparent hover:text-[#1F5E3B] transition-colors"
+          >
             Contato
           </Link>
         </div>
 
-        {/* Right CTA */}
-        <div className="hidden lg:flex items-center gap-3">
-          <Link
-            to="/#cadastro-cliente"
-            className="flex items-center gap-1.5 text-xs text-slate-600 hover:text-[#2B6E4F] font-bold uppercase tracking-wider transition-colors mr-2 px-3 py-2 rounded-full hover:bg-slate-50"
-          >
-            <User className="w-4 h-4" /> Cadastro
-          </Link>
+        {/* Right Primary CTA */}
+        <div className="hidden lg:flex items-center shrink-0">
           <Link
             to="/#encontrar"
-            className="bg-[#2B6E4F] hover:bg-[#20533c] text-white text-xs uppercase tracking-wider font-extrabold px-5 py-2.5 rounded-full transition-all shadow-md hover:shadow-lg flex items-center gap-1.5 shrink-0"
+            className="bg-[#1F5E3B] hover:bg-[#17492E] text-white text-xs uppercase tracking-wider font-bold px-5 py-2.5 rounded-lg transition-colors shadow-xs flex items-center gap-1.5 whitespace-nowrap"
           >
             <Search className="w-3.5 h-3.5" /> Encontrar no RJ
           </Link>
         </div>
 
         {/* Mobile menu trigger */}
-        <div className="lg:hidden flex items-center gap-2">
+        <div className="lg:hidden flex items-center gap-2 shrink-0">
           <Link
             to="/rj"
-            className="bg-[#2B6E4F] hover:bg-[#20533c] text-white p-2.5 rounded-full shadow-md transition-all text-xs flex items-center justify-center"
+            className="bg-[#1F5E3B] hover:bg-[#17492E] text-white p-2 rounded-lg transition-colors flex items-center justify-center"
             title="Buscar Município do RJ"
+            aria-label="Buscar Município do RJ"
           >
             <Search className="w-4 h-4" />
           </Link>
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Abrir menu"
-            className="p-2 text-slate-600 hover:text-[#2B6E4F] hover:bg-slate-100 rounded-full transition-colors outline-none cursor-pointer"
+            className="p-2 text-slate-700 hover:text-[#1F5E3B] hover:bg-[#FAF9F5] rounded-lg transition-colors outline-none cursor-pointer"
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-3 shadow-xl">
-          <div className="flex flex-col space-y-2 text-sm font-bold text-slate-700">
+        <div className="lg:hidden bg-white border-t border-stone-200 px-4 pt-3 pb-5 space-y-3 shadow-lg">
+          <div className="flex flex-col space-y-1 text-sm font-bold text-slate-700">
             <Link
               to="/"
               onClick={() => setMobileMenuOpen(false)}
-              className="py-2 px-3 hover:bg-slate-50 rounded-xl text-slate-800 uppercase tracking-wider"
+              className="py-2.5 px-3 hover:bg-[#FAF9F5] rounded-xl text-[#0F172A] uppercase tracking-wider text-xs"
             >
               Home
             </Link>
             <Link
               to="/servicos"
               onClick={() => setMobileMenuOpen(false)}
-              className="py-2 px-3 hover:bg-slate-50 rounded-xl text-slate-800 uppercase tracking-wider"
+              className="py-2.5 px-3 hover:bg-[#FAF9F5] rounded-xl text-[#0F172A] uppercase tracking-wider text-xs"
             >
               Todos os Serviços
             </Link>
             <Link
               to="/rj"
               onClick={() => setMobileMenuOpen(false)}
-              className="py-2 px-3 hover:bg-slate-50 rounded-xl text-[#2B6E4F] uppercase tracking-wider"
+              className="py-2.5 px-3 hover:bg-[#FAF9F5] rounded-xl text-[#1F5E3B] uppercase tracking-wider text-xs"
             >
               Todos os 92 Municípios do RJ
             </Link>
             <Link
               to="/regioes"
               onClick={() => setMobileMenuOpen(false)}
-              className="py-2 px-3 hover:bg-slate-50 rounded-xl text-slate-800 uppercase tracking-wider"
+              className="py-2.5 px-3 hover:bg-[#FAF9F5] rounded-xl text-[#0F172A] uppercase tracking-wider text-xs"
             >
               Regiões do Rio de Janeiro
             </Link>
             <Link
               to="/#cadastro-cliente"
               onClick={() => setMobileMenuOpen(false)}
-              className="py-2 px-3 hover:bg-slate-50 rounded-xl text-slate-800 uppercase tracking-wider"
+              className="py-2.5 px-3 hover:bg-[#FAF9F5] rounded-xl text-[#0F172A] uppercase tracking-wider text-xs"
             >
-              Para Clientes e Profissionais
+              Cadastro
             </Link>
             <Link
               to="/#contato"
               onClick={() => setMobileMenuOpen(false)}
-              className="py-2 px-3 hover:bg-slate-50 rounded-xl text-slate-800 uppercase tracking-wider"
+              className="py-2.5 px-3 hover:bg-[#FAF9F5] rounded-xl text-[#0F172A] uppercase tracking-wider text-xs"
             >
               Contato
             </Link>
           </div>
-          <div className="pt-3 border-t border-slate-100 flex flex-col gap-2">
+          <div className="pt-3 border-t border-stone-200 grid grid-cols-2 gap-2">
             <Link
               to="/#cadastro-cliente"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl border border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-700 hover:bg-slate-50"
+              className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg border border-stone-200 text-xs font-bold uppercase tracking-wider text-slate-700 hover:bg-[#FAF9F5]"
             >
-              <User className="w-4 h-4" /> Cadastro
+              <User className="w-3.5 h-3.5" /> Cadastro
             </Link>
             <Link
               to="/rj"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#2B6E4F] text-white text-xs font-extrabold uppercase tracking-wider shadow-md"
+              className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg bg-[#1F5E3B] text-white text-xs font-bold uppercase tracking-wider"
             >
-              <Search className="w-4 h-4" /> Buscar Município no RJ
+              <Search className="w-3.5 h-3.5" /> Buscar no RJ
             </Link>
           </div>
         </div>

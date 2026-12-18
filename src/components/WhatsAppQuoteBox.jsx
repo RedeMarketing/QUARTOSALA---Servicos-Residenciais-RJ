@@ -39,25 +39,25 @@ export default function WhatsAppQuoteBox({
   };
 
   return (
-    <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-lg">
-      <div className="border-b border-slate-100 pb-4 mb-5">
-        <span className="text-[10px] font-bold uppercase tracking-widest text-[#2B6E4F] bg-emerald-50 px-2.5 py-1 rounded-full">
-          Orçamento 100% Grátis
-        </span>
-        <h3 className="text-xl font-extrabold text-[#0f172a] mt-2">{heading}</h3>
-        <p className="text-xs text-slate-500 mt-1 leading-relaxed">{subheading}</p>
+    <div className="bg-white border border-stone-200/80 rounded-3xl p-6 sm:p-8 shadow-sm">
+      <div className="border-b border-stone-200/80 pb-4 mb-5">
+        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#1F5E3B]">
+          Orçamento 100% Grátis · Sem Comissão
+        </p>
+        <h3 className="font-display text-xl font-extrabold text-[#0F172A] mt-1.5">{heading}</h3>
+        <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">{subheading}</p>
       </div>
 
       {sent && (
-        <div className="mb-4 p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+        <div className="mb-4 p-3.5 rounded-2xl bg-[#EFF6F1] border border-[#1F5E3B]/30 text-[#1F5E3B] text-xs font-bold flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4 shrink-0" />
           Abrindo conversa direta no WhatsApp para {selectedService.title}...
         </div>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-1 block">
+          <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1 block">
             Seu Nome *
           </label>
           <input
@@ -66,13 +66,13 @@ export default function WhatsAppQuoteBox({
             value={nome}
             onChange={(e) => setNome(e.target.value)}
             placeholder="Nome completo"
-            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#2B6E4F]"
+            className="w-full bg-[#FAF9F5] border border-stone-200 rounded-xl px-4 py-2.5 text-sm font-medium text-[#0F172A] focus:outline-none focus:border-[#1F5E3B] focus:bg-white transition-colors"
           />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-1 block">
+            <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1 block">
               WhatsApp com DDD *
             </label>
             <input
@@ -81,11 +81,11 @@ export default function WhatsAppQuoteBox({
               value={whatsapp}
               onChange={(e) => setWhatsapp(e.target.value)}
               placeholder="Seu WhatsApp"
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#2B6E4F]"
+              className="w-full bg-[#FAF9F5] border border-stone-200 rounded-xl px-4 py-2.5 text-sm font-medium text-[#0F172A] focus:outline-none focus:border-[#1F5E3B] focus:bg-white transition-colors"
             />
           </div>
           <div>
-            <label className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-1 block">
+            <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1 block">
               Município / Bairro (RJ) *
             </label>
             <input
@@ -94,19 +94,19 @@ export default function WhatsAppQuoteBox({
               value={cidade}
               onChange={(e) => setCidade(e.target.value)}
               placeholder="Seu município (RJ)"
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#2B6E4F]"
+              className="w-full bg-[#FAF9F5] border border-stone-200 rounded-xl px-4 py-2.5 text-sm font-medium text-[#0F172A] focus:outline-none focus:border-[#1F5E3B] focus:bg-white transition-colors"
             />
           </div>
         </div>
 
         <div>
-          <label className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-1 block">
+          <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1 block">
             Tipo de Serviço *
           </label>
           <select
             value={servicoSlug}
             onChange={(e) => setServicoSlug(e.target.value)}
-            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#2B6E4F] cursor-pointer"
+            className="w-full bg-[#FAF9F5] border border-stone-200 rounded-xl px-4 py-2.5 text-sm font-medium text-[#0F172A] focus:outline-none focus:border-[#1F5E3B] focus:bg-white cursor-pointer transition-colors"
           >
             {SERVICES.map((srv) => (
               <option key={srv.slug} value={srv.slug}>
@@ -117,7 +117,7 @@ export default function WhatsAppQuoteBox({
         </div>
 
         <div>
-          <label className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-1 block">
+          <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1 block">
             Detalhes do Pedido (Opcional)
           </label>
           <textarea
@@ -125,13 +125,13 @@ export default function WhatsAppQuoteBox({
             value={detalhes}
             onChange={(e) => setDetalhes(e.target.value)}
             placeholder="Descreva o que precisa, data desejada ou urgência..."
-            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#2B6E4F] resize-none"
+            className="w-full bg-[#FAF9F5] border border-stone-200 rounded-xl px-4 py-2.5 text-sm font-medium text-[#0F172A] focus:outline-none focus:border-[#1F5E3B] focus:bg-white resize-none transition-colors"
           />
         </div>
 
         <button
           type="submit"
-          className="w-full bg-[#2B6E4F] hover:bg-[#20533c] text-white font-extrabold text-xs uppercase tracking-wider py-3.5 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+          className="w-full bg-[#1F5E3B] hover:bg-[#17492E] text-white font-bold text-xs uppercase tracking-wider py-3.5 rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer"
         >
           <MessageCircle className="w-4 h-4" /> Receber Orçamento no WhatsApp
         </button>

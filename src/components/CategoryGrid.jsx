@@ -1,10 +1,39 @@
 import React, { useState } from 'react';
-import { HeartHandshake, ArrowRight, BadgeDollarSign } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import { CATEGORIES, SERVICES } from '../data/catalog.js';
 import { Link } from '../utils/navigation.jsx';
 
+const CATEGORY_PHOTOS = {
+  limpeza: {
+    src: '/images/limpeza-conservacao-residencial-rio-de-janeiro-quarto-sala.webp',
+    alt: 'Profissional realizando limpeza e conservação residencial no Rio de Janeiro',
+    shortTitle: 'Limpeza',
+  },
+  cuidadores: {
+    src: '/images/cuidadores-idosos-saude-domiciliar-rio-de-janeiro-quarto-sala.webp',
+    alt: 'Cuidadora de idosos oferecendo assistência domiciliar acolhedora no Rio de Janeiro',
+    shortTitle: 'Cuidadores',
+  },
+  jardinagem: {
+    src: '/images/jardinagem-paisagismo-residencial-rio-de-janeiro-quarto-sala.webp',
+    alt: 'Jardineiro cuidando de paisagismo residencial tropical no Rio de Janeiro',
+    shortTitle: 'Jardinagem',
+  },
+  manutencao: {
+    src: '/images/manutencao-reformas-eletrica-pintura-rj-quarto-sala.webp',
+    alt: 'Profissional de reformas, elétrica e acabamento residencial no Rio de Janeiro',
+    shortTitle: 'Reformas e Elétrica',
+  },
+  condominios: {
+    src: '/images/servicos-condominios-zeladoria-rio-de-janeiro-quarto-sala.webp',
+    alt: 'Hall de condomínio residencial limpo e conservado no Rio de Janeiro',
+    shortTitle: 'Condomínios',
+  },
+};
+
 export const CATEGORIES_DATA = CATEGORIES.map((cat) => ({
   ...cat,
+  photo: CATEGORY_PHOTOS[cat.id] || CATEGORY_PHOTOS.limpeza,
   items: SERVICES.filter((s) => s.categoryId === cat.id).map((s) => ({
     id: s.slug,
     title: s.title,
@@ -26,141 +55,155 @@ export default function CategoryGrid({ onSelectService }) {
   };
 
   return (
-    <section id="categorias" className="py-24 bg-white border-y border-slate-100">
+    <section id="categorias" className="py-16 sm:py-24 bg-[#FAF9F5] border-b border-stone-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#2B6E4F] bg-emerald-50 px-3 py-1 rounded-full">
-            Especialistas de Alta Performance
-          </span>
-          <h2 className="text-3xl md:text-5xl font-extrabold text-[#0f172a] tracking-tight mt-4">
+        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#1F5E3B]">
+            Especialistas no RJ · Contratação Direta
+          </p>
+          <h2 className="font-display text-2xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0F172A] tracking-tight mt-2.5 leading-tight">
             Categorias de Serviços Residenciais &amp; Condominiais
           </h2>
-          <p className="text-slate-500 font-medium text-sm sm:text-base mt-2">
-            Cada tipo de serviço possui uma página dedicada com detalhes completos, preços de mercado e contratação direta pelo WhatsApp.
+          <p className="text-slate-600 font-medium text-sm sm:text-base mt-3">
+            Contrate diretamente quem resolve, direto no WhatsApp
           </p>
         </div>
 
-        {/* Tab Buttons */}
-        <div className="flex flex-nowrap md:flex-wrap items-center justify-start md:justify-center gap-2 overflow-x-auto pb-4 mb-10 [-ms-overflow-style:none] [scrollbar-width:none]">
+        {/* Horizontal 5-Card Photographic Grid */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5 mb-12">
           {CATEGORIES_DATA.map((cat) => {
             const isActive = cat.id === activeCategoryId;
             return (
               <button
                 key={cat.id}
+                type="button"
                 onClick={() => setActiveCategoryId(cat.id)}
-                className={`px-5 py-3 rounded-2xl font-bold text-xs uppercase tracking-wider shrink-0 transition-all cursor-pointer outline-none border flex items-center ${
-                  isActive
-                    ? 'bg-[#2B6E4F] text-white shadow-md border-[#2B6E4F]'
-                    : 'bg-slate-50 hover:bg-slate-100 text-[#0f172a] border-slate-200'
-                }`}
+                className="group text-left focus:outline-none cursor-pointer"
               >
-                <span className="mr-2 text-sm">{cat.icon}</span>
-                {cat.name}
+                <div
+                  className={`aspect-[4/3] w-full overflow-hidden rounded-2xl bg-stone-200 transition-all duration-200 ${
+                    isActive
+                      ? 'ring-2 ring-[#1F5E3B] ring-offset-2 ring-offset-[#FAF9F5] shadow-md'
+                      : 'shadow-xs group-hover:shadow-md'
+                  }`}
+                >
+                  <img
+                    src={cat.photo.src}
+                    alt={cat.photo.alt}
+                    width={800}
+                    height={600}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+                <div className="mt-3 flex items-center justify-between gap-2 px-0.5">
+                  <span
+                    className={`font-display text-sm sm:text-base font-bold tracking-tight transition-colors ${
+                      isActive ? 'text-[#1F5E3B]' : 'text-[#0F172A] group-hover:text-[#1F5E3B]'
+                    }`}
+                  >
+                    {cat.photo.shortTitle}
+                  </span>
+                  <span className="text-xs font-semibold text-slate-400">
+                    {cat.items.length} serv.
+                  </span>
+                </div>
               </button>
             );
           })}
         </div>
 
-        {/* Active Category Display Container */}
-        <div className="bg-gradient-to-br from-[#f8fafc] to-white border border-slate-100 rounded-3xl p-6 sm:p-10 shadow-sm">
-          <div className="flex flex-col lg:flex-row gap-8 items-start">
-            {/* Left Detail Column */}
-            <div className="w-full lg:w-1/3 space-y-5">
-              <div className="text-5xl">{activeCategory.icon}</div>
-              <h3 className="text-2xl font-extrabold text-[#0f172a]">
-                {activeCategory.icon} {activeCategory.name}
-              </h3>
-              <p className="text-slate-500 text-xs sm:text-sm leading-relaxed font-semibold">
-                {activeCategory.description}
-              </p>
+        {/* Active Category Services Showcase */}
+        <div className="bg-white border border-stone-200/80 rounded-3xl p-6 sm:p-10 shadow-xs">
+          <div className="flex flex-col lg:flex-row gap-8 lg:gap-10 items-start">
+            {/* Left Category Summary */}
+            <div className="w-full lg:w-1/3 space-y-5 lg:pr-6 lg:border-r border-stone-200/80">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#1F5E3B]">
+                  Categoria Selecionada
+                </p>
+                <h3 className="font-display text-2xl font-extrabold text-[#0F172A] mt-1">
+                  {activeCategory.name}
+                </h3>
+                <p className="text-slate-600 text-sm leading-relaxed mt-2">
+                  {activeCategory.description}
+                </p>
+              </div>
 
-              {/* Compromisso Quarto & Sala Card */}
-              <div className="space-y-3 bg-white p-5 rounded-2xl border border-slate-200/55 shadow-xs">
-                <h4 className="text-xs font-bold text-slate-800 uppercase tracking-widest flex items-center gap-1.5">
-                  <HeartHandshake className="w-4 h-4 text-[#2B6E4F]" /> Compromisso Quarto &amp; Sala
-                </h4>
-                <ul className="text-slate-500 text-[11px] font-bold space-y-2">
-                  <li className="flex items-center gap-1.5">
-                    <span className="text-[#2B6E4F] font-bold">✓</span> Tabela padronizada de preços
+              <div className="pt-4 border-t border-stone-200/80 space-y-2.5">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#0F172A]">
+                  Compromisso Quarto Sala
+                </p>
+                <ul className="text-slate-600 text-xs font-medium space-y-2">
+                  <li className="flex items-center gap-2">
+                    <Check className="w-3.5 h-3.5 text-[#1F5E3B] shrink-0" />
+                    Faixa média de mercado transparente
                   </li>
-                  <li className="flex items-center gap-1.5">
-                    <span className="text-[#2B6E4F] font-bold">✓</span> Atendimento em no máximo 1 hora
+                  <li className="flex items-center gap-2">
+                    <Check className="w-3.5 h-3.5 text-[#1F5E3B] shrink-0" />
+                    Retorno médio em até 1 hora
                   </li>
-                  <li className="flex items-center gap-1.5">
-                    <span className="text-[#2B6E4F] font-bold">✓</span> Contato direto via WhatsApp
+                  <li className="flex items-center gap-2">
+                    <Check className="w-3.5 h-3.5 text-[#1F5E3B] shrink-0" />
+                    Negociação direta pelo WhatsApp
                   </li>
                 </ul>
               </div>
 
-              {/* Request quote CTA button */}
               <Link
                 to="/servicos"
-                className="inline-flex items-center justify-center gap-2 w-full text-center bg-[#2B6E4F] hover:bg-[#20533c] text-white font-extrabold text-xs uppercase tracking-wider py-4 rounded-xl shadow-md transition-all cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 w-full bg-[#1F5E3B] hover:bg-[#17492E] text-white font-bold text-xs uppercase tracking-wider py-3.5 px-5 rounded-xl transition-colors"
               >
-                📋 Ver Todos os Serviços <ArrowRight className="w-4 h-4" />
+                Ver Todos os Serviços <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
 
-            {/* Right Subcategories Grid */}
+            {/* Right Services List (clean flat cards with hairline border, no nested boxes) */}
             <div className="w-full lg:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-4">
               {activeCategory.items.map((item) => (
-                <div
+                <Link
                   key={item.id}
-                  className="bg-white p-5 border border-slate-100 rounded-2xl flex flex-col justify-between hover:shadow-md hover:border-emerald-200 transition-all group"
+                  to={`/servicos/${item.id}`}
+                  onClick={() => handleServiceClick(item.id)}
+                  className="p-5 rounded-2xl border border-stone-200/80 hover:border-[#1F5E3B]/50 hover:bg-[#FAF9F5] transition-all flex flex-col justify-between group"
                 >
                   <div className="space-y-2">
-                    <div className="flex items-center gap-2">
-                      <span className="text-xl inline-flex items-center justify-center w-8 h-8 bg-slate-50 rounded-lg group-hover:bg-emerald-50 transition-colors">
-                        {item.icon}
-                      </span>
-                      <h4 className="font-bold text-slate-800 text-sm sm:text-base tracking-tight">
-                        <Link
-                          to={`/servicos/${item.id}`}
-                          onClick={() => handleServiceClick(item.id)}
-                          className="hover:text-[#2B6E4F] transition-colors"
-                        >
-                          {item.title}
-                        </Link>
+                    <div className="flex items-center justify-between gap-2">
+                      <h4 className="font-display font-bold text-[#0F172A] group-hover:text-[#1F5E3B] text-base tracking-tight transition-colors">
+                        {item.title}
                       </h4>
+                      <span className="text-base shrink-0" aria-hidden="true">{item.icon}</span>
                     </div>
-                    <p className="text-xs text-slate-500 font-medium leading-relaxed">{item.desc}</p>
+                    <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
                   </div>
 
-                  <div className="mt-4 pt-4 border-t border-slate-50 flex flex-col gap-2">
-                    <div className="flex items-center justify-between text-[11px] font-bold">
-                      <span className="text-slate-400 flex items-center gap-1">
-                        <BadgeDollarSign className="w-3.5 h-3.5" /> Preço Médio:
-                      </span>
-                      <span className="text-emerald-700 font-semibold">{item.price}</span>
-                    </div>
-                    <Link
-                      to={`/servicos/${item.id}`}
-                      onClick={() => handleServiceClick(item.id)}
-                      className="text-left text-[#2B6E4F] hover:text-[#20533c] text-[10px] sm:text-xs font-bold uppercase tracking-wider flex items-center gap-1 mt-2 hover:translate-x-1 transition-transform cursor-pointer"
-                    >
-                      Acessar página do serviço →
-                    </Link>
+                  <div className="mt-4 pt-3 border-t border-stone-200/70 flex items-center justify-between text-xs font-semibold">
+                    <span className="text-[#1F5E3B] font-bold">{item.price}</span>
+                    <span className="text-slate-500 group-hover:text-[#1F5E3B] transition-colors inline-flex items-center gap-1">
+                      Ver serviço <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
                   </div>
-                </div>
+                </Link>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Always-rendered crawlable directory of ALL service pages for search engines */}
-        <div className="mt-10 pt-8 border-t border-slate-100">
-          <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-3">
-            Acesso Direto a Todas as Páginas de Serviços:
+        {/* Always-rendered crawlable directory of ALL 28 service pages */}
+        <div className="mt-10 pt-8 border-t border-stone-200/80">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500 mb-3">
+            Acesso direto a todas as 28 especialidades no RJ
           </p>
           <div className="flex flex-wrap gap-2">
             {SERVICES.map((srv) => (
               <Link
                 key={srv.slug}
                 to={`/servicos/${srv.slug}`}
-                className="text-xs font-semibold text-slate-600 hover:text-[#2B6E4F] hover:border-emerald-300 bg-slate-50 hover:bg-emerald-50/60 px-3 py-1.5 rounded-xl border border-slate-200/70 transition-colors"
+                className="text-xs font-semibold text-slate-700 hover:text-[#1F5E3B] bg-white hover:bg-[#EFF6F1] px-3 py-1.5 rounded-lg border border-stone-200/80 hover:border-[#1F5E3B]/40 transition-colors"
               >
-                {srv.icon} {srv.title}
+                {srv.title}
               </Link>
             ))}
           </div>
