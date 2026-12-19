@@ -178,7 +178,16 @@ export default function Navbar() {
                   : 'border-transparent hover:text-[#FF385C]'
               }`}
             >
-              <AirbnbIcon className="w-4 h-4 text-[#FF385C] shrink-0" />
+              <span className="relative w-5 h-5 rounded-full overflow-hidden shrink-0 bg-[#FF585F] inline-flex items-center justify-center">
+                <img
+                  src="/assets/aistudio/image_d8210a73.png"
+                  alt=""
+                  aria-hidden="true"
+                  width={638}
+                  height={480}
+                  className="w-full h-full object-cover object-center scale-[1.11] select-none pointer-events-none"
+                />
+              </span>
               <span>Airbnb</span>
               <ChevronDown
                 className={`w-3.5 h-3.5 opacity-60 transition-transform duration-200 ${
